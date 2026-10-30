@@ -225,9 +225,7 @@ button.link { background: none; border: 0; padding: 0; color: var(--link); curso
 .tile h3 { margin: 0; font-size: 1.05rem; line-height: 1.25; }
 .tile-num { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .tile p { margin: 0; color: var(--muted); font-size: 0.93rem; flex: 1; }
-.tile-progress .bar { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-.tile-progress .bar span { display: block; height: 100%; width: 0; background: var(--ok); transition: width 0.4s; }
-.tile-progress small { color: var(--muted); }
+.tile-cards { color: var(--muted); }
 .tile-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .tile-actions .btn { padding: 6px 10px; font-size: 0.88rem; }
 .levels-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 22px !important; padding-bottom: 40px !important; color: var(--muted); }
@@ -418,13 +416,6 @@ html svg.markmap {
 .mode-list { display: flex; flex-direction: column; gap: 2px; font-size: 0.92rem; }
 .mode-list label { display: flex; gap: 8px; align-items: center; padding: 3px 4px; cursor: pointer; }
 .panel-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.quiz-stats { margin-bottom: 12px; }
-.stack-bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--surface-2); }
-.stack-bar .k { background: var(--ok); }
-.stack-bar .m { background: var(--ko); }
-.stats-text { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
-.stats-text .ok { color: var(--ok); }
-.stats-text .ko { color: var(--ko); }
 .card {
   padding: 18px 22px 20px;
   border: 1px solid var(--border);

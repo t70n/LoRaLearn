@@ -225,7 +225,7 @@
         <div class="tile-head"><span class="tile-icon" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
           <div><div class="tile-num">${escapeHtml(s.chapters)}</div><h3>${escapeHtml(s.name)}</h3></div></div>
         <p>${escapeHtml(s.blurb)}</p>
-        <div class="tile-progress" data-deck="${s.id}"><div class="bar"><span></span></div><small>flash cards loading…</small></div>
+        <small class="tile-cards" data-deck="${s.id}">flash cards loading…</small>
         <div class="tile-actions">
           <a class="btn" href="#/doc/${MAP_DIR}${s.dir}/${s.id}_Overview.md">Study</a>
           <a class="btn ghost" href="#/map/${MAP_DIR}${s.dir}/${s.id}_Overview.md">Map</a>
@@ -258,22 +258,12 @@
       <section class="levels-legend">
         ${Object.entries(CFG.levels).map(([lv, l]) => `<span class="lvl"><i class="dot lvl-${lv}"></i><strong>${l.name}</strong> — ${l.tests}</span>`).join("")}
       </section>`;
-    // Fill in the flash-card progress of each subject.
-    const progress = store.get(PROGRESS_KEY, {});
+    // Fill in the number of flash cards of each subject.
     for (const s of SUBJECTS) {
+      const box = view.querySelector(`.tile-cards[data-deck="${s.id}"]`);
       loadDeck(s)
-        .then(({ cards }) => {
-          const box = view.querySelector(`.tile-progress[data-deck="${s.id}"]`);
-          if (!box) return;
-          const knew = cards.filter((c) => progress[c.id]?.result === "knew").length;
-          const seen = cards.filter((c) => progress[c.id]).length;
-          box.querySelector(".bar span").style.width = `${(100 * knew) / cards.length}%`;
-          box.querySelector("small").textContent = `${cards.length} cards · ${knew} known · ${seen - knew} to review`;
-        })
-        .catch(() => {
-          const box = view.querySelector(`.tile-progress[data-deck="${s.id}"] small`);
-          if (box) box.textContent = "flash cards unavailable";
-        });
+        .then(({ cards }) => (box.textContent = `${cards.length} flash cards`))
+        .catch(() => (box.textContent = "flash cards unavailable"));
     }
   }
 
@@ -563,7 +553,6 @@
           <p class="muted small">Progress is stored in this browser only.</p>
         </aside>
         <section class="quiz-main">
-          <div class="quiz-stats"></div>
           <div class="card-area"><p class="muted">Loading the decks…</p></div>
         </section>
       </div>`;
@@ -624,13 +613,11 @@
   }
 
   function renderQuizPanel() {
-    const progress = progressOf();
     const panel = view.querySelector(".quiz-panel");
     panel.querySelector(".deck-list").innerHTML = SUBJECTS.map((s) => {
-      const cards = quiz.cards.filter((c) => c.deck === s.id && quiz.levels.has(c.level));
-      const knew = cards.filter((c) => progress[c.id]?.result === "knew").length;
+      const n = quiz.cards.filter((c) => c.deck === s.id && quiz.levels.has(c.level)).length;
       return `<label class="deck"><input type="checkbox" name="deck" value="${s.id}" ${quiz.decks.has(s.id) ? "checked" : ""}>
-        <span class="deck-name"><b>${s.id}</b> ${escapeHtml(s.name)}</span><span class="count">${knew}/${cards.length}</span></label>`;
+        <span class="deck-name"><b>${s.id}</b> ${escapeHtml(s.name)}</span><span class="count">${n}</span></label>`;
     }).join("");
     panel.querySelector(".level-list").innerHTML = Object.entries(CFG.levels).map(([lv, l]) => {
       const n = quiz.cards.filter((c) => quiz.decks.has(c.deck) && c.level === +lv).length;
@@ -638,17 +625,6 @@
         <span class="deck-name"><i class="dot lvl-${lv}"></i>${l.name} <span class="muted small">${l.tests}</span></span><span class="count">${n}</span></label>`;
     }).join("");
     panel.querySelectorAll('input[name="mode"]').forEach((i) => (i.checked = i.value === quiz.mode));
-
-    const sel = selection();
-    const knew = sel.filter((c) => progress[c.id]?.result === "knew").length;
-    const missed = sel.filter((c) => progress[c.id]?.result === "missed").length;
-    const fresh = sel.length - knew - missed;
-    const pct = (n) => (sel.length ? (100 * n) / sel.length : 0);
-    view.querySelector(".quiz-stats").innerHTML = `
-      <div class="stack-bar" title="known · missed · new">
-        <span class="k" style="width:${pct(knew)}%"></span><span class="m" style="width:${pct(missed)}%"></span>
-      </div>
-      <div class="stats-text">${sel.length} cards selected · <span class="ok">${knew} known</span> · <span class="ko">${missed} missed</span> · ${fresh} new</div>`;
   }
 
   function pool() {
@@ -739,7 +715,6 @@
       progress[quiz.current.id] = { result: act, count: entry.count + 1, last: new Date().toISOString().slice(0, 19) };
       store.set(PROGRESS_KEY, progress);
       quiz.done.add(quiz.current.id);
-      renderQuizPanel();
       nextCard();
     } else if (act === "skip") {
       quiz.skipped.add(quiz.current.id);

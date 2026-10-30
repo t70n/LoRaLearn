@@ -68,5 +68,5 @@ The antenna receives the **sum** of the three users, block by block:
 
 ---
 📍 **1 · IoT & LPWAN (Ch. 1)** › Sharing the medium · sheet 7/8  
-⬅️ [FDM · TDM · Spread spectrum](Medium_Sharing.md) · 🗺️ [IOT Overview](IOT_Overview.md) · ➡️ [IOT exercises (book + extra, answers hidden)](Self_Test/IOT_Exercises.md)
+⬅️ [FDM · TDM · Spread spectrum](Medium_Sharing.md) · 🗺️ [IOT Overview](IOT_Overview.md) · ➡️ [IOT exercises (answers hidden)](Self_Test/IOT_Exercises.md)
 <!-- nav:end -->

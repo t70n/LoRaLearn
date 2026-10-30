@@ -1,123 +1,135 @@
 # Subject 3 — Self-Test Questions: LoRa Modulation (PHY)
 
-*Answers: [LORA-SelfTest-Answers.md](LORA-SelfTest-Answers.md) · Levels: 🟢 beginner (recall) · 🟡 intermediate (distinctions) · 🟠 advanced (application, calculations) · 🔴 expert (synthesis, beyond the book) · IDs: LORA-ST-07 = LoRa deck, question 7*
+*Answers: [LORA-SelfTest-Answers.md](LORA-SelfTest-Answers.md) · Levels: 🟢 beginner (core ideas) · 🟡 intermediate (reasoning) · 🟠 advanced (calculations and scenarios) · 🔴 expert (design and synthesis) · IDs: LORA-ST-07 = short-answer question 7, LORA-MC-02 = multiple choice 2*
 
-> **Scope.** Book Ch. 3 "LoRa modulation (physical layer)" (§3.1–3.5). Unless stated: BW 125 kHz, CR 4/5, preamble 8 symbols. 🔴 ⭐ = beyond the book.
+> **Scope.** How chirps carry data, what sets the speed of a link, why airtime is the key quantity, and how the modem and the battery are affected. Unless stated: 125 kHz bandwidth, coding rate 4/5. Every question stands on its own: all the data you need is in the question. Answer in your own words before opening the answer.
 
 ---
 
 ## 1. Chirps and Symbols
 
-**LORA-ST-01** 🟢 What does "chirp" stand for, and why is LoRa's modulation called CSS? [→ A](LORA-SelfTest-Answers.md#lora-st-01)
+**LORA-ST-01** 🟢 What is a chirp, and how does it use the channel? [→ A](LORA-SelfTest-Answers.md#lora-st-01)
 
-**LORA-ST-02** 🟢 Give the start and end frequencies of a chirp on channel $F_{ch}$ with bandwidth BW. [→ A](LORA-SelfTest-Answers.md#lora-st-02)
+**LORA-ST-02** 🟢 A chirp always sweeps the same band. So how can it carry information? [→ A](LORA-SelfTest-Answers.md#lora-st-02)
 
-**LORA-ST-03** 🟠 Channel 868.1 MHz, bandwidth 125 kHz: what are the chirp's start and end frequencies? [→ A](LORA-SelfTest-Answers.md#lora-st-03)
+**LORA-ST-03** 🟡 Why is a chirp more robust against a narrow-band interferer than a single fixed tone? [→ A](LORA-SelfTest-Answers.md#lora-st-03)
 
-**LORA-ST-04** 🟢 How many bits does one LoRa symbol carry, and how many different symbols exist? [→ A](LORA-SelfTest-Answers.md#lora-st-04)
+**LORA-ST-04** 🟡 When the Spreading Factor rises by one, what happens to a chirp's bandwidth, duration and sweep speed? [→ A](LORA-SelfTest-Answers.md#lora-st-04)
 
-**LORA-ST-05** 🟡 What distinguishes two LoRa symbols from each other? [→ A](LORA-SelfTest-Answers.md#lora-st-05)
+**LORA-ST-05** 🟡 Why does a symbol at Spreading Factor SF have exactly $2^{SF}$ possible values? [→ A](LORA-SelfTest-Answers.md#lora-st-05)
 
-**LORA-ST-06** 🟠 At SF10, how many different symbols exist, and how is the bit stream `0101110001 1001000110 …` transmitted? [→ A](LORA-SelfTest-Answers.md#lora-st-06)
+**LORA-ST-06** 🟠 On channel 868.1 MHz with 125 kHz of bandwidth, between which frequencies does a chirp sweep? [→ A](LORA-SelfTest-Answers.md#lora-st-06)
 
-**LORA-ST-07** 🟠 In the theoretical SF2 example (868.1 MHz, 125 kHz), what are the start frequencies of the four symbols? [→ A](LORA-SelfTest-Answers.md#lora-st-07)
-
----
-
-## 2. Symbol Time and Bit Rate
-
-**LORA-ST-08** 🟢 Write the formula of $T_{symbol}$ and give its value at SF7 and SF12 (125 kHz). [→ A](LORA-SelfTest-Answers.md#lora-st-08)
-
-**LORA-ST-09** 🟡 What happens to $T_{symbol}$ when SF increases by 1? When the bandwidth doubles? [→ A](LORA-SelfTest-Answers.md#lora-st-09)
-
-**LORA-ST-10** 🟢 Write the LoRa bit-rate formula and give its value for SF7 and SF12 at 125 kHz. [→ A](LORA-SelfTest-Answers.md#lora-st-10)
-
-**LORA-ST-11** 🟡 An SF12 symbol carries more bits than an SF7 symbol, yet SF12 is much slower. Why? [→ A](LORA-SelfTest-Answers.md#lora-st-11)
+**LORA-ST-07** 🟠 Imagine a toy SF2 modulation on 868.1 MHz with 125 kHz of bandwidth. What are the four possible starting frequencies? [→ A](LORA-SelfTest-Answers.md#lora-st-07)
 
 ---
 
-## 3. Coding Rate and Time on Air
+## 2. Speed
 
-**LORA-ST-12** 🟢 What is the coding rate, and what are the overhead ratios of CR 4/5 and CR 4/8? [→ A](LORA-SelfTest-Answers.md#lora-st-12)
+**LORA-ST-08** 🟢 Each SF12 symbol carries more bits than an SF7 symbol, yet SF12 is far slower. Why? [→ A](LORA-SelfTest-Answers.md#lora-st-08)
 
-**LORA-ST-13** 🟠 Compute the bit rate at SF7 and at SF12 (125 kHz) with CR 4/5. [→ A](LORA-SelfTest-Answers.md#lora-st-13)
+**LORA-ST-09** 🟡 What happens to symbol time, bit rate and sensitivity if you double the bandwidth at a fixed SF? [→ A](LORA-SelfTest-Answers.md#lora-st-09)
 
-**LORA-ST-14** 🟢 What is the LoRa modem calculator, and which outputs does it give? [→ A](LORA-SelfTest-Answers.md#lora-st-14)
+**LORA-ST-10** 🟢 What is the coding rate for, and what does it cost? [→ A](LORA-SelfTest-Answers.md#lora-st-10)
 
-**LORA-ST-15** 🟢 Which parts make up a LoRa frame, and what is its Time on Air? [→ A](LORA-SelfTest-Answers.md#lora-st-15)
+**LORA-ST-11** 🟡 Higher coding rate or higher Spreading Factor: which problem does each one solve? [→ A](LORA-SelfTest-Answers.md#lora-st-11)
 
-**LORA-ST-16** 🟡 In the $n_{symbol}$ formula, what do H, DE and CR stand for, and which values do they take for a standard LoRaWAN frame at SF7? [→ A](LORA-SelfTest-Answers.md#lora-st-16)
+**LORA-ST-12** 🟠 With $T_{sym}=2^{SF}/BW$ and $R_b=SF/T_{sym}$, compute the symbol time and raw bit rate at SF7 and SF12. [→ A](LORA-SelfTest-Answers.md#lora-st-12)
 
-**LORA-ST-17** 🟠 Show with the formula that a 14-byte PHY payload at SF7 lasts 46.3 ms. [→ A](LORA-SelfTest-Answers.md#lora-st-17)
-
-**LORA-ST-18** 🟠 Give the Time on Air of a 1-byte PHY payload at SF7 and at SF12, and the resulting payload bit rates. [→ A](LORA-SelfTest-Answers.md#lora-st-18)
-
-**LORA-ST-19** 🟢 How many bytes does LoRaWAN typically add around the user data, and what PHY payload size carries one byte of temperature? [→ A](LORA-SelfTest-Answers.md#lora-st-19)
-
-**LORA-ST-20** 🟠 One byte of user data in LoRaWAN: what are the Time on Air and the user bit rate at SF7 and at SF12? [→ A](LORA-SelfTest-Answers.md#lora-st-20)
+**LORA-ST-13** 🟠 What is the useful bit rate at SF7 and at SF12 once a 4/5 coding rate is applied? [→ A](LORA-SelfTest-Answers.md#lora-st-13)
 
 ---
 
-## 4. Duty Cycle and Fair Use
+## 3. Time on Air
 
-**LORA-ST-21** 🟢 State the EU868 duty-cycle rule. How long must an SF7 device stay silent after a 46.3 ms frame? [→ A](LORA-SelfTest-Answers.md#lora-st-21)
+**LORA-ST-14** 🟢 What is the Time on Air, and why is it the central quantity of a LoRaWAN link? [→ A](LORA-SelfTest-Answers.md#lora-st-14)
 
-**LORA-ST-22** 🟠 What are the average user bit rates at SF7 and SF12 once the 1 % duty cycle is applied? [→ A](LORA-SelfTest-Answers.md#lora-st-22)
+**LORA-ST-15** 🟡 Why can't you compute the Time on Air as "payload bits divided by bit rate"? [→ A](LORA-SelfTest-Answers.md#lora-st-15)
 
-**LORA-ST-23** 🟡 A device has just transmitted on 867.1 MHz. May it immediately transmit on 868.1 MHz? Why? [→ A](LORA-SelfTest-Answers.md#lora-st-23)
+**LORA-ST-16** 🟡 Why does each frame start with a preamble, given that it costs airtime? [→ A](LORA-SelfTest-Answers.md#lora-st-16)
 
-**LORA-ST-24** 🟢 What is The Things Network's fair-use policy? [→ A](LORA-SelfTest-Answers.md#lora-st-24)
+**LORA-ST-17** 🟢 A sensor sends one byte, yet 14 bytes go over the air. Where do the extra 13 come from, and why are they worth it? [→ A](LORA-SelfTest-Answers.md#lora-st-17)
 
-**LORA-ST-25** 🟠 How many 14-byte uplinks per day does TTN's fair-use policy allow at SF7 and at SF12? [→ A](LORA-SelfTest-Answers.md#lora-st-25)
+**LORA-ST-18** 🟡 From SF7 to SF12 the symbol time grows 32 times, but the airtime of a 14-byte frame grows only about 25 times. Why? [→ A](LORA-SelfTest-Answers.md#lora-st-18)
 
----
+**LORA-ST-19** 🟠 Number of symbols in a frame: $n=12.25+8+\lceil(8P-4SF+44)/(4SF)\rceil\cdot5$ for a payload of P bytes. Compute the Time on Air of a 14-byte payload at SF7. [→ A](LORA-SelfTest-Answers.md#lora-st-19)
 
-## 5. Inside the Modem and Energy
+**LORA-ST-20** 🟠 A sensor has 10 one-byte readings to send at SF7. Compare ten 14-byte frames (46.3 ms each) with one 23-byte frame (61.7 ms). What do you conclude? [→ A](LORA-SelfTest-Answers.md#lora-st-20)
 
-**LORA-ST-26** 🟢 Describe the LoRa modulator's block diagram. [→ A](LORA-SelfTest-Answers.md#lora-st-26)
-
-**LORA-ST-27** 🟡 Explain the three steps of LoRa demodulation. [→ A](LORA-SelfTest-Answers.md#lora-st-27)
-
-**LORA-ST-28** 🟢 In the book's SDR capture of a real LoRa frame, what comes before the payload chirps? [→ A](LORA-SelfTest-Answers.md#lora-st-28)
-
-**LORA-ST-29** 🟢 List the factors that determine the energy consumption of a LoRa device, according to the book. [→ A](LORA-SelfTest-Answers.md#lora-st-29)
-
-**LORA-ST-30** 🟡 Which two transmission parameters dominate consumption, and what is the catch when reducing each? [→ A](LORA-SelfTest-Answers.md#lora-st-30)
-
-**LORA-ST-31** 🔴 ⭐ The Regional Parameters give 250 bps for DR0, but the book's formula gives 293 bps. Explain the difference. [→ A](LORA-SelfTest-Answers.md#lora-st-31)
-
-**LORA-ST-32** 🔴 ⭐ Why must DE = 1 be used at SF11 and SF12 (125 kHz), and how does it change the ToA formula? [→ A](LORA-SelfTest-Answers.md#lora-st-32)
-
-**LORA-ST-33** 🔴 ⭐ What are the two up-chirps after the preamble used for, and why are downlinks sent with inverted chirps? [→ A](LORA-SelfTest-Answers.md#lora-st-33)
-
-**LORA-ST-34** 🔴 ⭐ ETSI evaluates the duty cycle over one hour. How many 14-byte SF12 uplinks per hour can a device send on one sub-band, and how could it send more? [→ A](LORA-SelfTest-Answers.md#lora-st-34)
+**LORA-ST-21** 🟠 One byte of user data takes 46.3 ms at SF7 and 1,155 ms at SF12. What is the real user bit rate in each case, and why is it so far below the raw bit rate? [→ A](LORA-SelfTest-Answers.md#lora-st-21)
 
 ---
 
-## 6. Multiple Choice
+## 4. Airtime Limits
+
+**LORA-ST-22** 🟢 What is a duty cycle, and why do regulators impose one? [→ A](LORA-SelfTest-Answers.md#lora-st-22)
+
+**LORA-ST-23** 🟡 Why does the duty cycle hurt high Spreading Factors twice? [→ A](LORA-SelfTest-Answers.md#lora-st-23)
+
+**LORA-ST-24** 🟡 Duty cycles apply per sub-band. A device has just used up its allowance on one channel. Why might it still be allowed to transmit immediately on another? [→ A](LORA-SelfTest-Answers.md#lora-st-24)
+
+**LORA-ST-25** 🟡 What is the difference between a regulatory duty cycle and a network's fair-use policy? [→ A](LORA-SelfTest-Answers.md#lora-st-25)
+
+**LORA-ST-26** 🟠 After a 46.3 ms frame under a 1 % duty cycle, how long must the device stay silent? And after a 1,155 ms frame? [→ A](LORA-SelfTest-Answers.md#lora-st-26)
+
+**LORA-ST-27** 🟠 A sensor must send a frame every 10 s on a single sub-band with a 1 % duty cycle. Is that possible with 46.3 ms frames? With 1,155 ms frames? [→ A](LORA-SelfTest-Answers.md#lora-st-27)
+
+**LORA-ST-28** 🟠 A network allows 30 s of uplink airtime per device per day. How many frames per day is that at 46.3 ms, and at 1,155 ms? [→ A](LORA-SelfTest-Answers.md#lora-st-28)
+
+---
+
+## 5. Inside the Modem
+
+**LORA-ST-29** 🟡 Why does a LoRa demodulator multiply the received chirp by a down-chirp? [→ A](LORA-SelfTest-Answers.md#lora-st-29)
+
+**LORA-ST-30** 🟡 After de-chirping, why is an FFT the natural next step, and why does it work so well in noise? [→ A](LORA-SelfTest-Answers.md#lora-st-30)
+
+**LORA-ST-31** 🔴 Some tables give about 250 bps for SF12 at 125 kHz, while $SF\cdot BW/2^{SF}\cdot4/5$ gives 293 bps. Explain the gap. [→ A](LORA-SelfTest-Answers.md#lora-st-31)
+
+**LORA-ST-32** 🔴 Why is low-data-rate optimization needed for very long symbols, and how does it change the airtime? [→ A](LORA-SelfTest-Answers.md#lora-st-32)
+
+**LORA-ST-33** 🔴 After the preamble come two special chirps, and downlinks use inverted chirps. What is each for? [→ A](LORA-SelfTest-Answers.md#lora-st-33)
+
+---
+
+## 6. Energy
+
+**LORA-ST-34** 🟢 What are the main drivers of a LoRaWAN device's energy consumption? [→ A](LORA-SelfTest-Answers.md#lora-st-34)
+
+**LORA-ST-35** 🟡 Why can confirmed uplinks cost much more energy than unconfirmed ones? [→ A](LORA-SelfTest-Answers.md#lora-st-35)
+
+**LORA-ST-36** 🟡 You want to save energy by lowering transmit power or Spreading Factor. What is the risk, and what makes it safe? [→ A](LORA-SelfTest-Answers.md#lora-st-36)
+
+**LORA-ST-37** 🟠 At the same transmit power, how much more energy does a 14-byte frame use at SF12 (1,155 ms) than at SF7 (46.3 ms)? [→ A](LORA-SelfTest-Answers.md#lora-st-37)
+
+**LORA-ST-38** 🔴 A 2,000 mAh battery powers a device sleeping at 2 µA, sending 4 frames per hour at 40 mA. Ignoring receive windows, estimate its life with 1.2 s frames (SF12) and 50 ms frames (SF7). What do you conclude? [→ A](LORA-SelfTest-Answers.md#lora-st-38)
+
+---
+
+## 7. Multiple Choice
 
 > Mark **every** option A–D True or False; one or more may be true.
 
-**LORA-MC-01** 🟡 Which statements about chirps and symbols are true?
-- **A)** Increasing the SF widens the occupied bandwidth.
+**LORA-MC-01** 🟡 Which statements are true?
+- **A)** A higher SF widens the occupied bandwidth.
 - **B)** SF + 1 doubles the symbol time.
 - **C)** Doubling the bandwidth doubles the bit rate.
-- **D)** The value of a symbol is encoded in the chirp's starting frequency. [→ A](LORA-SelfTest-Answers.md#lora-mc-01)
+- **D)** A symbol's value is in the chirp's starting frequency. [→ A](LORA-SelfTest-Answers.md#lora-mc-01)
 
-**LORA-MC-02** 🟠 For a 14-byte PHY payload (125 kHz, CR 4/5):
-- **A)** the Time on Air at SF7 is about 46.3 ms.
-- **B)** the Time on Air at SF12 is about 1.155 s.
-- **C)** the preamble lasts 8 symbols in total.
-- **D)** going from SF12 to SF7 divides the Time on Air by about 25. [→ A](LORA-SelfTest-Answers.md#lora-mc-02)
+**LORA-MC-02** 🟠 For a small LoRaWAN frame, moving from SF12 to SF7…
+- **A)** cuts the airtime by a large factor.
+- **B)** makes the frame easier to detect at the edge of coverage.
+- **C)** reduces the risk of collisions.
+- **D)** saves battery. [→ A](LORA-SelfTest-Answers.md#lora-mc-02)
 
-**LORA-MC-03** 🟡 Which statements about the duty cycle and fair use are true?
-- **A)** In EU868 the 1 % rule applies per sub-band.
-- **B)** After a 1 s frame, a device must stay silent for 99 s.
-- **C)** TTN limits each device to 30 uplink messages per day.
-- **D)** A private network is not bound by TTN's fair-use policy. [→ A](LORA-SelfTest-Answers.md#lora-mc-03)
+**LORA-MC-03** 🟡 Which statements about airtime limits are true?
+- **A)** A duty-cycle limit can apply per sub-band.
+- **B)** After a 1 s frame under a 1 % limit, a device stays silent for 99 s.
+- **C)** A fair-use limit on airtime allows the same number of messages at any SF.
+- **D)** A network's fair-use policy is not the same thing as a regulation. [→ A](LORA-SelfTest-Answers.md#lora-mc-03)
 
 **LORA-MC-04** 🟡 Which statements about the coding rate are true?
-- **A)** CR 4/8 doubles the number of transmitted bits.
-- **B)** In the ToA formula, CR takes the values 1 to 4.
-- **C)** A higher CR lowers the SNR threshold in the same way as a higher SF.
-- **D)** With CR 4/5, SF12 at 125 kHz gives about 293 bps. [→ A](LORA-SelfTest-Answers.md#lora-mc-04)
+- **A)** A 4/8 coding rate doubles the number of bits sent.
+- **B)** It increases airtime.
+- **C)** It can make a signal that is too weak decodable, just as a higher SF does.
+- **D)** It helps against short bursts of interference. [→ A](LORA-SelfTest-Answers.md#lora-mc-04)

@@ -1,177 +1,136 @@
 # Subject 6 — Self-Test Answers: The LoRa / LoRaWAN Frame
 
-*Questions: [FRAME-SelfTest-Questions.md](FRAME-SelfTest-Questions.md) · Model answers in one to three sentences, then a **Trap** where useful. Every decode and Base64 value was re-computed.*
-
-## How to read the links
-
-| Tag | Source |
-|---|---|
-| **p.N** | the book, **PDF page** N (= printed page + 1); the link opens the PDF at that page |
-| **⭐** | beyond the book (current specifications and practice) |
+*Questions: [FRAME-SelfTest-Questions.md](FRAME-SelfTest-Questions.md) · Model answers explain the reasoning; a **Trap** flags a classic misconception. Each section links to the sheets to review.*
 
 ---
 
-## 1. Protocol Layers
-📖 Review: [FRAME Overview](../LoRaWAN-Mind_Map/Frame/FRAME_Overview.md) · [Protocol layers](../LoRaWAN-Mind_Map/Frame/Protocol_Layers.md)
+## 1. Layers
+📖 Review: [Protocol layers](../LoRaWAN-Mind_Map/Frame/Protocol_Layers.md) · [FRAME Overview](../LoRaWAN-Mind_Map/Frame/FRAME_Overview.md)
 
 ### FRAME-ST-01
-- **LoRa PHY**: the **modulation** that moves data from one point to another.
-- **LoRa MAC**: device **authentication**, data **encryption**, **acknowledgment**, **network administration**.
-- **Application**: the (raw, encrypted) **user data**, plus optional standard services.
-
-[p.79][b79]
+Each layer solves one problem. **Physical**: get bits across the air. **MAC**: identify, secure, acknowledge and manage. **Application**: carry the user's data. Each can evolve without changing the others.
 
 ### FRAME-ST-02
-**13 bytes**: MHDR **1** + DevAddr **4** + FCtrl **1** + FCnt **2** + FPort **1** + MIC **4** [p.79][b79] — the "13-byte LoRaWAN header" of the Time-on-Air examples [p.29][b29].
+The **gateway** handles the physical layer and forwards the rest untouched. The **Network Server** works at the MAC layer. The **Application Server** handles the application payload.
+
+### FRAME-ST-03
+Airtime is the scarce resource and bit rates are tiny. With 13 bytes of overhead, a 1-byte reading pays **14 times** its size in airtime, energy and collision risk. So every field has to earn its place.
+
+### FRAME-ST-04
+1 + 4 + 1 + 2 + 3 + 1 + 10 + 4 = **26 bytes**: the usual 13 bytes of overhead, 3 of commands, and 10 of data.
 
 ---
 
-## 2. Application Layer
-📖 Review: [Application layer & FUOTA](../LoRaWAN-Mind_Map/Frame/Application_Layer.md)
-
-### FRAME-ST-03
-**Completely free**, as long as it fits the frame's maximum size — even a single byte. It is **encrypted with the AppSKey** before encapsulation [p.80][b80].
-
-### FRAME-ST-04
-**Remote multicast setup — 200** · **Fragmented data block transport — 201** · **Clock synchronisation — 202** · **Firmware management — 203** [p.80][b80].
+## 2. Application Payload
+📖 Review: [Application layer & FUOTA](../LoRaWAN-Mind_Map/Frame/Application_Layer.md) · [MAC layer fields](../LoRaWAN-Mind_Map/Frame/MAC_Layer_Fields.md)
 
 ### FRAME-ST-05
-**FUOTA** (Firmware Update Over The Air) [p.80][b80]. Firmware images are large and LoRaWAN is slow and duty-cycled: **multicast** sends each fragment **once for many devices**.
+You are free to pack data as tightly as you like, but the receiving side must know how to **decode** it. Usually a small decoder on the server turns the bytes into readable values.
+
+### FRAME-ST-06
+JSON costs 13 bytes for the same information. Every byte means **airtime, energy, and collision risk**, and payloads are limited. A compact binary format is decoded on the server, where resources are plentiful.
+
+### FRAME-ST-07
+Temperature: (value + 40) × 10 gives 0 to 1,250, which fits in **2 bytes** (even 11 bits). Battery: **1 byte**. So **3 bytes** in total, with the scaling documented for the decoder.
+
+### FRAME-ST-08
+A firmware image is huge compared with the bit rate, and downlink is scarce. **Multicast** sends one transmission to many devices, and **fragmentation with redundancy** lets each device rebuild the image despite losses.
+
+### FRAME-ST-09
+It tells the receiver **what kind of data this is** without using payload bytes, for example status on one port and measurements on another. It also separates standard services from application traffic.
 
 ---
 
 ## 3. MAC Layer
 📖 Review: [MAC layer fields](../LoRaWAN-Mind_Map/Frame/MAC_Layer_Fields.md)
 
-### FRAME-ST-06
-**MHDR 1 · DevAddr 4 · FCtrl 1 · FCnt 2 · FOpts 0–15 · FPort 1 · FRMPayload N · MIC 4** (bytes) [p.81][b81].
-
-### FRAME-ST-07
-The **MHDR** gives the **message type** (Join-Request, Join-Accept, data up/down, confirmed/unconfirmed). **FCtrl** carries the **ADR** and **acknowledgment** bits and the **length of FOpts** [p.81][b81].
-
-### FRAME-ST-08
-**FOpts** (Frame Options), **0 to 15 bytes** [p.81][b81].
-
-### FRAME-ST-09
-**DR0–DR2: 51 bytes · DR3: 115 bytes · DR4–DR6: 242 bytes** [p.81][b81].
-
 ### FRAME-ST-10
-**N** is the maximum **FRMPayload** (application data): **51** bytes (DR0–DR2), **115** (DR3), **242** (DR4–DR6) [p.81][b81]. **M** is the whole **MAC payload** (FHDR + FPort + FRMPayload): **M = N + 8** (59 / 123 / 250 bytes) when FOpts is empty.
-
----
-
-## 4. PHY Layer
-📖 Review: [PHY layer](../LoRaWAN-Mind_Map/Frame/PHY_Layer.md)
+**What kind of frame is it?** (message type). **Who is it from?** (device address). **What control flags apply?** (ADR, ACK). **Which frame is it?** (counter). **Is it genuine?** (integrity code).
 
 ### FRAME-ST-11
-**No synchronization** is needed between the device and the gateway, so the PHY only adds a **preamble**, an optional **header** and a **CRC** around the PHY payload [p.81–82][b81].
+Small commands can **piggyback** on a data frame cheaply. The field is limited to 15 bytes because the length must fit in 4 bits and the headers must stay small, so larger exchanges need a frame of their own.
 
 ### FRAME-ST-12
-**8 + 4.25 = 12.25 symbols**. The explicit header (default mode), sent at **CR 4/8**, gives the **data size**, the **coding rate** of the rest of the frame and whether a **CRC** follows [p.82][b82].
+The **MAC payload** also holds the frame header and the port; the application payload is just the user data. With no MAC commands, the MAC payload is **8 bytes** larger.
 
 ### FRAME-ST-13
-The **CRC** detects **transmission errors** — anyone can compute it. The **MIC** proves **authenticity and integrity** — it needs the **NwkSKey** [p.82][b82], [p.44–45][b44].
+**No.** MAC commands use the same room: 48 + 5 = 53 bytes against 51 available. The MAC answer must go in another frame, or the data must be reduced.
 
 ---
 
-## 5. JSON and Base64
-📖 Review: [JSON & Base64](../LoRaWAN-Mind_Map/Frame/JSON_Base64.md)
+## 4. Physical Layer
+📖 Review: [PHY layer](../LoRaWAN-Mind_Map/Frame/PHY_Layer.md)
 
 ### FRAME-ST-14
-The **PHY payload** (often in **Base64**) and the **transmission parameters** (SF, bandwidth, RSSI, SNR, Time on Air…), sent in an **IP packet** in **JSON** text format [p.82][b82].
+There is **no synchronization** to maintain between devices and gateways, and no scheduling. A preamble to catch the frame, a short header and a checksum are all that is needed.
 
 ### FRAME-ST-15
-**String** `"coding_rate": "4/5"` · **Number** `"spreading_factor": 12` · **Object** `"lora": { … }` · **Boolean** `"service": true` [p.86][b86].
+The **CRC** detects **accidental radio errors**, and anyone can compute it. The **MIC** detects **deliberate tampering**, and needs a secret key. The first catches noise, the second catches attackers.
 
 ### FRAME-ST-16
-- **Binary**: 1 bit per character — unreadable (50 bytes = 400 characters).
-- **Hex**: 4 bits per character — 4 × more compact.
-- **Base64**: 6 bits per character — 6 × more compact, **printable ASCII only**.
-- **Base 256 (ASCII)**: 8 bits per character, but many characters are **non-printable**.
-
-Base64 is the **best compromise** [p.87–88][b87].
+The header tells the receiver how to decode everything that follows. If it is lost, the **whole frame is lost**, so it gets the most protection.
 
 ### FRAME-ST-17
-`0100 1000 0110 1001` → 6-bit groups `010010 · 000110 · 1001`**`00`** → **S G k** → 3 blocks, one missing → **"SGk="** [p.88][b88].
+Downlink airtime is scarce and the MIC already checks integrity, so the CRC can go. **Inverted chirps** mean that devices don't hear other devices, and gateways don't hear other gateways: everyone listens only to the other direction.
+
+---
+
+## 5. Reading Frames by Hand
+📖 Review: [JSON & Base64](../LoRaWAN-Mind_Map/Frame/JSON_Base64.md) · [Decoding an uplink](../LoRaWAN-Mind_Map/Frame/Decoding_Walkthrough.md) · [FRAME exercises](../LoRaWAN-Mind_Map/Frame/Self_Test/FRAME_Exercises.md)
 
 ### FRAME-ST-18
-`0x41 0x41` → `010000 · 010100 · 0001`**`00`** → **Q U E** + "=" → **"QUE="** [p.89][b89].
+The data travels in **JSON**, which is text, and raw bytes may be unprintable. Hex is safe but doubles the size. **Base64** stays printable and adds only about a third.
 
 ### FRAME-ST-19
-The number of 6-bit blocks must be a **multiple of 4**; each **missing block** is written "=" [p.88][b88]. 14 bytes = 112 bits → 19 blocks → padded to **20 characters** (`QNMaASYABwAP1obuUHQ=`).
-**Trap:** the zero bits that complete the last block are not the "=" padding.
-
----
-
-## 6. Decoding an Uplink
-📖 Review: [Decoding an uplink](../LoRaWAN-Mind_Map/Frame/Decoding_Walkthrough.md) · [FRAME exercises](../LoRaWAN-Mind_Map/Frame/Self_Test/FRAME_Exercises.md)
+The Network Server needs them to **choose the gateway for a downlink** and to run **ADR**. They are also precious for diagnosing a link.
 
 ### FRAME-ST-20
-Timestamp · channel **867.3 MHz** · modulation **LoRa** · CR **4/5** · data rate **SF7 / 125 kHz (DR5)** · Time on Air **46.3 ms** [p.89][b89].
+Bits: `010010 000110 1001`+`00` → 18, 6, 36 → **S G k** → three characters, so one "=" → **"SGk="**.
 
 ### FRAME-ST-21
-MHDR **40** | MACPayload **D31A01260007000FD6** | MIC **86EE5074**; MACPayload = frame header **D31A0126000700** | FPort **0F** | FRMPayload **D6** [p.90][b90].
+**Zero bits** complete a partial 6-bit group, so they are part of a real character. **"="** stands for a whole missing character and keeps the length a multiple of 4.
 
 ### FRAME-ST-22
-DevAddr **26011AD3**, FCtrl **00** (no ACK, no ADR, no FOpts), FCnt **0007** = 7. Multi-byte fields travel **little-endian** (least significant byte first); tools display them **big-endian** [p.90][b90].
+Type **40** · address **D3 1A 01 26** · control **00** · counter **07 00** · port **0F** · payload **D6** · MIC **86 EE 50 74**.
 
 ### FRAME-ST-23
-Every **header** field — MHDR, DevAddr, FCtrl, FCnt, FPort — and the MIC are readable by anyone; only the **FRMPayload is encrypted** [p.89][b89].
+Address **0x26011AD3**, counter **7**, port **15**.
+**Trap:** reading the address in the on-air order gives the wrong device.
 
 ### FRAME-ST-24
-**01**. The **Network Server** first checked the **MIC** with the **NwkSKey**, then passed the encrypted payload to the AS [p.90–91][b90].
+The address, counter, port and flags are **in clear**, so traffic patterns are visible. The single byte `D6` is **encrypted**; only the holder of the application key gets the real value.
 
 ### FRAME-ST-25
-⭐ MHDR = **MType (3 bits) | RFU (3) | Major (2)**. 0x40 → 010 = **Unconfirmed Data Up** · 0x80 → 100 = **Confirmed Data Up** · 0x60 → 011 = **Unconfirmed Data Down** · 0xA0 → 101 = **Confirmed Data Down**.
+0x40 = 010… **unconfirmed uplink**; 0x80 = 100… **confirmed uplink**; 0x60 = 011… **unconfirmed downlink**; 0x20 = 001… **Join-Accept**.
 
 ### FRAME-ST-26
-⭐ Uplink FCtrl = **ADR (bit 7) | ADRACKReq (6) | ACK (5) | ClassB (4) | FOptsLen (3–0)**. 0xA0 = 1010 0000 → **ADR = 1, ACK = 1**. 0x83 = 1000 0011 → **ADR = 1, FOptsLen = 3** (3 bytes of MAC commands follow).
+0xA0 = 1010 0000: **ADR on, ACK set**, no commands. 0x83 = 1000 0011: **ADR on**, **3 bytes** of MAC commands in the header.
 
 ### FRAME-ST-27
-⭐ **FPort 0**: the FRMPayload contains **only MAC commands** (encrypted with the NwkSKey). **FPort 224**: the LoRaWAN **test protocol** (certification). **1–223** are for applications.
+ADR request: data rate **5**, power index **1**, channel mask **0x00FF** (channels 0–7), **1** transmission per frame.
 
 ### FRAME-ST-28
-⭐ CID **0x03 = LinkADRReq** · `51` → **DR5, TXPower 1** · `FF 00` → ChMask **0x00FF** (channels 0–7, little-endian) · `01` → ChMaskCntl 0, **NbTrans 1** — the "Mac (hex): 0351ff0001" of the book's Figure 80 [p.68][b68].
-
-### FRAME-ST-29
-⭐ Downlinks are sent with **inverted IQ** (reversed chirps) and **without the payload CRC**; uplinks use normal chirps and carry the CRC.
+**Port 0** means the payload holds only MAC commands, so the network can send longer management messages. High ports are reserved for test and standard services. This way, application ports can never clash with them.
 
 ---
 
-## 7. Multiple Choice
+## 6. Multiple Choice
 📖 Review: [FRAME Overview](../LoRaWAN-Mind_Map/Frame/FRAME_Overview.md)
 
 ### FRAME-MC-01
 **Key:** A T · B T · C F · D T
-- **A, B, D — True.** Figure 93 [p.81][b81].
-- **C — False.** FOpts is **0 to 15** bytes — often empty.
+- **A — True.** Only the payload is encrypted.
+- **B — True.** Otherwise a counter could be changed.
+- **C — False.** The field is often empty.
+- **D — True.** For example, an empty acknowledgment.
 
 ### FRAME-MC-02
 **Key:** A T · B T · C F · D T
-- **A, B — True.** [p.87][b87].
-- **C — False.** **6 ×** (8 × is base 256) [p.87][b87].
-- **D — True.** [p.88][b88].
+- **A, B, D — True.**
+- **C — False.** It is about a third **larger** than raw bytes, but smaller than hexadecimal.
 
 ### FRAME-MC-03
 **Key:** A F · B T · C T · D F
-- **A — False.** MHDR 0x40 = **Unconfirmed** Data Up [p.90][b90].
-- **B, C — True.** FCnt 0007, FPort 0F [p.90][b90].
-- **D — False.** `D6` is encrypted; the AppSKey is needed to get **01** [p.91][b91].
-
-<!-- refs:start -->
-
-[b29]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=29 "Book, PDF p.29"
-[b44]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=44 "Book, PDF p.44"
-[b68]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=68 "Book, PDF p.68"
-[b79]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=79 "Book, PDF p.79"
-[b80]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=80 "Book, PDF p.80"
-[b81]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=81 "Book, PDF p.81"
-[b82]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=82 "Book, PDF p.82"
-[b86]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=86 "Book, PDF p.86"
-[b87]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=87 "Book, PDF p.87"
-[b88]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=88 "Book, PDF p.88"
-[b89]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=89 "Book, PDF p.89"
-[b90]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=90 "Book, PDF p.90"
-[b91]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=91 "Book, PDF p.91"
-
-<!-- refs:end -->
+- **A — False.** 0x40 is an **unconfirmed** uplink.
+- **B, C — True.**
+- **D — False.** The application key is needed.

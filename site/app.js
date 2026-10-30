@@ -94,7 +94,7 @@
 
   /** The site shows no emoji: level markers and ⭐ become text tags, nav arrows plain arrows, the rest goes. */
   const LEVEL_WORD = { "🟢": "Beginner", "🟡": "Intermediate", "🟠": "Advanced", "🔴": "Expert" };
-  const PICTO = /(?![©®™])\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*/gu;
+  const PICTO = /(?![©®™↔↕])\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*/gu;
   const stripEmoji = (s) => s.replace(PICTO, "").replace(/\uFE0F/g, "").replace(/(\S)[ \t]{2,}(?=\S)/g, "$1 ");
   function professional(md) {
     return stripEmoji(
@@ -238,7 +238,7 @@
         <h1>LoRaWAN, from the first chirp to the dashboard</h1>
         <p class="lead">Every notion of <em>${escapeHtml(CFG.bookTitle)}</em>, as an interactive <strong>mind map</strong>,
           one-idea <strong>sheets</strong> with re-computed numbers, and <strong>flash cards</strong> at four levels,
-          from beginner to expert (beyond the book).</p>
+          from core ideas to system design.</p>
         <div class="hero-actions">
           <a class="btn big" href="#/map">Open the mind map</a>
           <a class="btn big ghost" href="#/doc/${CFG.startHere}">Start here</a>

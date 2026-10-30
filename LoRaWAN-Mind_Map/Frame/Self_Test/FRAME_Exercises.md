@@ -1,32 +1,32 @@
 # FRAME — Exercises (answers hidden: click ▸ to reveal)
 
-*Part A = the book's exercises (Ch. 6), worked · Part B = extra decoding drills · every value re-computed with Python (`base64`, AES)*
+*Part A = core exercises · Part B = decoding drills · every value re-computed with Python (`base64`, AES)*
 
 ---
 
-## Part A — The book's exercises
+## Part A — Core exercises
 
-**A1 — Base64 of "AA" ([p.89][b89]).** Find the procedure and show that the result is "QUE=".
+**A1 — Base64 by hand.** Encode the ASCII text "AA" (0x41 0x41) in Base64, step by step.
 <details><summary>Answer</summary>
 
 "AA" = `0x41 0x41` = `01000001 01000001` → 6-bit groups `010000 · 010100 · 0001`**`00`** (two zeros added) → 16 **Q** · 20 **U** · 4 **E** → 3 blocks, one missing → **"QUE="**. → [JSON & Base64](../JSON_Base64.md)
 </details>
 
-**A2 — Decode the uplink ([p.89–90][b89]).** Split `QNMaASYABwAP1obuUHQ=` into all its fields.
+**A2 — Decode an uplink.** Convert `QNMaASYABwAP1obuUHQ=` to hexadecimal and split it into all its fields.
 <details><summary>Answer</summary>
 
 Hex `40D31A01260007000FD686EE5074` (14 bytes) → MHDR **40** (unconfirmed data up) · DevAddr **26011AD3** · FCtrl **00** · FCnt **0007** · FOpts — · FPort **0F** · FRMPayload **D6** · MIC **86EE5074**. → [Decoding walkthrough](../Decoding_Walkthrough.md)
 </details>
 
-**A3 — Who reads what ([p.89–91][b89]).** In the frame above, which fields can the NS read without any key, which key checks the MIC, and who obtains 01?
+**A3 — Who reads what.** In the frame above, which fields can anyone read without a key, which key checks the MIC, and who can decrypt the payload `D6`?
 <details><summary>Answer</summary>
 
-All **headers** (MHDR, DevAddr, FCtrl, FCnt, FPort) are readable by anyone. The **NS** checks the **MIC** with the **NwkSKey**. The **AS** decrypts **D6 → 01** with the **AppSKey**.
+All **headers** (MHDR, DevAddr, FCtrl, FCnt, FPort) are readable by anyone. The **NS** checks the **MIC** with the **NwkSKey**. Only the **AS** decrypts `D6`, with the **AppSKey**.
 </details>
 
 ---
 
-## Part B — Extra drills
+## Part B — Decoding drills
 
 **B1 — Base64 by hand.** Encode `0x01` and the ASCII text "HELLO".
 <details><summary>Answer</summary>
@@ -34,7 +34,7 @@ All **headers** (MHDR, DevAddr, FCtrl, FCnt, FPort) are readable by anyone. The 
 `0x01` = `000000 01`**`0000`** → **A Q** + "==" → **"AQ=="** · "HELLO" (`48 45 4C 4C 4F`) → **"SEVMTE8="**.
 </details>
 
-**B2 — Size of the frame.** A device sends 10 bytes of user data with 3 bytes of FOpts. What are N, M and P?
+**B2 — Size of the frame.** A device sends 10 bytes of user data with 3 bytes of FOpts. What are the sizes of the FRMPayload (N), the MACPayload (M) and the PHY payload (P)?
 <details><summary>Answer</summary>
 
 N = **10** · M = 4 + 1 + 2 + 3 + 1 + 10 = **21** · P = 1 + 21 + 4 = **26** bytes (13 + 10 + 3).
@@ -63,12 +63,6 @@ CID **0x03 LinkADRReq** · DataRate_TXPower `0x51` → **DR5**, **TXPower 1** ·
 
 DR2 max **N = 51** with no FOpts (M = 59). With 5 bytes of FOpts, M = 7 + 5 + 1 + 48 = **61 > 59** → **no**: send the MAC answer in another frame, cut the data, or move to DR3.
 </details>
-
-<!-- refs:start -->
-
-[b89]: ../../../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=89 "Book, PDF p.89"
-
-<!-- refs:end -->
 
 <!-- nav:start -->
 

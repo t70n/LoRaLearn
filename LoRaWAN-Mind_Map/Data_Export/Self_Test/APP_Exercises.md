@@ -1,13 +1,13 @@
 # APP — Exercises (answers hidden: click ▸ to reveal)
 
-*Scenario exercises on Book Ch. 7 and Ch. 10*
+*Scenario exercises on data export and IoT platforms*
 
 ---
 
-**E1 — Who is the client?** For each case name the HTTP client and server: (a) your Python script fetches TTN's stored uplinks; (b) LORIOT pushes each uplink to your web service; (c) your dashboard sends a command to LORIOT.
+**E1 — Who is the client?** For each case name the HTTP client and server: (a) your Python script fetches the uplinks stored by the LoRaWAN server; (b) the LoRaWAN server pushes each uplink to your web service; (c) your dashboard sends a command to the LoRaWAN server.
 <details><summary>Answer</summary>
 
-(a) **GET**: script = client, TTN = server · (b) **POST uplink**: LORIOT = client, your service = server · (c) **POST downlink**: dashboard = client, LORIOT = server. → [HTTP GET](../HTTP_GET.md) · [HTTP POST](../HTTP_POST.md)
+(a) **GET**: script = client, LoRaWAN server = server · (b) **POST uplink**: LoRaWAN server = client, your service = server · (c) **POST downlink**: dashboard = client, LoRaWAN server = server. → [HTTP GET](../HTTP_GET.md) · [HTTP POST](../HTTP_POST.md)
 </details>
 
 **E2 — Polling cost.** A sensor sends 1 uplink every 6 hours at random times. Your app polls with HTTP GET every minute. How many requests per day, how many useful? What do you switch to?
@@ -31,7 +31,7 @@
 **E5 — Persistence.** A subscriber (QoS 1, cleanSession = False) disconnects for 10 minutes while a publisher sends 5 messages at QoS 0. How many does it get on reconnection? And if the publisher used QoS 1?
 <details><summary>Answer</summary>
 
-Publisher QoS 0 → **0** (lost, Table 26 row 3). Publisher QoS 1 (and subscriber QoS 1, cleanSession False) → **all 5** retransmitted. → [QoS](../MQTT_QoS_Sessions.md)
+Publisher QoS 0 → **0** (lost: the publisher asked for no guarantee). Publisher QoS 1 (and subscriber QoS 1, cleanSession False) → **all 5** retransmitted. → [QoS](../MQTT_QoS_Sessions.md)
 </details>
 
 **E6 — Broker or client?** Your LNS exposes topics `app1/devices/sensor7/up` and `…/down`. Which architecture is it, what do you configure in your MQTT client, and what does your app do for each direction?
@@ -40,16 +40,16 @@ Publisher QoS 0 → **0** (lost, Table 26 row 3). Publisher QoS 1 (and subscribe
 **LNS = broker.** Configure the broker URL, username, password, the uplink topic and the downlink topic. Uplink: **subscribe** to `…/up`; downlink: **publish** to `…/down`. → [MQTT + LNS](../MQTT_LoRaWAN_Server.md)
 </details>
 
-**E7 — Design a platform.** Pick one tool per function to receive TTN uplinks over MQTT, store them, draw graphs and serve a web page — and give their usual Docker ports.
+**E7 — Design a platform.** Pick one tool per function to receive LoRaWAN uplinks over MQTT, store them, draw graphs and serve a web page, and say what each one does.
 <details><summary>Answer</summary>
 
-**Telegraf** (MQTT import) → **InfluxDB** (8086) → **Grafana** (3000) for dashboards and web access (or Chronograf 8888). Alternatives: Node-RED alone; ELK; Python + SQLite + Plotly Dash. → [Build your own](../Build_IoT_Platform.md)
+**Telegraf** (MQTT import) → **InfluxDB** (time-series storage) → **Grafana** (dashboards and web access). Alternatives: Node-RED alone; ELK; Python + SQLite + Plotly Dash. → [Build your own](../Build_IoT_Platform.md)
 </details>
 
-**E8 — ⭐ End-to-end.** Your security policy forbids the network operator from reading payloads. Which component must hold the AppSKey, and how does that change the IoT platform's role?
+**E8 — End-to-end.** Your security policy forbids the network operator from reading payloads. Which component must hold the AppSKey, and how does that change the IoT platform's role?
 <details><summary>Answer</summary>
 
-Your **own Application Server** (or Join Server) must hold the **AppSKey**; the operator's NS forwards **encrypted** payloads. The IoT platform then **is** the AS (Figure 107): it decrypts. → [End-to-end security](../../Security_Activation/End_to_End_Security.md)
+Your **own Application Server** (or Join Server) must hold the **AppSKey**; the operator's NS forwards **encrypted** payloads. The IoT platform then **is** the AS: it decrypts. → [End-to-end security](../../Security_Activation/End_to_End_Security.md)
 </details>
 
 <!-- nav:start -->

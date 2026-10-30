@@ -39,7 +39,7 @@ markmap:
 
 ### Practice
 
-- [IOT exercises (book + extra, answers hidden)](./IoT_LPWAN/Self_Test/IOT_Exercises.md)
+- [IOT exercises (answers hidden)](./IoT_LPWAN/Self_Test/IOT_Exercises.md)
 - [🃏 IOT flash cards](../LoRaWAN-Flash_Cards/IOT-SelfTest-Questions.md)
 
 ---

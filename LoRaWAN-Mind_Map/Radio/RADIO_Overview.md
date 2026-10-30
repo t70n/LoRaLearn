@@ -78,5 +78,5 @@
 
 ---
 📍 **2 · Radio fundamentals (Ch. 2)** › 📖 Study guide · sheet 1/8  
-⬅️ [IOT exercises (book + extra, answers hidden)](../IoT_LPWAN/Self_Test/IOT_Exercises.md) · 🗺️ [Mind map](../LoRaWAN_MarkMap.md) · ➡️ [RADIO Glossary](RADIO_Glossary.md)
+⬅️ [IOT exercises (answers hidden)](../IoT_LPWAN/Self_Test/IOT_Exercises.md) · 🗺️ [Mind map](../LoRaWAN_MarkMap.md) · ➡️ [RADIO Glossary](RADIO_Glossary.md)
 <!-- nav:end -->

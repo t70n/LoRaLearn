@@ -21,7 +21,7 @@
 **🟢 Beginner (first pass, ~6 h)**
 1. Read each **Overview** in order 1 → 9 (the storyline box first).
 2. Open the sheets the storyline points to; skip the **🚀 Beyond the book** boxes.
-3. Do **Part A** of each exercise page (the book's own exercises).
+3. Do **Part A** of each exercise page.
 4. Flash cards: **🟢 Beginner** level, subject by subject.
 
 **🟡 Intermediate (consolidate)**
@@ -37,10 +37,10 @@
 ## Levels used in the flash cards
 | Level | Badge | Tests |
 |---|---|---|
-| Beginner | 🟢 | **recall** — definitions, values, names |
-| Intermediate | 🟡 | **distinctions** — X vs Y, why, when |
-| Advanced | 🟠 | **application** — calculations, decoding, scenarios |
-| Expert | 🔴 | **synthesis & beyond the book** — design choices, spec details |
+| Beginner | 🟢 | **core ideas** — what it is and why it exists |
+| Intermediate | 🟡 | **reasoning** — why it works this way, X vs Y |
+| Advanced | 🟠 | **application** — calculations, decoding, diagnosing, scenarios |
+| Expert | 🔴 | **synthesis** — design choices and how the pieces interact |
 
 ## Anatomy of a sheet
 - *Italic line*: subject · book section · **page links** · 🎯 Core.

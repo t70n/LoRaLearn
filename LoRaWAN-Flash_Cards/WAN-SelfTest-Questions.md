@@ -1,149 +1,155 @@
 # Subject 4 — Self-Test Questions: LoRaWAN Architecture & MAC
 
-*Answers: [WAN-SelfTest-Answers.md](WAN-SelfTest-Answers.md) · Levels: 🟢 beginner (recall) · 🟡 intermediate (distinctions) · 🟠 advanced (application, calculations) · 🔴 expert (synthesis, beyond the book) · IDs: WAN-ST-07 = WAN deck, question 7*
+*Answers: [WAN-SelfTest-Answers.md](WAN-SelfTest-Answers.md) · Levels: 🟢 beginner (core ideas) · 🟡 intermediate (reasoning) · 🟠 advanced (calculations and scenarios) · 🔴 expert (design and synthesis) · IDs: WAN-ST-07 = short-answer question 7, WAN-MC-02 = multiple choice 2*
 
-> **Scope.** Book Ch. 4 "The LoRaWAN protocol", §4.1–4.3 and §4.6–4.8 (security and activation are in the SEC deck). EU868 unless stated. 🔴 ⭐ = beyond the book.
+> **Scope.** How a LoRaWAN network is organized and why: roles, device classes, acknowledgments, network management, data rates and channels. European (EU868) values unless stated. Every question stands on its own: all the data you need is in the question. Answer in your own words before opening the answer.
 
 ---
 
-## 1. The Standard and Its Documents
+## 1. LoRa, LoRaWAN and the Standard
 
-**WAN-ST-01** 🟢 What is the LoRa Alliance, and when was it founded? [→ A](WAN-SelfTest-Answers.md#wan-st-01)
+**WAN-ST-01** 🟢 Explain the difference between LoRa and LoRaWAN to someone who knows neither. [→ A](WAN-SelfTest-Answers.md#wan-st-01)
 
-**WAN-ST-02** 🟢 List the LoRaWAN versions with their dates. [→ A](WAN-SelfTest-Answers.md#wan-st-02)
+**WAN-ST-02** 🟡 Why is the regional information (frequencies, data rates, power limits) kept apart from the core protocol definition? [→ A](WAN-SelfTest-Answers.md#wan-st-02)
 
-**WAN-ST-03** 🟡 Which version moved the physical layer into the Regional Parameters, and which version is "the last 1.0.x"? [→ A](WAN-SelfTest-Answers.md#wan-st-03)
+**WAN-ST-03** 🟡 A device configured for the US plan is taken to Europe, into a network of European gateways. What happens, and why? [→ A](WAN-SelfTest-Answers.md#wan-st-03)
 
-**WAN-ST-04** 🟡 What did LoRaWAN 1.1 bring, and why does the book focus on 1.0.x? [→ A](WAN-SelfTest-Answers.md#wan-st-04)
-
-**WAN-ST-05** 🟢 What does the LoRaWAN specification contain, and what do the Regional Parameters contain? [→ A](WAN-SelfTest-Answers.md#wan-st-05)
-
-**WAN-ST-06** 🟡 Why are the Regional Parameters a separate document? [→ A](WAN-SelfTest-Answers.md#wan-st-06)
-
-**WAN-ST-07** 🟢 Distinguish LoRa from LoRaWAN. [→ A](WAN-SelfTest-Answers.md#wan-st-07)
+**WAN-ST-04** 🟡 Why must a device and its server agree on the protocol version? [→ A](WAN-SelfTest-Answers.md#wan-st-04)
 
 ---
 
 ## 2. Network Architecture
 
-**WAN-ST-08** 🟢 Name the elements of the LoRaWAN architecture, from the device to the user. [→ A](WAN-SelfTest-Answers.md#wan-st-08)
+**WAN-ST-05** 🟢 Follow one sensor reading from the device to the user's screen. What does each element do? [→ A](WAN-SelfTest-Answers.md#wan-st-05)
 
-**WAN-ST-09** 🟡 Is a LoRaWAN device attached to one gateway? What happens to its uplink? [→ A](WAN-SelfTest-Answers.md#wan-st-09)
+**WAN-ST-06** 🟡 In a mobile phone network, a phone attaches to one cell. Why isn't a LoRaWAN device attached to any gateway? [→ A](WAN-SelfTest-Answers.md#wan-st-06)
 
-**WAN-ST-10** 🟢 What does a LoRaWAN gateway do, and how is it identified? [→ A](WAN-SelfTest-Answers.md#wan-st-10)
+**WAN-ST-07** 🟡 Several gateways forward the same uplink. Why is that an advantage, not a waste? [→ A](WAN-SelfTest-Answers.md#wan-st-07)
 
-**WAN-ST-11** 🟢 What are the two jobs of the Network Server described in §4.2.3? [→ A](WAN-SelfTest-Answers.md#wan-st-11)
+**WAN-ST-08** 🟡 Why does a gateway have to listen to all channels and all Spreading Factors at the same time? [→ A](WAN-SelfTest-Answers.md#wan-st-08)
 
-**WAN-ST-12** 🟡 What is the book's "LoRaWAN server", and is it an official LoRa Alliance term? [→ A](WAN-SelfTest-Answers.md#wan-st-12)
+**WAN-ST-09** 🟡 Gateways don't hold any keys. What is the benefit? [→ A](WAN-SelfTest-Answers.md#wan-st-09)
 
-**WAN-ST-13** 🟢 What are the three main assets of an IoT platform? [→ A](WAN-SelfTest-Answers.md#wan-st-13)
+**WAN-ST-10** 🟢 Why is LoRaWAN a star network rather than a mesh, in which devices relay each other's traffic? [→ A](WAN-SelfTest-Answers.md#wan-st-10)
+
+**WAN-ST-11** 🟠 One of three gateways covering a site fails. What must be reconfigured on the devices? [→ A](WAN-SelfTest-Answers.md#wan-st-11)
+
+**WAN-ST-12** 🔴 LoRaWAN places most of its intelligence (data-rate decisions, gateway selection, de-duplication) in the Network Server. Why is that the right place? [→ A](WAN-SelfTest-Answers.md#wan-st-12)
 
 ---
 
 ## 3. Device Classes and Downlink
 
-**WAN-ST-14** 🟢 Describe class A's receive windows: their timing and radio parameters. [→ A](WAN-SelfTest-Answers.md#wan-st-14)
+**WAN-ST-13** 🟢 What trade-off do the device classes A, B and C represent? [→ A](WAN-SelfTest-Answers.md#wan-st-13)
 
-**WAN-ST-15** 🟡 Can the server answer in both RX1 and RX2 after the same uplink? What happens to RX2 if a frame for the device arrives in RX1? [→ A](WAN-SelfTest-Answers.md#wan-st-15)
+**WAN-ST-14** 🟢 Why does a class A device listen only right after it has transmitted? [→ A](WAN-SelfTest-Answers.md#wan-st-14)
 
-**WAN-ST-16** 🟢 What makes class B different from class A, and since which version is it fully specified? [→ A](WAN-SelfTest-Answers.md#wan-st-16)
+**WAN-ST-15** 🟡 Why does the first receive window use the same channel and SF as the uplink, while the second uses fixed settings? [→ A](WAN-SelfTest-Answers.md#wan-st-15)
 
-**WAN-ST-17** 🟢 Describe class C. [→ A](WAN-SelfTest-Answers.md#wan-st-17)
+**WAN-ST-16** 🟡 Why can no downlink reach a device that has never transmitted, whatever its class? [→ A](WAN-SelfTest-Answers.md#wan-st-16)
 
-**WAN-ST-18** 🟡 Why are classes B and C called extensions of class A, and in which class does every device join the network? [→ A](WAN-SelfTest-Answers.md#wan-st-18)
+**WAN-ST-17** 🟡 Why does class B need beacons from the gateways? [→ A](WAN-SelfTest-Answers.md#wan-st-17)
 
-**WAN-ST-19** 🟡 Which gateway transmits a downlink? Can a downlink reach a device that has never transmitted? [→ A](WAN-SelfTest-Answers.md#wan-st-19)
+**WAN-ST-18** 🟡 Why are classes B and C said to extend class A rather than replace it? [→ A](WAN-SelfTest-Answers.md#wan-st-18)
 
----
+**WAN-ST-19** 🟠 A class A uplink ends at t = 0 on 868.3 MHz at SF10. When, and with which settings, can a downlink arrive (default timing: 1 s and 2 s)? What if it arrives in the first window? [→ A](WAN-SelfTest-Answers.md#wan-st-19)
 
-## 4. Frame Types
+**WAN-ST-20** 🟠 Choose a class and justify: (a) a battery-powered parking sensor; (b) a mains-powered street-light controller that must react within seconds; (c) a battery-powered valve that must accept a command every 2 minutes. [→ A](WAN-SelfTest-Answers.md#wan-st-20)
 
-**WAN-ST-20** 🟢 Name the four data-frame MTypes. [→ A](WAN-SelfTest-Answers.md#wan-st-20)
+**WAN-ST-21** 🟠 A class A device sends one uplink per hour. A user sends it a command just after an uplink. How long might it wait, and how could you shorten that? [→ A](WAN-SelfTest-Answers.md#wan-st-21)
 
-**WAN-ST-21** 🟡 How is a confirmed uplink acknowledged, and how is a confirmed downlink acknowledged? [→ A](WAN-SelfTest-Answers.md#wan-st-21)
-
-**WAN-ST-22** 🟡 What is the FPending flag, and who decides what to do with it? [→ A](WAN-SelfTest-Answers.md#wan-st-22)
-
-**WAN-ST-23** 🟠 A class A device sends uplink FCnt = 1; right after, the user schedules an unconfirmed downlink. When is it transmitted? [→ A](WAN-SelfTest-Answers.md#wan-st-23)
-
-**WAN-ST-24** 🟡 Why should a LoRaWAN application limit downlinks and acknowledgments? [→ A](WAN-SelfTest-Answers.md#wan-st-24)
+**WAN-ST-22** 🔴 In class B, how does the spacing of the listening slots affect the design? [→ A](WAN-SelfTest-Answers.md#wan-st-22)
 
 ---
 
-## 5. MAC Commands
+## 4. Confirmed and Unconfirmed Traffic
 
-**WAN-ST-25** 🟢 What are MAC commands, who exchanges them, and who must never see them? [→ A](WAN-SelfTest-Answers.md#wan-st-25)
+**WAN-ST-23** 🟢 What does a confirmed frame give you that an unconfirmed frame doesn't, and at what price? [→ A](WAN-SelfTest-Answers.md#wan-st-23)
 
-**WAN-ST-26** 🟢 Give the purpose of LinkCheckReq, LinkADRReq, DevStatusReq and DeviceTimeReq, and say who sends each. [→ A](WAN-SelfTest-Answers.md#wan-st-26)
+**WAN-ST-24** 🟡 Why shouldn't every uplink be confirmed "to be safe"? [→ A](WAN-SelfTest-Answers.md#wan-st-24)
 
----
+**WAN-ST-25** 🟡 Why is a LoRaWAN acknowledgment a flag in a frame rather than a dedicated message type? [→ A](WAN-SelfTest-Answers.md#wan-st-25)
 
-## 6. Data Rate, ADR, Channels and Power
+**WAN-ST-26** 🟡 A device is told "more downlinks are waiting for you". Why does the server say so, and why is the decision left to the device? [→ A](WAN-SelfTest-Answers.md#wan-st-26)
 
-**WAN-ST-27** 🟢 Give the EU868 data-rate table DR0–DR6. [→ A](WAN-SelfTest-Answers.md#wan-st-27)
+**WAN-ST-27** 🟠 A log shows: uplink 2 (confirmed); downlink 1 (confirmed, ACK set); uplink 3 (confirmed, ACK set); downlink 2 (confirmed, ACK set, no data). What does each ACK confirm? What do you conclude? [→ A](WAN-SelfTest-Answers.md#wan-st-27)
 
-**WAN-ST-28** 🟡 Who computes ADR, from which measurements, and is the algorithm standardized? [→ A](WAN-SelfTest-Answers.md#wan-st-28)
-
-**WAN-ST-29** 🟠 Decode the book's captured LinkADRReq — DataRate_TXPower 0x51, ChMask 0x00FF, NbTrans 1 — and its LinkADRAns Status 0x07. [→ A](WAN-SelfTest-Answers.md#wan-st-29)
-
-**WAN-ST-30** 🟡 Why does ADR need the ADRAckReq bit, and what does a device do if the network stays silent? [→ A](WAN-SelfTest-Answers.md#wan-st-30)
-
-**WAN-ST-31** 🟢 What is NbTrans? [→ A](WAN-SelfTest-Answers.md#wan-st-31)
-
-**WAN-ST-32** 🟢 Which three channels must every EU868 device know, and which channels do networks such as TTN add? [→ A](WAN-SelfTest-Answers.md#wan-st-32)
-
-**WAN-ST-33** 🟡 How does an OTAA device learn the extra channels? And an ABP device? [→ A](WAN-SelfTest-Answers.md#wan-st-33)
-
-**WAN-ST-34** 🟢 Which channels does the LoRa Alliance recommend sharing for roaming? [→ A](WAN-SelfTest-Answers.md#wan-st-34)
-
-**WAN-ST-35** 🟠 Lowering SF from 12 to 7: what happens to the Time on Air of a 14-byte frame and to the gateway's sensitivity? [→ A](WAN-SelfTest-Answers.md#wan-st-35)
-
-**WAN-ST-36** 🔴 ⭐ Give the class B timing: beacon period, ping-slot periodicity, and the EU868 beacon frequency and DR. [→ A](WAN-SelfTest-Answers.md#wan-st-36)
-
-**WAN-ST-37** 🔴 ⭐ What is the EU868 default RX2 data rate in the Regional Parameters, what does TTN use, and how does an OTAA device learn it? [→ A](WAN-SelfTest-Answers.md#wan-st-37)
-
-**WAN-ST-38** 🔴 ⭐ Describe the device-side ADR back-off with ADR_ACK_LIMIT and ADR_ACK_DELAY. [→ A](WAN-SelfTest-Answers.md#wan-st-38)
-
-**WAN-ST-39** 🔴 ⭐ Give two physical reasons why downlinks are scarce at the gateway level. [→ A](WAN-SelfTest-Answers.md#wan-st-39)
+**WAN-ST-28** 🔴 1,000 devices each send a confirmed uplink every 10 minutes through one gateway, and each acknowledgment takes about 150 ms. What fraction of its time does the gateway spend transmitting? Why is that a serious problem? [→ A](WAN-SelfTest-Answers.md#wan-st-28)
 
 ---
 
-## 7. Scenarios
+## 5. Network Management and Adaptive Data Rate
 
-**WAN-ST-40** 🟠 A class A uplink on 868.3 MHz at SF10 ends at t = 0 (EU868 defaults). When, and with which radio parameters, are RX1 and RX2 opened? [→ A](WAN-SelfTest-Answers.md#wan-st-40)
+**WAN-ST-29** 🟢 What are MAC commands for, and how do they differ from application data? [→ A](WAN-SelfTest-Answers.md#wan-st-29)
 
-**WAN-ST-41** 🟠 Choose a class for (a) a battery-powered parking sensor, (b) a mains-powered street-light controller that must react within seconds, (c) a battery-powered valve that must accept a command every 2 minutes. [→ A](WAN-SelfTest-Answers.md#wan-st-41)
+**WAN-ST-30** 🟡 Why should MAC commands stay hidden from the application? [→ A](WAN-SelfTest-Answers.md#wan-st-30)
 
-**WAN-ST-42** 🟠 Logs: `FCnt=2 ConfirmedDataUp` · `NFCnt=1 ConfirmedDataDown, ACK` · `FCnt=3 ConfirmedDataUp, ACK` · `NFCnt=2 ConfirmedDataDown, ACK, no data`. What does each ACK confirm, and what lesson do you draw? [→ A](WAN-SelfTest-Answers.md#wan-st-42)
+**WAN-ST-31** 🟡 Why are MAC commands usually carried inside other frames rather than sent on their own? [→ A](WAN-SelfTest-Answers.md#wan-st-31)
 
-**WAN-ST-43** 🟠 At DR0 you need to send a 60-byte application payload. Is it possible? What are your options? [→ A](WAN-SelfTest-Answers.md#wan-st-43)
+**WAN-ST-32** 🟢 What is Adaptive Data Rate trying to achieve? [→ A](WAN-SelfTest-Answers.md#wan-st-32)
+
+**WAN-ST-33** 🟡 Why is ADR decided by the network and not by the device? [→ A](WAN-SelfTest-Answers.md#wan-st-33)
+
+**WAN-ST-34** 🟡 Why does ADR average several frames and keep a safety margin rather than react to each frame? [→ A](WAN-SelfTest-Answers.md#wan-st-34)
+
+**WAN-ST-35** 🟡 Why is ADR a poor fit for a device on a moving vehicle? [→ A](WAN-SelfTest-Answers.md#wan-st-35)
+
+**WAN-ST-36** 🟡 ADR commands need a downlink to travel in. What happens if a device with ADR enabled gets no downlink for a long time, and why does it matter? [→ A](WAN-SelfTest-Answers.md#wan-st-36)
+
+**WAN-ST-37** 🟠 A device at SF12 is received with SNR +5 dB. SF12 needs −20 dB, you keep a 10 dB margin, and each data-rate step uses 3 dB. How many steps can it climb? What should the network do? [→ A](WAN-SelfTest-Answers.md#wan-st-37)
+
+**WAN-ST-38** 🟠 Decode this ADR command: data-rate/power byte `0x51` (high nibble = data rate, low nibble = power index), channel mask `0x00FF`, repetition count 1. Data rate 5 means SF7 at 125 kHz. [→ A](WAN-SelfTest-Answers.md#wan-st-38)
+
+**WAN-ST-39** 🔴 A device that must keep its link above all else: would you favour more repetitions of each uplink, or a lower data rate? Discuss. [→ A](WAN-SelfTest-Answers.md#wan-st-39)
 
 ---
 
-## 8. Multiple Choice
+## 6. Data Rates, Channels and Power
+
+**WAN-ST-40** 🟢 In LoRaWAN a "higher data rate" number means a lower Spreading Factor. Why is that logical? [→ A](WAN-SelfTest-Answers.md#wan-st-40)
+
+**WAN-ST-41** 🟢 Why do devices transmit on several channels rather than one? [→ A](WAN-SelfTest-Answers.md#wan-st-41)
+
+**WAN-ST-42** 🟡 Why is the maximum payload smaller at high Spreading Factors? [→ A](WAN-SelfTest-Answers.md#wan-st-42)
+
+**WAN-ST-43** 🟡 Why must a gateway be configured with the same channel plan as its network? [→ A](WAN-SelfTest-Answers.md#wan-st-43)
+
+**WAN-ST-44** 🟠 You must send 60 bytes, but the current data rate allows only 51. What are your options, and what does each one cost? [→ A](WAN-SelfTest-Answers.md#wan-st-44)
+
+**WAN-ST-45** 🟠 A device's SNR at the gateway leaves a comfortable margin. Lowering the SF one step halves its airtime but costs 2.5 dB of sensitivity. What is gained for the device and for the network? [→ A](WAN-SelfTest-Answers.md#wan-st-45)
+
+**WAN-ST-46** 🔴 Your device receives downlinks in the second window on network A (which uses SF9 there), but never on network B (which uses SF12), although its uplinks arrive fine. Its keys were hard-coded, with no join. What is the likely cause, and how do you fix it? [→ A](WAN-SelfTest-Answers.md#wan-st-46)
+
+**WAN-ST-47** 🔴 Why would a network put its fallback downlink channel in a sub-band that allows more airtime and more power, rather than on an ordinary channel? [→ A](WAN-SelfTest-Answers.md#wan-st-47)
+
+**WAN-ST-48** 🔴 Explain why downlink is a far scarcer resource than uplink in LoRaWAN. [→ A](WAN-SelfTest-Answers.md#wan-st-48)
+
+---
+
+## 7. Multiple Choice
 
 > Mark **every** option A–D True or False; one or more may be true.
 
 **WAN-MC-01** 🟡 Which statements about class A are true?
-- **A)** RX1 opens 1 s after the end of the uplink.
-- **B)** RX2 uses the same SF as the uplink.
-- **C)** RX1 and RX2 can both carry a downlink for the same uplink.
-- **D)** A class A device cannot receive without first transmitting. [→ A](WAN-SelfTest-Answers.md#wan-mc-01)
+- **A)** The device listens briefly after each uplink.
+- **B)** The second receive window reuses the uplink's data rate.
+- **C)** The server can answer in both windows for one uplink.
+- **D)** The device can't receive anything until it has transmitted. [→ A](WAN-SelfTest-Answers.md#wan-mc-01)
 
 **WAN-MC-02** 🟡 Which statements about MAC commands are true?
-- **A)** LinkCheckReq is sent by the device.
-- **B)** DevStatusAns returns the battery level and the radio status.
-- **C)** The Application Server receives MAC commands so that it can log them.
-- **D)** LinkADRReq can be piggybacked in a downlink. [→ A](WAN-SelfTest-Answers.md#wan-mc-02)
+- **A)** The device can ask the network to check its connectivity.
+- **B)** The network can ask a device for its battery level.
+- **C)** They are delivered to the application for logging.
+- **D)** They can travel inside a data frame. [→ A](WAN-SelfTest-Answers.md#wan-mc-02)
 
 **WAN-MC-03** 🟠 Which statements about ADR are true?
-- **A)** The device decides its new SF.
-- **B)** DR5 corresponds to SF7 at 125 kHz.
-- **C)** The ADR algorithm is defined in the LoRaWAN specification.
-- **D)** The ADRAckReq bit asks the network to answer. [→ A](WAN-SelfTest-Answers.md#wan-mc-03)
+- **A)** The device chooses its own data rate from the signals it hears.
+- **B)** A device at the edge of coverage will stay at a low data rate.
+- **C)** ADR helps the whole network, not only the device.
+- **D)** ADR suits fast-moving devices best. [→ A](WAN-SelfTest-Answers.md#wan-mc-03)
 
 **WAN-MC-04** 🟡 Which statements about the architecture are true?
-- **A)** Gateways decrypt the payload before forwarding it.
+- **A)** Gateways decrypt payloads before forwarding them.
 - **B)** The Network Server removes duplicate frames.
-- **C)** A gateway is identified by a 64-bit EUI.
-- **D)** The IoT platform is defined by the LoRaWAN specification. [→ A](WAN-SelfTest-Answers.md#wan-mc-04)
+- **C)** A device sends to a chosen gateway.
+- **D)** Losing one gateway doesn't require reconfiguring devices. [→ A](WAN-SelfTest-Answers.md#wan-mc-04)

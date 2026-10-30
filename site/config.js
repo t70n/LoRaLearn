@@ -30,9 +30,9 @@ window.LORALEARN = {
       blurb: "LoRaWAN stacks, four hardware architectures, trade-offs" },
   ],
   levels: {
-    1: { name: "Beginner", tests: "recall" },
-    2: { name: "Intermediate", tests: "distinctions" },
-    3: { name: "Advanced", tests: "application" },
-    4: { name: "Expert", tests: "synthesis · beyond the book" },
+    1: { name: "Beginner", tests: "core ideas" },
+    2: { name: "Intermediate", tests: "reasoning" },
+    3: { name: "Advanced", tests: "calculations, scenarios" },
+    4: { name: "Expert", tests: "design, synthesis" },
   },
 };

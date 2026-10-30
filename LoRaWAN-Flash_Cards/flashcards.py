@@ -44,10 +44,10 @@ from datetime import datetime
 
 # level -> (name, what it tests, badge colour, badge text colour)
 LEVELS = {
-    1: ("Beginner", "recall", "#2e7d32", "white"),
-    2: ("Intermediate", "distinctions", "#f9a825", "black"),
-    3: ("Advanced", "application", "#ef6c00", "white"),
-    4: ("Expert", "synthesis", "#c62828", "white"),
+    1: ("Beginner", "core ideas", "#2e7d32", "white"),
+    2: ("Intermediate", "reasoning", "#f9a825", "black"),
+    3: ("Advanced", "calculations, scenarios", "#ef6c00", "white"),
+    4: ("Expert", "design, synthesis", "#c62828", "white"),
 }
 LEVEL_EMOJI = {"🟢": 1, "🟡": 2, "🟠": 3, "🔴": 4}
 WRITE_BG, ANSWER_BG, MINE_BG = "#ffffff", "#fbfbf8", "#eef3fb"  # answer box: writing / model answer / your text

@@ -1,210 +1,166 @@
 # Subject 5 — Self-Test Answers: Security & Activation
 
-*Questions: [SEC-SelfTest-Questions.md](SEC-SelfTest-Questions.md) · Model answers in one to three sentences, then a **Trap** where useful. The cryptographic answers were re-computed with AES-CMAC / AES on the book's own keys.*
-
-## How to read the links
-
-| Tag | Source |
-|---|---|
-| **p.N** | the book, **PDF page** N (= printed page + 1); the link opens the PDF at that page |
-| **⭐** | beyond the book (current specifications and practice) |
+*Questions: [SEC-SelfTest-Questions.md](SEC-SelfTest-Questions.md) · Model answers explain the reasoning; a **Trap** flags a classic misconception. Each section links to the sheets to review.*
 
 ---
 
-## 1. Session Keys and the MIC
-📖 Review: [SEC Overview](../LoRaWAN-Mind_Map/Security_Activation/SEC_Overview.md) · [NwkSKey & AppSKey](../LoRaWAN-Mind_Map/Security_Activation/Session_Keys.md)
+## 1. Authenticating and Encrypting
+📖 Review: [NwkSKey & AppSKey](../LoRaWAN-Mind_Map/Security_Activation/Session_Keys.md) · [SEC Overview](../LoRaWAN-Mind_Map/Security_Activation/SEC_Overview.md)
 
 ### SEC-ST-01
-**NwkSKey** (Network Session Key): **authentication** between the device and the **Network Server**. **AppSKey** (Application Session Key): **encryption** between the device and the **Application Server**. Both are **128-bit AES** keys [p.40–41][b40].
+**Authentication** proves who sent the message and that it wasn't changed. **Encryption** hides its content. A message can be readable but authentic, or secret but forged, so LoRaWAN does both.
 
 ### SEC-ST-02
-**No.** It checks the **MIC** with the NwkSKey — "authentication, not encryption" — and forwards the still-encrypted payload to the AS, which decrypts it with the AppSKey [p.40–41][b40].
+The two jobs belong to different parties. The **network key** lets the Network Server check frames; the **application key** protects the data. With separate keys, the network operator can run the network **without reading your data**.
 
 ### SEC-ST-03
-The **Message Integrity Code**, **4 bytes**, computed from the **(encrypted) frame** and the **NwkSKey**. The NS recomputes it on reception: transmitted MIC = generated MIC ⇒ the frame is **authenticated** [p.44–45][b44].
+**No.** Encryption hides content but doesn't stop someone flipping bits, which would silently change the decrypted value. The **MIC** detects any change and proves the sender holds the key.
 
 ### SEC-ST-04
-Device: **encrypt** the user data with the AppSKey, **then** add the MIC computed with the NwkSKey. Server: **check the MIC first**; **decrypt only if authentication succeeds** [p.45][b45].
+The Network Server can verify a frame **without decrypting it**, so it never needs the application key. Forged frames are dropped immediately, before any decryption takes place.
 
 ### SEC-ST-05
-The **same key** encrypts on the device and decrypts on the Application Server [p.44][b44].
+Both sides already hold the same key. The receiver **recomputes** the code from the received frame with its copy of the key and compares. An attacker without the key can't produce a matching code.
+
+### SEC-ST-06
+Long codes would waste scarce airtime. Guessing would take billions of tries for one frame, each one a radio transmission on a slow, airtime-limited channel, so brute force over the air isn't practical.
+
+### SEC-ST-07
+Both can read the **headers**: address, counter, port. Neither can read the **encrypted payload** without the application key. The gateway can't even verify the MIC.
 
 ---
 
 ## 2. End-to-End Security
 📖 Review: [End-to-end security](../LoRaWAN-Mind_Map/Security_Activation/End_to_End_Security.md)
 
-### SEC-ST-06
-The user message is **encrypted on the end-device** and **decrypted only on the user's application side** (e.g. the IoT platform) [p.43][b43].
-
-### SEC-ST-07
-**End-to-end security is not enabled**: the NS and AS run in the **same infrastructure**, so the server operator can read your data [p.43][b43].
-
 ### SEC-ST-08
-(1) **Integrate your own Application Server**, holding the AppSKey (made easier once NS ↔ AS communication is normalized) [p.43–44][b43]; (2) use a **Join Server**, so that the AppSKey is never known by the NS [p.55][b55].
-
-### SEC-ST-21
-The join is handled by the JS instead of the NS → the **AppSKey is not known by the Network Server**, which therefore **cannot access user data** — "a great improvement in terms of security" [p.55][b55]. It also makes **changing network** easy.
-
----
-
-## 3. ABP
-📖 Review: [ABP](../LoRaWAN-Mind_Map/Security_Activation/ABP.md)
+Data is encrypted on the device and decrypted only on the **user's side**, so no intermediary in between can read it.
 
 ### SEC-ST-09
-**DevAddr** (identification), **NwkSKey** (authentication), **AppSKey** (encryption). Provided by **ABP** or **OTAA** [p.49][b49].
+The provider holds the application key, so there is **no end-to-end security**: it can read your data. For sensitive data, your security policy may not accept that.
 
 ### SEC-ST-10
-**Static** DevAddr, NwkSKey and AppSKey are **stored in the device** and the **same values in the LoRaWAN server**; once configured, the device can send and receive **immediately** — the simplest method, for prototypes [p.49–50][b49].
+Keep the **application key on your side**: run your own Application Server, so the operator only forwards encrypted payloads. A separate **Join Server** helps by deriving keys without giving the application key to the Network Server.
 
 ### SEC-ST-11
-ABP doesn't need it on air, but the **NS uses the DevEUI to identify** its registered devices [p.77][b77].
+**Not necessarily.** If the data is decrypted in the provider's server and then re-encrypted for HTTPS, it is **in clear in between**. That is two protected segments, not end-to-end.
 
 ---
 
-## 4. OTAA and the Join Procedure
-📖 Review: [OTAA — the Join procedure](../LoRaWAN-Mind_Map/Security_Activation/OTAA_Join.md)
+## 3. Activating a Device
+📖 Review: [ABP](../LoRaWAN-Mind_Map/Security_Activation/ABP.md) · [OTAA — the Join procedure](../LoRaWAN-Mind_Map/Security_Activation/OTAA_Join.md)
 
 ### SEC-ST-12
-**DevEUI**, **AppEUI/JoinEUI**, **AppKey** — the same three values are known by the server [p.50][b50].
+A **device address** and the **two session keys**. Activation is how those get to both sides.
 
 ### SEC-ST-13
-**8 bytes**, always unique. The DevEUI is like an **Ethernet MAC address** (often fixed in factory firmware) [p.51][b51].
+**ABP**: address and session keys are written in advance into the device and the server. **OTAA**: the device starts with a long-term root key and negotiates a fresh address and session keys with the network through a join exchange.
 
 ### SEC-ST-14
-It **authenticates the Join-Request**, **encrypts the Join-Accept**, and **generates the session keys** [p.51][b51].
+Both hold the same **root key**. The join exchange shares only non-secret random values, and each side **computes** the keys from them. A listener sees the values but, without the root key, can't derive the keys.
 
 ### SEC-ST-15
-Up to 1.0.3 the field identified an **application** (AppEUI); from **1.0.4** it identifies a **Join Server** (JoinEUI). Without a Join Server, use **0000000000000000** [p.51–52][b51].
+The Join-Request only carries identifiers and a nonce, with nothing secret, and the server must read it to find the right root key. It is **authenticated**, so nobody can fake it. The Join-Accept carries settings such as the assigned address, and is **encrypted**.
 
 ### SEC-ST-16
-**JoinEUI (8 B) · DevEUI (8 B) · DevNonce (2 B)** plus a **4-byte MIC** computed with the AppKey. It is **not encrypted**: DevEUI and JoinEUI are visible in gateway and NS logs [p.53][b53].
+Otherwise an attacker could **replay an old join** and make the parties reuse old keys. Fresh values give new session keys at each join.
 
 ### SEC-ST-17
-**JoinNonce (3) · NetID (3) · DevAddr (4) · DLSettings (1) · RXDelay (1) · CFList (16, optional)** [p.54][b54].
+Its **radio configuration**: receive-window settings, the delay before the first window, and extra channels. Devices can thus adapt to the network automatically instead of having these values built into their firmware.
 
 ### SEC-ST-18
-**No.** The device **computes** the same NwkSKey and AppSKey from the Join-Accept content (**JoinNonce**, NetID…) and its AppKey [p.54][b54].
-**Trap:** keys never travel over the air.
+That identifier tells the network **which Join Server** handles the device. With no separate Join Server, there is nothing to look up, as the Network Server handles the join itself.
 
 ### SEC-ST-19
-**5 s (RX1)** or **6 s (RX2)** after the Join-Request [p.54][b54].
+Reverse the bytes: device **E24F43FFFE44BFEE**, nonce **0x3A3C**. The Join-Request is **authenticated but not encrypted**, so anyone listening can read these fields.
 
 ### SEC-ST-20
-Device: **DevAddr, NwkSKey, AppSKey** · NS: **DevAddr, NwkSKey** · AS: **AppSKey** (transferred in step 5) [p.53][b53].
-
-### SEC-ST-30
-MHDR **00** = Join-Request · JoinEUI **0000000000000000** · DevEUI bytes reversed → **E24F43FFFE44BFEE** · DevNonce `3c 3a` → **0x3A3C** · MIC **06ED7AF5**. Fields travel **little-endian** [p.54][b54].
+**Device**: all three. **Network Server**: address and network key. **Application Server**: application key. Each party holds only what it needs.
 
 ---
 
-## 5. Replay Attacks and Frame Counters
+## 4. Replay Attacks and Counters
 📖 Review: [Replay attacks & frame counters](../LoRaWAN-Mind_Map/Security_Activation/Replay_Frame_Counters.md)
 
+### SEC-ST-21
+The attacker **records a valid frame and sends it again later**. There is no need to understand it: the frame is genuine, so the server would accept it and repeat the action, for example "open the gate".
+
 ### SEC-ST-22
-A hacker **records** encrypted frames and **transmits them again** later. They don't need to understand them: the **Application Server** understands the content, so the action is **repeated** [p.56][b56].
+The server accepts only a counter **greater than the last one seen**, so an old frame is rejected. Changing the counter invalidates the **MIC**, and only the key holder can compute a new one.
 
 ### SEC-ST-23
-The server accepts an uplink only if its counter is **strictly greater** than the last valid one; otherwise it **drops it silently**. Changing the counter breaks the **MIC** (computed with the NwkSKey, which the hacker lacks) [p.56][b56].
+The reset restarts the device's counter at zero, below what the server has seen. Disabling the check makes frames pass again, but **re-opens the replay attack** that it was there to stop.
 
 ### SEC-ST-24
-Each microcontroller **restart resets the counter to 0** while the server's keeps growing. Fixes: (1) let the server **reset/ignore counters** (security risk); (2) use **OTAA** — each join resets both counters; (3) **save the counter in non-volatile memory** — mandatory in the latest specification [p.57][b57].
+Each join creates **new session keys and resets the counters** on both sides. An old frame was protected by old keys, so it can't be replayed in the new session.
 
 ### SEC-ST-25
-The **DevNonce**; per 1.0.4 an OTAA device must **save it in non-volatile memory**, or its Join-Requests are rejected after a reset [p.58][b58].
+**42 and 45** are accepted; 41 and 40 are rejected as replays. A jump only means that some frames were lost, which is normal, and it even helps the network estimate packet loss.
 
 ### SEC-ST-26
-(1) Send a frame and check it on the AS · (2) copy its **PHY payload** from the gateway logs · (3) **disable the frame-counter check** · (4) send a **plain LoRa frame** carrying the stolen PHY payload · (5) the payload shows up again on the AS [p.57][b57].
-
----
-
-## 6. ABP vs OTAA
-📖 Review: [ABP vs OTAA](../LoRaWAN-Mind_Map/Security_Activation/ABP_vs_OTAA.md) · [SEC exercises](../LoRaWAN-Mind_Map/Security_Activation/Self_Test/SEC_Exercises.md)
+A **replay**: someone (or something) re-sent a recorded frame. It could only pass because **counter validation was disabled** on the server.
 
 ### SEC-ST-27
-The key **permanently stored** in the device: the **session keys** (ABP) or the **root key AppKey** (OTAA). They must live in **highly secured memory** [p.55][b55].
+Store the frame counter in **non-volatile memory**, and restore it at start-up, or better, move to **OTAA**.
+
+---
+
+## 5. Choosing an Activation Method
+📖 Review: [ABP vs OTAA](../LoRaWAN-Mind_Map/Security_Activation/ABP_vs_OTAA.md) · [SEC exercises](../LoRaWAN-Mind_Map/Security_Activation/Self_Test/SEC_Exercises.md)
 
 ### SEC-ST-28
-ABP: every **DevAddr and session key** must be copied to the new provider, and nothing guarantees the old one **erased** them — it could keep listening. OTAA: tell the **Join Server** the new NS; the **AppKey stays put** and a new join creates **new session keys** [p.55][b55].
+ABP is **simple**: no join, no downlink needed. OTAA gives **fresh session keys**, automatic radio settings, and easy network changes, so it is both safer and more flexible.
 
 ### SEC-ST-29
-**DLSettings** (RX1/RX2 data rates), **RXDelay** (RX1 delay) and **CFList** (extra channels) — only in the Join-Accept. ABP relies on **MAC commands** (or its firmware) [p.58–59][b58].
+**ABP**: the session keys, which never change, so one theft compromises all past and future traffic of that device. **OTAA**: the root key, which should be kept in protected memory.
+
+### SEC-ST-30
+With ABP, all addresses and keys must be **copied to the new operator**, and the old operator may keep them. With OTAA, a Join Server is pointed at the new network and devices **re-join** with new keys, while the root key never moves.
 
 ### SEC-ST-31
-⭐ MIC = the **first 4 bytes of AES-CMAC**(NwkSKey, B0 | MHDR | FHDR | FPort | FRMPayload), where **B0** holds the direction, DevAddr, the **32-bit FCnt** and the message length. On the book's frame it gives **86EE5074** ✓.
+**OTAA with a Join Server** you control, and root keys in a **secure element** on the devices and a protected store on the server side. This allows key renewal and operator changes.
 
 ### SEC-ST-32
-⭐ AES-128 in **counter mode**: blocks $A_i$ (0x01 | direction | DevAddr | FCnt | i) are encrypted with the **AppSKey** and **XORed** with the payload. With **FPort = 0** (MAC commands only) the **NwkSKey** is used. `D6` → **01** on the book's frame ✓.
+It is the first 4 bytes of **AES-CMAC** with the network key over a block containing direction, address, 32-bit counter and length, followed by the frame. Including them means that a frame **can't be reused** in another direction or at another counter value.
 
 ### SEC-ST-33
-⭐ NwkSKey = AES-128(AppKey, **0x01** | JoinNonce | NetID | DevNonce | pad) · AppSKey = AES-128(AppKey, **0x02** | …). A reused DevNonce lets an attacker **replay an old join** and push the parties back to **old session keys and counters**, re-opening old traffic to replay; hence a **non-repeating, NVM-stored DevNonce**.
+The same inputs give the **same keystream**. XORing two ciphertexts then cancels it and gives the XOR of two plaintexts, which leaks information. This is another reason why **counters must never restart under the same keys**, as happens with careless ABP.
 
 ### SEC-ST-34
-⭐ Root keys **NwkKey** and **AppKey**; session keys **FNwkSIntKey**, **SNwkSIntKey**, **NwkSEncKey** (network) and **AppSKey**; plus **JSIntKey** and **JSEncKey** for join messages.
+A repeated nonce would allow a **recorded join to be replayed**, pushing a party back to old keys and counters, and so re-opening old traffic. Devices must therefore keep it in **non-volatile memory**.
 
 ### SEC-ST-35
-⭐ Both sides keep **32-bit** counters; the NS rebuilds the high 16 bits from the last value it saw. The **full 32-bit** value enters the MIC (B0) and the encryption blocks ($A_i$), so an old frame can never be made valid again; before a counter wraps, the device must **re-join**.
-
----
-
-## 7. Scenarios
-📖 Review: [Replay attacks & frame counters](../LoRaWAN-Mind_Map/Security_Activation/Replay_Frame_Counters.md) · [ABP vs OTAA](../LoRaWAN-Mind_Map/Security_Activation/ABP_vs_OTAA.md) · [SEC exercises](../LoRaWAN-Mind_Map/Security_Activation/Self_Test/SEC_Exercises.md)
+Both sides track the full value. The server **reconstructs the high bits** from the last value it saw, and the full 32 bits enter the MIC and encryption. Before the counter wraps, the device must **re-join**.
 
 ### SEC-ST-36
-A **replay attack**: someone recorded the encrypted frame and sent it again. It got through because the server's **frame-counter check was disabled** (TTN "Resets Frame Counters", ChirpStack "Frame Counter Validation" off) — with the check on, an FCnt not **strictly greater** is dropped [p.56–57][b56].
-
-### SEC-ST-37
-The reset restarted the device's **FCnt at 0**, while the server expects a value **greater than its last one** → frames dropped silently. Production fix: **store FCnt in non-volatile memory** (mandatory in recent versions) — or use **OTAA**, where a re-join resets both counters [p.57][b57].
-**Trap:** disabling the counter check "fixes" it by opening a replay hole.
-
-### SEC-ST-38
-**OTAA with a Join Server**: changing operator = pointing the JS to the new NS and re-joining, with no key copying, and session keys renewed at each join. The **AppKey** lives in **secured memory** (a secure element) in the device, and in the JS/HSM on the server side [p.55][b55].
+It **separates roles** more strictly, for example in roaming: the serving and forwarding networks can each hold only the keys they need, and MAC commands get their own encryption. A compromised party learns less.
 
 ---
 
-## 8. Multiple Choice
+## 6. Multiple Choice
 📖 Review: [SEC Overview](../LoRaWAN-Mind_Map/Security_Activation/SEC_Overview.md)
 
 ### SEC-MC-01
-**Key:** A F · B T · C F · D T
-- **A — False.** The Join-Request is **authenticated (MIC)** but **not encrypted** [p.53][b53].
-- **B — True.** [p.54][b54].
-- **C — False.** Keys are **derived**, not transferred [p.54][b54].
-- **D — True.** JoinEUI, DevEUI, DevNonce [p.53][b53].
+**Key:** A F · B T · C T · D T
+- **A — False.** Both sides derive them; they never travel over the air.
+- **B — True.** The Join-Request isn't encrypted.
+- **C — True.** It is authenticated with the root key.
+- **D — True.** That is OTAA's main advantage.
 
 ### SEC-MC-02
 **Key:** A T · B F · C T · D T
-- **A — True.** [p.44–45][b44].
-- **B — False.** Gateways and the NS cannot understand the user data [p.44][b44].
-- **C — True.** [p.45][b45].
-- **D — True.** [p.44][b44].
+- **A, C, D — True.**
+- **B — False.** Gateways hold no keys.
 
 ### SEC-MC-03
 **Key:** A F · B T · C T · D T
-- **A — False.** It must be **strictly greater** [p.56][b56].
-- **B, C, D — True.** [p.57][b57].
+- **A — False.** The counter must be strictly greater.
+- **B — True.** Frames may have been lost.
+- **C, D — True.**
 
 ### SEC-MC-04
-**Key:** A T · B T · C T · D F
-- **A, B, C — True.** Table 14 [p.59][b59].
-- **D — False.** OTAA stores the **root key** permanently; session keys are **renewed** at each join [p.55][b55].
-
-<!-- refs:start -->
-
-[b40]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=40 "Book, PDF p.40"
-[b43]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=43 "Book, PDF p.43"
-[b44]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=44 "Book, PDF p.44"
-[b45]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=45 "Book, PDF p.45"
-[b49]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=49 "Book, PDF p.49"
-[b50]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=50 "Book, PDF p.50"
-[b51]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=51 "Book, PDF p.51"
-[b53]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=53 "Book, PDF p.53"
-[b54]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=54 "Book, PDF p.54"
-[b55]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=55 "Book, PDF p.55"
-[b56]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=56 "Book, PDF p.56"
-[b57]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=57 "Book, PDF p.57"
-[b58]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=58 "Book, PDF p.58"
-[b59]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=59 "Book, PDF p.59"
-[b77]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=77 "Book, PDF p.77"
-
-<!-- refs:end -->
+**Key:** A F · B T · C T · D T
+- **A — False.** ABP frames are encrypted and authenticated too.
+- **B — True.** It comes in the join response.
+- **C — True.** The join needs a reply.
+- **D — True.** Unless someone changes them by hand.

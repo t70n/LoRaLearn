@@ -1,245 +1,209 @@
 # Subject 4 — Self-Test Answers: LoRaWAN Architecture & MAC
 
-*Questions: [WAN-SelfTest-Questions.md](WAN-SelfTest-Questions.md) · Model answers in one to three sentences, then a **Trap** where useful.*
-
-## How to read the links
-
-| Tag | Source |
-|---|---|
-| **p.N** | the book, **PDF page** N (= printed page + 1); the link opens the PDF at that page |
-| **⭐** | beyond the book (current specifications and practice) |
+*Questions: [WAN-SelfTest-Questions.md](WAN-SelfTest-Questions.md) · Model answers explain the reasoning; a **Trap** flags a classic misconception. Each section links to the sheets to review.*
 
 ---
 
-## 1. The Standard and Its Documents
-📖 Review: [WAN Overview](../LoRaWAN-Mind_Map/LoRaWAN_MAC/WAN_Overview.md) · [Alliance & versions](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Alliance_Versions.md) · [Regional Parameters](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Regional_Parameters.md) · [LoRa vs LoRaWAN](../LoRaWAN-Mind_Map/LoRaWAN_MAC/LoRa_vs_LoRaWAN.md)
+## 1. LoRa, LoRaWAN and the Standard
+📖 Review: [LoRa vs LoRaWAN](../LoRaWAN-Mind_Map/LoRaWAN_MAC/LoRa_vs_LoRaWAN.md) · [Alliance & versions](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Alliance_Versions.md) · [Regional Parameters](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Regional_Parameters.md)
 
 ### WAN-ST-01
-A **non-profit organization founded in 2015** that develops the **LoRaWAN technology and ecosystem** and specifies the standard; any organization can apply to join [p.37][b37].
+**LoRa** is the radio technique: how bits are turned into a signal between two radios. **LoRaWAN** is the network built on top: who talks to whom, how devices are identified and secured, and how data gets from a device to a server.
 
 ### WAN-ST-02
-**1.0.0** (Jan 2015) · **1.0.1** (Feb 2016) · **1.0.2** (Jul 2016) · **1.1** (Oct 2017) · **1.0.3** (Jul 2018) · **1.0.4** (Oct 2020) [p.37][b37].
-**Trap:** 1.1 is **older** than 1.0.3 and 1.0.4.
+Radio rules differ by country while the protocol logic doesn't. Keeping them apart means a **region can be added or changed without touching the protocol**.
 
 ### WAN-ST-03
-**1.0.2** (July 2016) moved the physical layer into the separate **Regional Parameters** document — the first stable release. **1.0.4** (October 2020) is the last 1.0.x [p.37][b37].
+It transmits on **frequencies the gateways don't listen to** (and that it may not even be allowed to use there), so nothing is received. The device and the network must share the same regional plan.
 
 ### WAN-ST-04
-1.1 improved **security and roaming**: new **root and session keys**, new **frame counters**, new **MAC commands**, **JoinEUI** replacing AppEUI. It came early but was **not yet adopted by the industry**, so the book follows **1.0.x** [p.37][b37].
-
-### WAN-ST-05
-- **Specification**: device **classes**, **message and frame formats**, **MAC commands**, **activation** (ABP, OTAA).
-- **Regional Parameters**: per region (EU868, EU433, US915…) — **channel frequencies, data rates, output power, maximum payload size**.
-
-[p.38][b38]
-
-### WAN-ST-06
-So that **regions can be added or modified without impacting** the protocol specification [p.38][b38].
-
-### WAN-ST-07
-**LoRa** = the **modulation** (CSS) and the **physical frame** between two radios. **LoRaWAN** = the **network architecture** (device, gateways, servers) and a **frame format** that lets a device **securely** send data to a server [p.38][b38].
+Versions differ in details both sides must apply identically, such as **keys, frame counters and available commands**. If they disagree, frames may fail authentication or commands may not be understood.
 
 ---
 
 ## 2. Network Architecture
 📖 Review: [Network architecture](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Network_Architecture.md)
 
+### WAN-ST-05
+The **device** sends a radio frame. **Gateways** in range receive it and forward it over the Internet. The **Network Server** removes duplicates and checks it is genuine. The **Application Server** decrypts the data. The **IoT platform** stores and displays it for the user.
+
+### WAN-ST-06
+Attachment would need signalling and handovers, which cost energy. A device simply **broadcasts**, and every gateway that hears it forwards the frame. The device doesn't even need to know gateways exist.
+
+### WAN-ST-07
+It gives **diversity**: if one gateway misses the frame because of a collision or an obstacle, another may hear it. Extra gateways also let the network choose the best one for a downlink. The Network Server just discards the duplicates.
+
 ### WAN-ST-08
-**End-devices → gateways → Network Server → Application Server → IoT platform → user** [p.39][b39]. The last two are "a classic web service", outside LoRaWAN.
+Devices aren't scheduled: any device may transmit at any moment, on any channel, at any SF. A gateway that listened to only one combination would miss the rest.
 
 ### WAN-ST-09
-**No.** **All gateways in its coverage area** receive its messages and forward them [p.39][b39]; the NS then removes the duplicates.
+A gateway only relays frames, so a stolen or compromised gateway reveals **no user data** and can't forge frames. Gateways stay cheap and simple, and can even be run by third parties.
 
 ### WAN-ST-10
-It **listens to all channels and all SFs at the same time** and forwards each received frame over the Internet (Wi-Fi, 3G/4G/5G, Ethernet, LTE-M backhaul) to the **NS configured in it**. It has a unique **64-bit EUI** used to register it [p.40][b40].
+Relaying means **listening all the time**, which would drain batteries. In a star, a device only wakes to transmit, and all complexity stays in the infrastructure.
 
 ### WAN-ST-11
-(1) **Remove duplicate packets** (several gateways forward the same frame); (2) **authenticate** each frame with the **NwkSKey** (authentication, not encryption) — drop it if it fails, forward it to the AS otherwise [p.40–41][b40].
+**Nothing.** Devices aren't tied to a gateway, so frames are simply received by the remaining gateways in range. Only devices that were heard by the failed gateway alone lose coverage.
 
 ### WAN-ST-12
-**Network Server + Application Server**. It is **not** defined by the LoRa Alliance: the book uses it to combine authentication (NS) and encryption (AS) [p.42][b42].
-
-### WAN-ST-13
-A **connector** to the AS (HTTP or MQTT; HTTPS/MQTTS in production) · a **database** · a **dashboard** (web page or mobile app) [p.41–42][b41].
+The server has the **global view**: it sees every gateway's measurements for every device, and it isn't limited by battery or CPU. Devices stay cheap, simple and low-power, and the network's behaviour can evolve without touching the devices.
 
 ---
 
 ## 3. Device Classes and Downlink
 📖 Review: [Classes A, B, C](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Device_Classes.md)
 
+### WAN-ST-13
+**Energy versus downlink availability.** A listens only just after sending; B also listens at scheduled moments; C listens all the time. The easier it is to reach a device, the more energy it uses.
+
 ### WAN-ST-14
-**RX1** opens **1 s ± 20 µs** after the end of the uplink, on the **same channel, SF and bandwidth** as the uplink. **RX2** opens at **2 s ± 20 µs**, with **configurable but static** channel, SF and bandwidth. Both delays can be changed by the NS configuration [p.46][b46].
+Listening costs energy, and the device spends nearly all its time asleep. Right after an uplink it is already awake, and the network knows it is there and can answer.
 
 ### WAN-ST-15
-**No** — RX1 **or** RX2, not both. If a frame for the device arrives in RX1, **RX2 is not opened** [p.46][b46].
+The uplink has just proved that its settings work, so the first window reuses them. The second is a **fallback**: fixed, usually robust settings the network can rely on, for example if the gateway was busy during the first window.
 
 ### WAN-ST-16
-Class B adds **receive windows at scheduled times**, synchronized by **beacons** that gateways transmit regularly → reachable **without transmitting**, at a higher consumption. Fully specified since **1.0.3** [p.47][b47].
+The network chooses the gateway from the **last uplink**. Before any uplink it has no idea where the device is, and broadcasting from every gateway isn't an option.
 
 ### WAN-ST-17
-Receive windows **constantly open** between two uplinks, using the **RX2 parameters** (RX1 still behaves as in class A). **Always reachable**, **most energy-consuming** [p.47–48][b47].
+Its extra listening slots are scheduled, so the device and the network must **share the same clock**. Beacons give the device that time reference without it having to transmit.
 
 ### WAN-ST-18
-B and C **keep RX1 and RX2** after each uplink, so they are class A plus extra windows. **All devices start and join as class A**, then may switch if their firmware supports it [p.46–48][b46].
+Every class B or C device keeps the class A behaviour, with its receive windows after each uplink. Extra listening is added on top, which is why all devices can start out as class A.
 
 ### WAN-ST-19
-The gateway that **received the last uplink**; if several did, the NS picks the best **RSSI**. A device that has **never transmitted** cannot be reached, whatever its class [p.49][b49].
-
----
-
-## 4. Frame Types
-📖 Review: [Confirmed & unconfirmed frames](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Confirmed_Frames.md)
+First window at **t = 1 s** on 868.3 MHz at SF10; second window at **t = 2 s** on the fixed fallback channel and data rate. If a frame for the device arrives in the first window, **the second isn't opened**.
 
 ### WAN-ST-20
-**UnconfirmedDataUp · ConfirmedDataUp · UnconfirmedDataDown · ConfirmedDataDown** (in the MAC header's MType field) [p.60–63][b60].
+(a) **A**: lowest energy, rare downlinks. (b) **C**: always listening, and power is available. (c) **B**: scheduled listening gives a predictable delay without class C's consumption.
 
 ### WAN-ST-21
-Confirmed **uplink**: the NS sends a **downlink with the ACK flag** right after it. Confirmed **downlink**: the device sets the **ACK flag in its next uplink** [p.61–63][b61].
+Up to about **one hour**: the command waits for the next uplink. Options: uplink more often (more energy), or use **class B or C** (listening costs energy too).
 
 ### WAN-ST-22
-A downlink flag telling the device that **more downlinks are queued** on the server (only one is sent at a time). The **device decides** whether to send extra uplinks to fetch them faster [p.62][b62].
+Closer slots mean **shorter downlink delay** but **more energy**, since the device wakes more often; widely spaced slots do the opposite. The period is chosen per application. All of it depends on devices staying synchronized, which is why gateways need accurate time.
+
+---
+
+## 4. Confirmed and Unconfirmed Traffic
+📖 Review: [Confirmed & unconfirmed frames](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Confirmed_Frames.md)
 
 ### WAN-ST-23
-At the **next uplink** (FCnt = 2): in class A a downlink can only follow an uplink, so it leaves in that uplink's RX1/RX2 [p.61][b61].
+You **learn that it arrived**, and it can be retransmitted if it didn't. The price is more energy and, above all, consumption of the network's scarce downlink capacity.
 
 ### WAN-ST-24
-LoRaWAN **downlink capabilities are limited**, so acknowledgments and downlinks should be kept to a minimum [p.63][b63]. ⭐ Physically, a gateway that transmits **cannot receive** on any channel, and it is bound by the **duty cycle** too.
-
----
-
-## 5. MAC Commands
-📖 Review: [MAC commands](../LoRaWAN-Mind_Map/LoRaWAN_MAC/MAC_Commands.md)
+Each confirmation is a **downlink**. While a gateway transmits it can't receive, and its own airtime is limited too. Many confirmed devices can degrade the network for everyone.
+**Trap:** most sensor applications tolerate an occasional lost reading: the next one replaces it.
 
 ### WAN-ST-25
-**Network-administration** messages exchanged between the **Network Server** and the **device's LoRaWAN stack**, each with a **CID**. The **Application Server** and the device's **user application** must never see them [p.63–64][b63].
+Reusing a frame that is being sent anyway **saves airtime**. A single bit can confirm reception and share the frame with data.
 
 ### WAN-ST-26
-- **LinkCheckReq** (device): validate connectivity; the answer gives the link **margin**.
-- **LinkADRReq** (NS): change **DR, TX power, redundancy, channel mask**.
-- **DevStatusReq** (NS): ask the device's status → **battery** and **radio status**.
-- **DeviceTimeReq** (device): ask for the current **GPS time**.
-
-[p.64][b64]
-
----
-
-## 6. Data Rate, ADR, Channels and Power
-📖 Review: [Data Rate & ADR](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Data_Rates_ADR.md) · [Channels](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Channels_Frequency_Plans.md) · [Power, SF & range](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Power_Range_Tradeoff.md)
+A class A device receives one downlink per uplink, so a queue could take a long time to drain. Only the device knows what it can afford, so **it decides** whether to spend the energy on extra uplinks.
 
 ### WAN-ST-27
-**DR0** SF12 · **DR1** SF11 · **DR2** SF10 · **DR3** SF9 · **DR4** SF8 · **DR5** SF7 — all at 125 kHz — and **DR6** SF7 at **250 kHz** [p.65][b65].
-**Trap:** DR goes **up** when SF goes **down**.
+Downlink 1 confirms **uplink 2**; uplink 3 confirms **downlink 1**; downlink 2 confirms **uplink 3** and exists only for that. Four frames carry two exchanges: confirmed traffic should stay **the exception**.
 
 ### WAN-ST-28
-The **Network Server**. It compares the **RSSI** with the sensitivity + margin and the **SNR** with the minimum SNR + margin, and estimates **packet loss** from frame-counter gaps, **averaged over several uplinks**. The algorithm is **not defined by the specification**: each NS has its own [p.65][b65].
+100 ACKs per minute × 0.15 s = 15 s per minute, about **25 %**. During that time the gateway **hears nothing on any channel**, and it also breaks duty-cycle limits far below that level. Confirming everything doesn't scale.
+
+---
+
+## 5. Network Management and Adaptive Data Rate
+📖 Review: [MAC commands](../LoRaWAN-Mind_Map/LoRaWAN_MAC/MAC_Commands.md) · [Data Rate & ADR](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Data_Rates_ADR.md)
 
 ### WAN-ST-29
-0x51 → **DR5 = SF7** (high nibble) and **TXPower index 1** (low nibble); ChMask 0x00FF → **channels 0–7** enabled; **NbTrans 1** → one transmission per uplink. Status 0x07 → **channel mask, data rate and power all accepted**; the next uplink is at SF7 [p.67–68][b67].
+They let the **network manage the device's radio**: data rate, power, channels, timing, status. They are a conversation between the Network Server and the device's LoRaWAN stack, and the application never sees them.
 
 ### WAN-ST-30
-LinkADRReq must **ride on a downlink**; with no downlink, no optimization. After a long silence the device sets **ADRAckReq** to force an answer. If still nothing arrives, it considers the link **lost** and **increases SF / PT** until it reconnects [p.68–69][b68].
+They are **network housekeeping**. Keeping them in the stack separates concerns: application code doesn't depend on radio management, and the network can change settings without affecting it.
 
 ### WAN-ST-31
-The number of times **each unconfirmed uplink is transmitted**, set by the NS in LinkADRReq [p.69][b69].
+This is **piggybacking**: using a frame that goes out anyway saves airtime and energy, which is precious on such a slow network.
 
 ### WAN-ST-32
-**868.1, 868.3, 868.5 MHz** (DR0–DR5, up and down). Networks add **867.1, 867.3, 867.5, 867.7, 867.9 MHz** and the downlink channel **869.525 MHz** [p.70][b70].
+Give each device the **fastest data rate and lowest power its link allows**. This saves battery, shortens airtime, reduces collisions and increases network capacity.
 
 ### WAN-ST-33
-OTAA: the **CFList** of the Join-Accept carries **channels 3 to 7** (8 channels max) [p.58][b58]. ABP: only the **3 mandatory** channels, unless the others are **stored in the firmware** [p.70][b70] (or added by NewChannelReq).
+The device can't tell how well it is heard. The **network measures every uplink at the gateways** and knows the signal quality and losses. The device only needs to allow ADR and obey.
 
 ### WAN-ST-34
-**867.1, 867.3 and 867.9 MHz** (DR0–DR5), so that another operator's gateways can receive a roaming device [p.70][b70].
+Radio conditions fluctuate, and a single good frame proves little. Averaging avoids chasing noise, and the **margin** protects the link when conditions degrade, otherwise frames would be lost.
 
 ### WAN-ST-35
-ToA falls from **1,155 ms to 46 ms** (÷ ≈ 25), but the sensitivity goes from **−137 to −123 dBm** (14 dB less) → shorter range [p.71][b71].
+Its link changes faster than the network can measure and react. The data rate chosen for yesterday's position may fail today, so such devices usually use a fixed, robust setting.
 
 ### WAN-ST-36
-⭐ Beacons every **128 s**; ping slots every **$2^k$ s** (k = 0…7, i.e. 1 s to 128 s), negotiated with **PingSlotInfoReq**; EU868 beacons on **869.525 MHz at DR3** (SF9).
+It explicitly **asks for an answer** with a flag in its uplinks. If nothing comes back, it assumes the link is lost and **gradually falls back** to more power and a lower data rate. Otherwise a device whose link has degraded could stay unreachable forever.
 
 ### WAN-ST-37
-⭐ Regional Parameters default: **869.525 MHz, DR0 (SF12)**. **TTN uses DR3 (SF9)**. An OTAA device learns it from **DLSettings** in the Join-Accept (or the NS sends **RXParamSetupReq**).
+Surplus: 5 − (−20) − 10 = **15 dB**, so **5 steps**: from SF12 to **SF7**. Airtime falls by about 25 times; any margin left over could reduce transmit power.
 
 ### WAN-ST-38
-⭐ The device counts uplinks without any downlink. At **ADR_ACK_LIMIT = 64** it sets **ADRAckReq**; after **ADR_ACK_DELAY = 32** more without an answer it first raises TX power to the maximum, then **lowers the DR one step every 32 uplinks**, and finally re-enables the default channels.
+Use **SF7** (data rate 5), **power index 1**, channels **0 to 7** enabled, and send each uplink **once**.
 
 ### WAN-ST-39
-⭐ (1) A gateway is **half-duplex**: while it transmits a downlink it **cannot receive any uplink** on any channel. (2) Its transmissions are bound by the **duty cycle** too (even the 10 % RX2 sub-band). Each confirmed uplink costs one of these scarce downlinks.
+**Repetitions** fight random collisions and interference, but cost airtime and don't help a link that is too weak. **A lower data rate** helps a weak signal but lengthens every frame, making collisions more likely. So: repetitions when the link is strong but disturbed, a lower data rate when it is weak.
 
 ---
 
-## 7. Scenarios
-📖 Review: [Classes A, B, C](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Device_Classes.md) · [Confirmed frames](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Confirmed_Frames.md) · [MAC layer fields](../LoRaWAN-Mind_Map/Frame/MAC_Layer_Fields.md) · [WAN exercises](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Self_Test/WAN_Exercises.md)
+## 6. Data Rates, Channels and Power
+📖 Review: [Channels & frequency plans](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Channels_Frequency_Plans.md) · [Power, SF & range](../LoRaWAN-Mind_Map/LoRaWAN_MAC/Power_Range_Tradeoff.md) · [MAC layer fields](../LoRaWAN-Mind_Map/Frame/MAC_Layer_Fields.md)
 
 ### WAN-ST-40
-**RX1 at t = 1 s** (± 20 µs) on **868.3 MHz, SF10, 125 kHz** — the uplink's settings. **RX2 at t = 2 s** on the **fixed** RX2 settings: 869.525 MHz at the network's RX2 data rate [p.46][b46], [p.70][b70].
+The number ranks **speed**: a lower SF sends bits faster. The slowest and most robust setting (SF12) is therefore data rate 0.
+**Trap:** high DR means *less* range, not more.
 
 ### WAN-ST-41
-(a) **Class A** — lowest power, rare downlinks · (b) **Class C** — always listening, mains power · (c) **Class B** — beacon-scheduled slots: reachable regularly without transmitting, cheaper than C [p.45–49][b45].
+Spreading traffic over frequencies **reduces collisions**, lets the network carry more, and limits the damage of interference on any single channel.
 
 ### WAN-ST-42
-NFCnt=1's ACK confirms **FCnt=2**; FCnt=3's ACK confirms **NFCnt=1**; the empty NFCnt=2 exists only to confirm **FCnt=3** [p.63][b63]. Four frames for two exchanges: **keep confirmed traffic rare**.
+The frames would otherwise stay on the air far too long, with more risk of collisions, more airtime and more drift. Limiting the size **keeps the time on air acceptable**.
 
 ### WAN-ST-43
-**No**: the maximum at DR0 is **51 bytes** [p.81][b81]. Options: move to **DR3 (115 B)** or **DR4+ (242 B)** if the link margin allows, **split** the data over two frames, or **pack/compress** it.
+It only demodulates the channels it is set to. If they don't match the devices' channels, **frames pass unheard**, even though the radio link is excellent.
+
+### WAN-ST-44
+**Use a faster data rate** (needs a stronger link); **split the data** into two frames (more airtime, risk of partial loss); **compress or pack** the data (more firmware work). Often the last is the best first step.
+
+### WAN-ST-45
+**Device**: about half the energy per frame, and it may send more often. **Network**: half the channel occupancy, so fewer collisions for everyone. This is why a margin shouldn't be left unused.
+
+### WAN-ST-46
+Without a join it never received network B's receive-window settings, so it listens at the **wrong SF**. Fix: configure them in the firmware, let the network send them with a MAC command, or use over-the-air activation, which delivers them.
+
+### WAN-ST-47
+A gateway serves **many devices** with one transmitter, so its downlinks need more airtime than any device, and a higher power compensates for distance. A permissive sub-band gives the shared fallback the capacity it needs.
+
+### WAN-ST-48
+Uplink capacity scales with channels and gateways, since a gateway receives many frames at once. Downlink doesn't: a gateway **transmits one frame at a time**, is **deaf on all channels** meanwhile, and is **duty-cycle limited** itself.
 
 ---
 
-## 8. Multiple Choice
+## 7. Multiple Choice
 📖 Review: [WAN Overview](../LoRaWAN-Mind_Map/LoRaWAN_MAC/WAN_Overview.md)
 
 ### WAN-MC-01
 **Key:** A T · B F · C F · D T
-- **A — True.** 1 s ± 20 µs [p.46][b46].
-- **B — False.** RX2 uses **fixed** parameters; **RX1** reuses the uplink's.
-- **C — False.** One or the other [p.46][b46].
-- **D — True.** [p.46][b46].
+- **A, D — True.** This is the essence of class A.
+- **B — False.** The second window uses fixed settings.
+- **C — False.** One or the other.
 
 ### WAN-MC-02
 **Key:** A T · B T · C F · D T
-- **A, B — True.** Table 15 [p.64][b64].
-- **C — False.** The AS **never** receives MAC commands [p.63][b63].
-- **D — True.** Piggybacking [p.66][b66].
+- **A, B, D — True.**
+- **C — False.** They stay within the LoRaWAN stack.
 
 ### WAN-MC-03
-**Key:** A F · B T · C F · D T
-- **A — False.** The **NS** decides; the device only enables ADR [p.65–66][b65].
-- **B — True.** Table 16 [p.65][b65].
-- **C — False.** Each NS has its own algorithm [p.65][b65].
-- **D — True.** [p.68][b68].
+**Key:** A F · B T · C T · D F
+- **A — False.** The network decides, from what the gateways measure.
+- **B — True.** It has no margin to spend.
+- **C — True.** Shorter frames mean fewer collisions.
+- **D — False.** Their links change too quickly.
 
 ### WAN-MC-04
-**Key:** A F · B T · C T · D F
-- **A — False.** Gateways forward frames as received; the **AS** decrypts [p.41][b41].
-- **B — True.** [p.40][b40].
-- **C — True.** [p.40][b40].
-- **D — False.** The IoT platform is a classic web service, outside LoRaWAN [p.39][b39].
-
-<!-- refs:start -->
-
-[b37]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=37 "Book, PDF p.37"
-[b38]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=38 "Book, PDF p.38"
-[b39]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=39 "Book, PDF p.39"
-[b40]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=40 "Book, PDF p.40"
-[b41]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=41 "Book, PDF p.41"
-[b42]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=42 "Book, PDF p.42"
-[b45]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=45 "Book, PDF p.45"
-[b46]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=46 "Book, PDF p.46"
-[b47]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=47 "Book, PDF p.47"
-[b49]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=49 "Book, PDF p.49"
-[b58]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=58 "Book, PDF p.58"
-[b60]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=60 "Book, PDF p.60"
-[b61]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=61 "Book, PDF p.61"
-[b62]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=62 "Book, PDF p.62"
-[b63]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=63 "Book, PDF p.63"
-[b64]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=64 "Book, PDF p.64"
-[b65]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=65 "Book, PDF p.65"
-[b66]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=66 "Book, PDF p.66"
-[b67]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=67 "Book, PDF p.67"
-[b68]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=68 "Book, PDF p.68"
-[b69]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=69 "Book, PDF p.69"
-[b70]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=70 "Book, PDF p.70"
-[b71]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=71 "Book, PDF p.71"
-[b81]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=81 "Book, PDF p.81"
-
-<!-- refs:end -->
+**Key:** A F · B T · C F · D T
+- **A — False.** Gateways relay frames without any keys.
+- **B — True.**
+- **C — False.** It broadcasts; any gateway in range may hear it.
+- **D — True.** Devices aren't tied to a gateway.

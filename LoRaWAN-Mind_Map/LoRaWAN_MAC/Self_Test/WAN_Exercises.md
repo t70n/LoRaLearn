@@ -1,6 +1,6 @@
 # WAN — Exercises (answers hidden: click ▸ to reveal)
 
-*Scenario exercises built on the book's captures and tables (Ch. 4, §4.1–4.3, §4.6–4.8). Book exercises on security/activation are in [SEC exercises](../../Security_Activation/Self_Test/SEC_Exercises.md).*
+*Scenario exercises on the MAC layer: timing, classes, channels and ADR. Security and activation are in the [SEC exercises](../../Security_Activation/Self_Test/SEC_Exercises.md).*
 
 ---
 
@@ -31,7 +31,7 @@ NFCnt=1's ACK confirms **FCnt=2**; FCnt=3's ACK confirms **NFCnt=1**; NFCnt=2 (e
 **E5 — Decode a LinkADRReq.** A downlink carries `DataRate_TXPower = 0x51`, `ChMask = 0x00FF`, `ChMaskCntl = 0`, `NbTrans = 1`. What does the NS ask?
 <details><summary>Answer</summary>
 
-High nibble **5 → DR5 = SF7/125 kHz**; low nibble **TXPower index 1**; channels **0–7 enabled**; send each uplink **once**. The device answers **LinkADRAns Status 0x07** (channel mask, data rate and power all accepted). *(Beyond the book: TXPower 1 = MaxEIRP − 2 dB = 14 dBm EIRP in EU868.)* → [ADR](../Data_Rates_ADR.md)
+High nibble **5 → DR5 = SF7/125 kHz**; low nibble **TXPower index 1**; channels **0–7 enabled**; send each uplink **once**. The device answers **LinkADRAns Status 0x07** (channel mask, data rate and power all accepted). *(TXPower 1 = MaxEIRP − 2 dB = 14 dBm EIRP in EU868.)* → [ADR](../Data_Rates_ADR.md)
 </details>
 
 **E6 — Silent network.** An ADR-enabled device sends 70 unconfirmed uplinks without any downlink. What does the protocol make it do, and why?
@@ -40,7 +40,7 @@ High nibble **5 → DR5 = SF7/125 kHz**; low nibble **TXPower index 1**; channel
 It sets **ADRAckReq** to force the NS to answer (LinkADRReq can only ride on a downlink). If still nothing comes, it assumes the link is lost and **raises PT / SF** step by step until it reconnects. *(Defaults: ADRAckReq after 64 uplinks, then one step every 32.)* → [ADR](../Data_Rates_ADR.md)
 </details>
 
-**E7 — Channels for ABP.** An ABP device and an OTAA device join the same TTN network in EU868. How many uplink channels does each use by default, and why?
+**E7 — Channels for ABP.** An ABP device and an OTAA device join the same public network in EU868. How many uplink channels does each use by default, and why?
 <details><summary>Answer</summary>
 
 **ABP: 3** (868.1, 868.3, 868.5 MHz) — it never receives a Join-Accept. **OTAA: 8** — 3 mandatory + **5 from the CFList** (867.1–867.9 MHz). ABP can get more only from the firmware or via **NewChannelReq**. → [Channels](../Channels_Frequency_Plans.md)
@@ -58,10 +58,10 @@ It sets **ADRAckReq** to force the NS to answer (LinkADRReq can only ride on a d
 No: max **51 bytes** at DR0–DR2 (EU868). Options: move to **DR3 (115 B)** or **DR4+ (242 B)** if the link allows, **split** the data over two frames, or **compress/pack** it. → [MAC layer](../../Frame/MAC_Layer_Fields.md)
 </details>
 
-**E10 — ⭐ RX2 settings.** Your OTAA device on TTN receives downlinks in RX2 at SF9 but your ABP device configured with "RX2 = SF12" never does. Explain.
+**E10 — RX2 settings.** A network sends its RX2 downlinks at SF9. Your OTAA device receives them, but your ABP device configured with "RX2 = SF12" never does. Explain.
 <details><summary>Answer</summary>
 
-TTN uses **RX2 = 869.525 MHz at DR3 (SF9)**, announced to OTAA devices in **DLSettings**. The ABP device kept the **Regional Parameters default DR0 (SF12)** → it listens at the wrong SF. Fix: configure RX2 = DR3 in the ABP firmware, or let the NS send **RXParamSetupReq**. → [Channels](../Channels_Frequency_Plans.md) · [ABP vs OTAA](../../Security_Activation/ABP_vs_OTAA.md)
+The network uses **RX2 = 869.525 MHz at DR3 (SF9)**, announced to OTAA devices in **DLSettings**. The ABP device kept the **Regional Parameters default DR0 (SF12)** → it listens at the wrong SF. Fix: configure RX2 = DR3 in the ABP firmware, or let the NS send **RXParamSetupReq**. → [Channels](../Channels_Frequency_Plans.md) · [ABP vs OTAA](../../Security_Activation/ABP_vs_OTAA.md)
 </details>
 
 <!-- nav:start -->

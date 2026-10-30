@@ -1,139 +1,94 @@
 # Subject 9 — Self-Test Answers: Designing an End-Device
 
-*Questions: [DEV-SelfTest-Questions.md](DEV-SelfTest-Questions.md) · Model answers in one to three sentences, then a **Trap** where useful.*
-
-## How to read the links
-
-| Tag | Source |
-|---|---|
-| **p.N** | the book, **PDF page** N (= printed page + 1); the link opens the PDF at that page |
-| **⭐** | beyond the book (current specifications and practice) |
+*Questions: [DEV-SelfTest-Questions.md](DEV-SelfTest-Questions.md) · Model answers explain the reasoning; a **Trap** flags a classic misconception. Each section links to the sheets to review.*
 
 ---
 
-## 1. Building Blocks and Stacks
-📖 Review: [DEV Overview](../LoRaWAN-Mind_Map/End_Device/DEV_Overview.md) · [Building blocks & stacks](../LoRaWAN-Mind_Map/End_Device/Building_Blocks_Stacks.md)
+## 1. Building Blocks
+📖 Review: [Building blocks & stacks](../LoRaWAN-Mind_Map/End_Device/Building_Blocks_Stacks.md) · [DEV Overview](../LoRaWAN-Mind_Map/End_Device/DEV_Overview.md)
 
 ### DEV-ST-01
-(1) **User firmware** (sensors, calculations, wake-up and low-power transitions, UI) — unrelated to LoRaWAN; (2) a **LoRaWAN protocol stack**; (3) a **LoRa radio interface** (transceiver) [p.112][b112].
+**Application firmware**: the product's purpose (sensors, sleep, user interface). **LoRaWAN stack**: the protocol (join, frames, keys, timing). **Radio**: turning bits into a LoRa signal and back.
 
 ### DEV-ST-02
-**One part of the stack** (the regional parameters it applies) and the **antenna design**; the transceiver itself can cover several regions [p.112][b112].
+The protocol has **strict timing, security and regional rules**. A stack that is already tested and proven saves months of work, and avoids subtle bugs that could harm the network or fail certification.
 
 ### DEV-ST-03
-**LoRaMac-node** (Semtech): the most famous, for **all microcontrollers**, well maintained. **LMIC** (LoRa MAC in C): preferred on **Arduino** [p.112][b112].
+The receiver must open **within a very narrow time window** after the uplink. If it's late, the device misses its downlink: the protocol's whole design relies on that window.
 
 ### DEV-ST-04
-When the device or module **already integrates a stack** — e.g. a LoRaWAN module driven by AT commands [p.112][b112].
-
----
-
-## 2. The Four Architectures
-📖 Review: [MCU + transceiver](../LoRaWAN-Mind_Map/End_Device/Arch_MCU_Transceiver.md) · [Standalone module](../LoRaWAN-Mind_Map/End_Device/Arch_Standalone_Module.md) · [MCU + LoRaWAN module](../LoRaWAN-Mind_Map/End_Device/Arch_MCU_Module.md) · [Wireless MCU](../LoRaWAN-Mind_Map/End_Device/Arch_Wireless_MCU.md)
+Regional details (channels, data rates, power limits) belong to the **stack's regional layer** and the antenna. The application just says "send these bytes".
 
 ### DEV-ST-05
-**One microcontroller** runs both the **LoRaWAN stack** and the **user application**, and drives a LoRa **transceiver** (e.g. SX1262, which handles modulation and preamble detection) over **SPI** [p.112–113][b112].
+(a) **Application** · (b) **Stack** · (c) **Radio** · (d) **Application** · (e) **Stack**.
 
 ### DEV-ST-06
-✅ **Optimized power consumption**: a single MCU does everything. ❌ **Complex**: you must dive into the stack and make sure stack and application, running on the same MCU, **don't interfere** or steal each other's **resources** [p.113][b113].
+**Application**: nothing. **Stack**: the regional configuration (channels, data rates, power, airtime rules). **Radio**: a multi-band chip can stay, but the **antenna and matching** are tuned to the frequency, so they change.
+
+---
+
+## 2. Dividing the Hardware
+📖 Review: [MCU + transceiver](../LoRaWAN-Mind_Map/End_Device/Arch_MCU_Transceiver.md) · [Standalone module](../LoRaWAN-Mind_Map/End_Device/Arch_Standalone_Module.md) · [MCU + LoRaWAN module](../LoRaWAN-Mind_Map/End_Device/Arch_MCU_Module.md) · [Wireless MCU](../LoRaWAN-Mind_Map/End_Device/Arch_Wireless_MCU.md)
 
 ### DEV-ST-07
-**P-NUCLEO-LRWAN1**: an **STM32L073** (Cortex-M0+) with an **SX1272** transceiver [p.113][b113].
+A **transceiver** is only the radio: it needs a microcontroller and a stack to do anything useful. A **LoRaWAN module** already contains the radio and a microcontroller, and possibly the stack, ready to use.
 
 ### DEV-ST-08
-A small board carrying the **transceiver and a few components** (e.g. a NiceRF module), useful after prototyping when you design your own PCB without a well-equipped RF soldering workshop [p.114][b114].
+Both **share the same CPU and memory**. A long-running sensor task can delay the stack and make it miss a receive window, so you need careful scheduling, and more expertise.
 
 ### DEV-ST-09
-One module containing a **microcontroller** (your application firmware **and** the stack) and a **transceiver**, exposing peripherals (**ADC, I2C, UART, GPIO**) for sensors. Simpler hardware than architecture 1, same software challenge [p.114][b114].
+**Simplicity**: the protocol is hidden, so any small microcontroller can use it. The cost is **two processors**, meaning more price, board space and energy, and less control over the stack.
 
 ### DEV-ST-10
-Module **Murata CMWX1ZZABZ** (needs only an antenna with impedance matching); board ST **Discovery B-L072Z-LRWAN1** [p.115–116][b115].
+The whole protocol, including encryption, runs **in the module**. The host only sends short commands, so it needs almost no resources.
 
 ### DEV-ST-11
-Your microcontroller runs **only the application**; an external **LoRaWAN module** runs the **whole protocol** and is driven over a **serial link** with **AT commands** [p.116–117][b116].
+**Fewer parts**: lower cost, smaller board, lower power, and no chip-to-chip bus to route. You still have to integrate a stack and share resources with it.
 
 ### DEV-ST-12
-The stack runs **on the module** and uses **none** of the application MCU's resources. The price: **two microcontrollers** → higher **cost** and **consumption** [p.116–117][b116].
+**Where the stack and your application run.** With your code inside, there's one processor, with more efficiency and more complexity. With the factory firmware, there are two processors, simple to program, but costlier.
 
 ### DEV-ST-13
-Modules: **RAK Wireless RAK3172**, **Murata CMWX1ZZABZ** with AT-command firmware. Board: **Arduino MKR WAN 1310** (Atmel 32-bit MCU + CMWX1ZZABZ) [p.116–117][b116].
+Radio design and certification are **expensive and risky**. A certified module with a matched antenna path shortens development, which pays off at low volumes.
 
 ### DEV-ST-14
-It is the **first microcontroller with an integrated LoRa transceiver**, on the **same silicon die**. Flavours: **single core (STM32WLEx)** and **dual core (STM32WL5x)**, where stack and application can be separated [p.117–118][b117].
+A **microcontroller + LoRaWAN module**: lowest code complexity and a proven radio; the higher unit cost hardly matters at 100 units.
 
 ### DEV-ST-15
-It is the best in **cost, power consumption and footprint** [p.118][b118].
-
----
-
-## 3. Comparison and Choices
-📖 Review: [Comparing the four](../LoRaWAN-Mind_Map/End_Device/Architecture_Comparison.md) · [DEV exercises](../LoRaWAN-Mind_Map/End_Device/Self_Test/DEV_Exercises.md)
+A **wireless microcontroller**: lowest parts cost, power and footprint. The higher engineering effort is repaid across the volume.
 
 ### DEV-ST-16
-| | Footprint | Cost | Code complexity |
-|---|---|---|---|
-| MCU + transceiver | medium | high | high |
-| Standalone module | low | medium | high |
-| MCU + LoRaWAN module | high | very high | **low** |
-| Wireless MCU | **very low** | **low** | high |
-
-[p.119][b119]
+Keep the board and add a **LoRaWAN module** controlled by text commands over a serial port. Nothing else fits such a short timeline.
 
 ### DEV-ST-17
-**Who writes the firmware inside it.** Architecture 2: **your** application and the stack run in the module. Architecture 3: the module runs **its own** LoRaWAN firmware and **another MCU** drives it with **AT commands** [p.114–117][b114].
+If both sleep deeply, the **sleep currents** add up but stay tiny, and transmit energy dominates. Two processors matter when the sleep current is poorly controlled, or when the host must stay awake for long serial exchanges.
 
 ### DEV-ST-18
-The **wireless MCU (STM32WL)**: lowest **cost** and **footprint**, and the team can handle its **high code complexity** [p.118–119][b118].
+On one core: make the stack's timing **higher priority**, and split long tasks into shorter ones. A **dual-core** chip gives the stack and radio a core of their own, so the application can no longer disturb them.
 
 ### DEV-ST-19
-**MCU + LoRaWAN module**: keep the 8-bit MCU, add a module, send **AT commands** — the **lowest code complexity** [p.117][b117], [p.119][b119].
-
-### DEV-ST-23
-(a) **user firmware** · (b) **stack** · (c) **radio** (transceiver) · (d) **user firmware** · (e) **stack** [p.112–113][b112].
-
-### DEV-ST-24
-**User firmware**: nothing. **Stack**: its **region-specific** part (channels, data rates, power, duty cycle or dwell time). **Radio**: the transceiver can be multi-region, but the **antenna design is region-specific** [p.112][b112].
+In **protected storage**, ideally a **secure element** or a chip with hardware key protection, so firmware bugs or physical attacks can't read it. So you may need extra hardware, or a chip that integrates it.
 
 ### DEV-ST-20
-⭐ **Cortex-M4** for the user application, **Cortex-M0+** for the radio and LoRaWAN stack, communicating through inter-core messaging — timing-critical stack code is isolated from the application.
-
-### DEV-ST-21
-⭐ Any two of: Semtech **LoRa Basics Modem**, **RadioLib** (Arduino), **Zephyr**'s LoRaWAN subsystem, **MCCI LMIC** (the maintained Arduino LMIC).
-
-### DEV-ST-22
-⭐ An **STM32L072** microcontroller and an **SX1276** LoRa transceiver.
+At **1,000 units**, the one-off engineering and certification dominate, so the module wins. At **1,000,000**, each cent per unit outweighs those one-off costs, so the integrated chip wins. The right answer depends on **volume**.
 
 ---
 
-## 4. Multiple Choice
-📖 Review: [DEV Overview](../LoRaWAN-Mind_Map/End_Device/DEV_Overview.md)
+## 3. Multiple Choice
+📖 Review: [Comparing the four](../LoRaWAN-Mind_Map/End_Device/Architecture_Comparison.md) · [DEV exercises](../LoRaWAN-Mind_Map/End_Device/Self_Test/DEV_Exercises.md)
 
 ### DEV-MC-01
-**Key:** A T · B T · C F · D F
-- **A — True.** [p.113][b113].
-- **B — True.** [p.116–117][b116].
-- **C — False.** Same silicon die [p.117][b117].
-- **D — False.** The **stack** (in part) and the **antenna** are region-specific, not the user firmware [p.112][b112].
+**Key:** A F · B T · C T · D F
+- **A — False.** It needs a microcontroller running a stack.
+- **B, C — True.**
+- **D — False.** The stack's regional layer and the antenna are.
 
 ### DEV-MC-02
-**Key:** A T · B F · C T · D T
-- **A, C, D — True.** Table 29 [p.119][b119].
-- **B — False.** The wireless MCU has the **lowest** cost; the MCU + LoRaWAN module the highest.
+**Key:** A T · B T · C F · D T
+- **A, B, D — True.**
+- **C — False.** It depends on how well each one sleeps.
 
 ### DEV-MC-03
-**Key:** A T · B T · C T · D F
-- **A, B, C — True.** [p.112][b112].
-- **D — False.** A certified device **must stick to the specification** [p.112][b112].
-
-<!-- refs:start -->
-
-[b112]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=112 "Book, PDF p.112"
-[b113]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=113 "Book, PDF p.113"
-[b114]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=114 "Book, PDF p.114"
-[b115]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=115 "Book, PDF p.115"
-[b116]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=116 "Book, PDF p.116"
-[b117]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=117 "Book, PDF p.117"
-[b118]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=118 "Book, PDF p.118"
-[b119]: ../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=119 "Book, PDF p.119"
-
-<!-- refs:end -->
+**Key:** A T · B T · C F · D T
+- **A, B, D — True.**
+- **C — False.** Every LoRaWAN device needs one.

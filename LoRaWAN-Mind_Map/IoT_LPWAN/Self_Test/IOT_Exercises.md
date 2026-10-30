@@ -1,35 +1,35 @@
 # IOT — Exercises (answers hidden: click ▸ to reveal)
 
-*Part A = the book's exercises (Ch. 1), worked · Part B = extra exercises in the same spirit · every number re-computed by a short script*
+*Part A = core exercises · Part B = further exercises · every number re-computed by a short script*
 
 ---
 
-## Part A — The book's exercises
+## Part A — Core exercises
 
-**A1 — Finish Table 4 (User 2, [p.14][b14]).** User 2 sends `0 1 0 1` with code `1 1 −1 −1`. Fill blocks 3 and 4 of rows 3', 5' and 6'.
+**A1 — Spread and despread.** A user sends the bits `0 1 0 1` with the code `1 1 −1 −1` (bit 1 sends the code, bit 0 sends nothing). The receiver multiplies what it gets by the code and averages the four results. Give the transmitted chips and the decoded bit for the last two bits.
 <details><summary>Answer</summary>
 
-Block 3 (bit 0): transmitted `0 0 0 0`, decoded `0 0 0 0`, message **0**. Block 4 (bit 1): transmitted `1 1 −1 −1`, decoded `1 1 1 1`, message 4/4 = **1**. Received message: **0 1 0 1** ✓. → [Spreading codes](../Spreading_Codes_CDMA.md)
+Third bit (0): transmitted `0 0 0 0`, decoded `0 0 0 0`, message **0**. Fourth bit (1): transmitted `1 1 −1 −1`, decoded `1 1 1 1`, message 4/4 = **1**. Received message: **0 1 0 1** ✓. → [Spreading codes](../Spreading_Codes_CDMA.md)
 </details>
 
-**A2 — Finish Table 5 (User 3).** User 3 sends `1 1 0 0` with code `1 −1 −1 1`. Fill blocks 3 and 4.
+**A2 — Another user.** A second user sends `1 1 0 0` with the code `1 −1 −1 1`. Same question for the last two bits.
 <details><summary>Answer</summary>
 
 Both bits are 0 → transmitted `0 0 0 0`, decoded `0 0 0 0`, message **0** and **0**. Received: **1 1 0 0** ✓.
 </details>
 
-**A3 — Finish Tables 6–7 (simultaneous transmission, [p.14–15][b14]).** Compute the summed signal for blocks 3 and 4, then decode it for the three users.
+**A3 — Simultaneous transmission.** Users 1, 2 and 3 send `1 0 1 0`, `0 1 0 1` and `1 1 0 0` at the same time, with the codes `1 −1 1 −1`, `1 1 −1 −1` and `1 −1 −1 1`. Compute the summed signal for the third and fourth bits, then decode it for the three users.
 <details><summary>Answer</summary>
 
-Σ block 3 = `1 −1 1 −1` (only User 1 sends a 1) · Σ block 4 = `1 1 −1 −1` (only User 2).
-- User 1: block 3 × `1 −1 1 −1` = `1 1 1 1` → **1**; block 4 → `1 −1 −1 1` → **0** → full message **1 0 1 0** ✓
-- User 2: block 3 → `1 −1 −1 1` → **0**; block 4 → `1 1 1 1` → **1** → **0 1 0 1** ✓
-- User 3: block 3 → `1 1 −1 −1` → **0**; block 4 → `1 −1 1 −1` → **0** → **1 1 0 0** ✓
+Sum for bit 3 = `1 −1 1 −1` (only User 1 sends a 1) · sum for bit 4 = `1 1 −1 −1` (only User 2).
+- User 1: bit 3 × `1 −1 1 −1` = `1 1 1 1` → **1**; bit 4 → `1 −1 −1 1` → **0** → full message **1 0 1 0** ✓
+- User 2: bit 3 → `1 −1 −1 1` → **0**; bit 4 → `1 1 1 1` → **1** → **0 1 0 1** ✓
+- User 3: bit 3 → `1 1 −1 −1` → **0**; bit 4 → `1 −1 1 −1` → **0** → **1 1 0 0** ✓
 </details>
 
 ---
 
-## Part B — Extra exercises
+## Part B — Further exercises
 
 **B1 — Check orthogonality.** Show that codes `1 −1 1 −1` and `1 1 −1 −1` are orthogonal, and that a code is not orthogonal to itself.
 <details><summary>Answer</summary>
@@ -49,23 +49,17 @@ Bits 1 and 0: Σ = `1 −1 1 −1` → decoded **1** (correct by luck: user 2 se
 (a) **FDM** (channel choice) · (b) **TDM** (intermittent use, no synchronization) · (c) **spread spectrum** (same time, same channel, different SF). → [Medium sharing](../Medium_Sharing.md)
 </details>
 
-**B4 — Protocol choice.** A water meter sends 10 bytes twice a day from a basement, for 10 years on a battery. A security camera streams video. Place each on the range × bandwidth × power chart and name a fitting protocol family.
+**B4 — Protocol choice.** A water meter sends 10 bytes twice a day from a basement, for 10 years on a battery. A security camera streams video. Compare their needs in range, bandwidth and power, and name a fitting protocol family for each.
 <details><summary>Answer</summary>
 
-Meter: **low bandwidth, long range, very low power → LPWAN** (LoRaWAN, Sigfox, NB-IoT). Camera: **high bandwidth**, mains power → **Wi-Fi / 4G / 5G**. The chart alone would hide the decisive criterion for the meter: **power**. → [LPWAN](../Wireless_Protocols_LPWAN.md)
+Meter: **low bandwidth, long range, very low power → LPWAN** (LoRaWAN, Sigfox, NB-IoT). Camera: **high bandwidth**, mains power → **Wi-Fi / 4G / 5G**. For the meter, the decisive criterion is **power**. → [LPWAN](../Wireless_Protocols_LPWAN.md)
 </details>
 
 **B5 — Band check.** A colleague says "our LoRaWAN devices in France can use 433 MHz since LoRa works there". Correct the statement.
 <details><summary>Answer</summary>
 
-**LoRa** (the modulation) can use 433 MHz, but the **LoRaWAN** network in Europe uses the **868 MHz** band (863–870 MHz). *(Beyond the book: an EU433 regional plan exists in the Regional Parameters, but public networks and the book use EU868.)* → [ISM bands](../ISM_Frequency_Bands.md)
+**LoRa** (the modulation) can use 433 MHz, but the **LoRaWAN** network in Europe uses the **868 MHz** band (863–870 MHz). *(An EU433 regional plan exists in the Regional Parameters, but public networks use EU868.)* → [ISM bands](../ISM_Frequency_Bands.md)
 </details>
-
-<!-- refs:start -->
-
-[b14]: ../../../Book-LoRa-LoRaWAN-and-Internet-of-Things.pdf#page=14 "Book, PDF p.14"
-
-<!-- refs:end -->
 
 <!-- nav:start -->
 

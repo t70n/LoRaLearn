@@ -1,139 +1,127 @@
 # Subject 5 — Self-Test Questions: Security & Activation
 
-*Answers: [SEC-SelfTest-Answers.md](SEC-SelfTest-Answers.md) · Levels: 🟢 beginner (recall) · 🟡 intermediate (distinctions) · 🟠 advanced (application, decoding) · 🔴 expert (synthesis, beyond the book) · IDs: SEC-ST-07 = Security deck, question 7*
+*Answers: [SEC-SelfTest-Answers.md](SEC-SelfTest-Answers.md) · Levels: 🟢 beginner (core ideas) · 🟡 intermediate (reasoning) · 🟠 advanced (calculations and scenarios) · 🔴 expert (design and synthesis) · IDs: SEC-ST-07 = short-answer question 7, SEC-MC-02 = multiple choice 2*
 
-> **Scope.** Book Ch. 4: §4.2.3–4.2.9 (keys, MIC, end-to-end security), §4.4 (ABP, OTAA, Join), §4.5 (pros and cons, replay attacks). LoRaWAN 1.0.x unless stated. 🔴 ⭐ = beyond the book.
+> **Scope.** What LoRaWAN protects against and how: authentication, encryption, end-to-end security, device activation and replay protection. LoRaWAN 1.0.x unless stated. Every question stands on its own: all the data you need is in the question. Answer in your own words before opening the answer.
 
 ---
 
-## 1. Session Keys and the MIC
+## 1. Authenticating and Encrypting
 
-**SEC-ST-01** 🟢 What are the two session keys of LoRaWAN 1.0.x, their size, and their roles? [→ A](SEC-SelfTest-Answers.md#sec-st-01)
+**SEC-ST-01** 🟢 What is the difference between authenticating a message and encrypting it? [→ A](SEC-SelfTest-Answers.md#sec-st-01)
 
-**SEC-ST-02** 🟡 The Network Server "authenticates" each frame. Does it decrypt it? [→ A](SEC-SelfTest-Answers.md#sec-st-02)
+**SEC-ST-02** 🟢 Why does LoRaWAN use two different session keys rather than one? [→ A](SEC-SelfTest-Answers.md#sec-st-02)
 
-**SEC-ST-03** 🟢 What is the MIC, how big is it, and how is it checked? [→ A](SEC-SelfTest-Answers.md#sec-st-03)
+**SEC-ST-03** 🟡 Is an encrypted frame automatically safe from tampering? Why does LoRaWAN add an integrity code? [→ A](SEC-SelfTest-Answers.md#sec-st-03)
 
-**SEC-ST-04** 🟡 In which order are encryption and authentication applied on the device, and in which order does the server undo them? [→ A](SEC-SelfTest-Answers.md#sec-st-04)
+**SEC-ST-04** 🟡 The sender encrypts first and computes the MIC second; the receiver checks the MIC first and decrypts second. Why that order? [→ A](SEC-SelfTest-Answers.md#sec-st-04)
 
-**SEC-ST-05** 🟢 Why is the AppSKey encryption called symmetric? [→ A](SEC-SelfTest-Answers.md#sec-st-05)
+**SEC-ST-05** 🟡 How can the receiver check a MIC if the key itself is never transmitted? [→ A](SEC-SelfTest-Answers.md#sec-st-05)
+
+**SEC-ST-06** 🟡 The MIC is only 4 bytes. Why is that acceptable, and how does the network limit guessing? [→ A](SEC-SelfTest-Answers.md#sec-st-06)
+
+**SEC-ST-07** 🟢 The gateway and the Network Server both handle your frame. What can each one learn from it? [→ A](SEC-SelfTest-Answers.md#sec-st-07)
 
 ---
 
 ## 2. End-to-End Security
 
-**SEC-ST-06** 🟢 Define end-to-end security. [→ A](SEC-SelfTest-Answers.md#sec-st-06)
+**SEC-ST-08** 🟢 What does end-to-end security mean? [→ A](SEC-SelfTest-Answers.md#sec-st-08)
 
-**SEC-ST-07** 🟡 You see your sensor's payload `01 02 03 04 05` in clear in your LoRaWAN server's console. What does it tell you? [→ A](SEC-SelfTest-Answers.md#sec-st-07)
+**SEC-ST-09** 🟡 Your payload appears in clear in your network provider's console. What does it tell you, and why might it matter? [→ A](SEC-SelfTest-Answers.md#sec-st-09)
 
-**SEC-ST-08** 🟡 Give two ways to obtain end-to-end security. [→ A](SEC-SelfTest-Answers.md#sec-st-08)
+**SEC-ST-10** 🟡 How can you get end-to-end security when someone else runs your network? [→ A](SEC-SelfTest-Answers.md#sec-st-10)
 
-**SEC-ST-21** 🟢 What does a Join Server change for security? [→ A](SEC-SelfTest-Answers.md#sec-st-21)
-
----
-
-## 3. ABP
-
-**SEC-ST-09** 🟢 Which three elements must the device and the server share to communicate, and which two methods provide them? [→ A](SEC-SelfTest-Answers.md#sec-st-09)
-
-**SEC-ST-10** 🟢 How does ABP work? [→ A](SEC-SelfTest-Answers.md#sec-st-10)
-
-**SEC-ST-11** 🟡 Why is the DevEUI still entered when registering an ABP device? [→ A](SEC-SelfTest-Answers.md#sec-st-11)
+**SEC-ST-11** 🟠 Your payload is encrypted over the air, and the link from the server to your platform uses HTTPS. A colleague concludes that it is "end-to-end encrypted". Are they right? [→ A](SEC-SelfTest-Answers.md#sec-st-11)
 
 ---
 
-## 4. OTAA and the Join Procedure
+## 3. Activating a Device
 
-**SEC-ST-12** 🟢 Which three parameters does an OTAA device need before the join? [→ A](SEC-SelfTest-Answers.md#sec-st-12)
+**SEC-ST-12** 🟢 What must a device and the network share before they can exchange secure frames? [→ A](SEC-SelfTest-Answers.md#sec-st-12)
 
-**SEC-ST-13** 🟢 What size are all EUIs, and what is the DevEUI comparable to? [→ A](SEC-SelfTest-Answers.md#sec-st-13)
+**SEC-ST-13** 🟢 Describe the two ways of activating a device, in one sentence each. [→ A](SEC-SelfTest-Answers.md#sec-st-13)
 
-**SEC-ST-14** 🟢 What are the three roles of the AppKey? [→ A](SEC-SelfTest-Answers.md#sec-st-14)
+**SEC-ST-14** 🟡 In OTAA, session keys are never sent over the air. How can both sides end up with the same keys? [→ A](SEC-SelfTest-Answers.md#sec-st-14)
 
-**SEC-ST-15** 🟡 AppEUI vs JoinEUI: what changed, and which value do you use when there is no Join Server? [→ A](SEC-SelfTest-Answers.md#sec-st-15)
+**SEC-ST-15** 🟡 Why is the Join-Request sent in clear while the Join-Accept is encrypted? [→ A](SEC-SelfTest-Answers.md#sec-st-15)
 
-**SEC-ST-16** 🟢 List the content of the Join-Request. Is it encrypted? [→ A](SEC-SelfTest-Answers.md#sec-st-16)
+**SEC-ST-16** 🟢 Why does a join need a value that changes each time? [→ A](SEC-SelfTest-Answers.md#sec-st-16)
 
-**SEC-ST-17** 🟢 List the fields of the Join-Accept with their sizes. [→ A](SEC-SelfTest-Answers.md#sec-st-17)
+**SEC-ST-17** 🟡 What besides keys does a device receive in the join exchange, and why is that useful? [→ A](SEC-SelfTest-Answers.md#sec-st-17)
 
-**SEC-ST-18** 🟡 Are the session keys sent in the Join-Accept? How does the device obtain them? [→ A](SEC-SelfTest-Answers.md#sec-st-18)
+**SEC-ST-18** 🟡 A deployment doesn't use a Join Server. Why can its join identifier then be left as zeros? [→ A](SEC-SelfTest-Answers.md#sec-st-18)
 
-**SEC-ST-19** 🟢 When is the Join-Accept sent after the Join-Request? [→ A](SEC-SelfTest-Answers.md#sec-st-19)
+**SEC-ST-19** 🟠 A captured Join-Request reads, after the message type: `0000000000000000` `eebf44feff434fe2` `3c3a` `06ed7af5`, i.e. join identifier, device identifier, nonce, integrity code. Multi-byte fields travel with the least significant byte first. Write the device identifier and nonce as humans read them. Why can you read them at all? [→ A](SEC-SelfTest-Answers.md#sec-st-19)
 
-**SEC-ST-20** 🟡 After the join, which identifiers and keys do the device, the Network Server and the Application Server hold? [→ A](SEC-SelfTest-Answers.md#sec-st-20)
-
-**SEC-ST-30** 🟠 Decode the captured Join-Request `00 0000000000000000 eebf44feff434fe2 3c3a 06ed7af5`. [→ A](SEC-SelfTest-Answers.md#sec-st-30)
+**SEC-ST-20** 🟠 After a successful join, which of these holds what: the device, the Network Server, the Application Server? (address, network key, application key) [→ A](SEC-SelfTest-Answers.md#sec-st-20)
 
 ---
 
-## 5. Replay Attacks and Frame Counters
+## 4. Replay Attacks and Counters
 
-**SEC-ST-22** 🟢 What is a replay attack, and why does it work even though frames are encrypted? [→ A](SEC-SelfTest-Answers.md#sec-st-22)
+**SEC-ST-21** 🟢 What is a replay attack, and why does it work even if the attacker can't read the frame? [→ A](SEC-SelfTest-Answers.md#sec-st-21)
 
-**SEC-ST-23** 🟡 State the uplink frame-counter rule. Why can't an attacker simply increase the counter of a recorded frame? [→ A](SEC-SelfTest-Answers.md#sec-st-23)
+**SEC-ST-22** 🟡 How does a frame counter stop replay attacks? Why can't the attacker just change the counter? [→ A](SEC-SelfTest-Answers.md#sec-st-22)
 
-**SEC-ST-24** 🟡 Why do frame counters cause trouble during development, and what are the three fixes? [→ A](SEC-SelfTest-Answers.md#sec-st-24)
+**SEC-ST-23** 🟡 Every time a developer resets a prototype using ABP, the server ignores its frames. Why? Why is disabling the counter check a bad fix? [→ A](SEC-SelfTest-Answers.md#sec-st-23)
 
-**SEC-ST-25** 🟢 Which value protects the Join-Request against replay, and what does LoRaWAN 1.0.4 require for it? [→ A](SEC-SelfTest-Answers.md#sec-st-25)
+**SEC-ST-24** 🟡 Why does OTAA avoid the counter-reset problem? [→ A](SEC-SelfTest-Answers.md#sec-st-24)
 
-**SEC-ST-26** 🟠 List the five steps of the book's replay-attack lab. [→ A](SEC-SelfTest-Answers.md#sec-st-26)
+**SEC-ST-25** 🟠 A device's last valid uplink counter on the server is 41. Which of these uplinks are accepted: 41, 40, 42, or 45 (with a valid MIC)? Why isn't a jump to 45 a problem? [→ A](SEC-SelfTest-Answers.md#sec-st-25)
 
----
+**SEC-ST-26** 🟠 Your Application Server executed the same command twice, minutes apart, with the same counter. What happened, and which setting made it possible? [→ A](SEC-SelfTest-Answers.md#sec-st-26)
 
-## 6. ABP vs OTAA
-
-**SEC-ST-27** 🟡 What is the weak point of ABP and of OTAA, and where must those keys be stored? [→ A](SEC-SelfTest-Answers.md#sec-st-27)
-
-**SEC-ST-28** 🟡 Why is changing network operator risky with ABP and easy with OTAA? [→ A](SEC-SelfTest-Answers.md#sec-st-28)
-
-**SEC-ST-29** 🟡 Which three parameters can an OTAA device receive that an ABP device cannot, and how does ABP get them? [→ A](SEC-SelfTest-Answers.md#sec-st-29)
-
-**SEC-ST-31** 🔴 ⭐ How is the MIC of a data frame computed in LoRaWAN 1.0.x? [→ A](SEC-SelfTest-Answers.md#sec-st-31)
-
-**SEC-ST-32** 🔴 ⭐ How is the FRMPayload encrypted, and which key is used when FPort = 0? [→ A](SEC-SelfTest-Answers.md#sec-st-32)
-
-**SEC-ST-33** 🔴 ⭐ Give the 1.0.x session-key derivation, and explain why a DevNonce must never repeat. [→ A](SEC-SelfTest-Answers.md#sec-st-33)
-
-**SEC-ST-34** 🔴 ⭐ Name the root keys and the session keys of LoRaWAN 1.1. [→ A](SEC-SelfTest-Answers.md#sec-st-34)
-
-**SEC-ST-35** 🔴 ⭐ Only 16 bits of FCnt travel in the frame. How can replay protection and the MIC still rely on a 32-bit counter? [→ A](SEC-SelfTest-Answers.md#sec-st-35)
+**SEC-ST-27** 🟠 An ABP device works until it reboots, then the server silently drops it. Give the proper production fix. [→ A](SEC-SelfTest-Answers.md#sec-st-27)
 
 ---
 
-## 7. Scenarios
+## 5. Choosing an Activation Method
 
-**SEC-ST-36** 🟠 Your Application Server shows the same command twice, a few minutes apart, with the same frame counter. What happened, and which server setting made it possible? [→ A](SEC-SelfTest-Answers.md#sec-st-36)
+**SEC-ST-28** 🟢 Why is ABP popular for first experiments, and why is OTAA preferred for real deployments? [→ A](SEC-SelfTest-Answers.md#sec-st-28)
 
-**SEC-ST-37** 🟠 An ABP prototype works until you press its reset button; from then on the server ignores its frames. Diagnose, and give the production-grade fix. [→ A](SEC-SelfTest-Answers.md#sec-st-37)
+**SEC-ST-29** 🟡 In each activation method, which secret would an attacker most want to extract from a device? Why is it worse in one case? [→ A](SEC-SelfTest-Answers.md#sec-st-29)
 
-**SEC-ST-38** 🟠 A utility deploys 50,000 meters for 15 years and may change network operator. ABP or OTAA? Where must the root key live? [→ A](SEC-SelfTest-Answers.md#sec-st-38)
+**SEC-ST-30** 🟡 What makes moving devices to a new network operator painful with ABP and manageable with OTAA? [→ A](SEC-SelfTest-Answers.md#sec-st-30)
+
+**SEC-ST-31** 🟠 A utility deploys 50,000 meters for 15 years and may change operator. Which activation method and key storage do you recommend? [→ A](SEC-SelfTest-Answers.md#sec-st-31)
+
+**SEC-ST-32** 🔴 How is a MIC computed in LoRaWAN 1.0.x, and why does it include the direction and the full counter? [→ A](SEC-SelfTest-Answers.md#sec-st-32)
+
+**SEC-ST-33** 🔴 The payload cipher XORs data with a keystream built from address, counter and direction. Why would reusing a counter with the same key be dangerous? [→ A](SEC-SelfTest-Answers.md#sec-st-33)
+
+**SEC-ST-34** 🔴 Session keys in 1.0.x are derived as AES(root key, tag | JoinNonce | NetID | DevNonce). Why must the DevNonce never repeat? [→ A](SEC-SelfTest-Answers.md#sec-st-34)
+
+**SEC-ST-35** 🔴 Only the low 16 bits of the frame counter travel in the frame. How can protection still rely on a 32-bit counter? [→ A](SEC-SelfTest-Answers.md#sec-st-35)
+
+**SEC-ST-36** 🔴 LoRaWAN 1.1 splits the keys further, with separate root keys for network and application, and several network session keys. What problem does that solve? [→ A](SEC-SelfTest-Answers.md#sec-st-36)
 
 ---
 
-## 8. Multiple Choice
+## 6. Multiple Choice
 
 > Mark **every** option A–D True or False; one or more may be true.
 
-**SEC-MC-01** 🟡 Which statements about the Join procedure are true?
-- **A)** The Join-Request is encrypted with the AppKey.
-- **B)** The Join-Accept is encrypted with the AppKey.
-- **C)** The Join-Accept carries the NwkSKey.
-- **D)** The Join-Request carries the DevNonce. [→ A](SEC-SelfTest-Answers.md#sec-mc-01)
+**SEC-MC-01** 🟡 Which statements about the join exchange are true?
+- **A)** Session keys are sent in the Join-Accept.
+- **B)** Anyone listening can read the device identifier in a Join-Request.
+- **C)** Only a device holding the root key can produce a valid Join-Request.
+- **D)** Each join creates new session keys. [→ A](SEC-SelfTest-Answers.md#sec-mc-01)
 
-**SEC-MC-02** 🟡 Which statements about keys are true?
-- **A)** The NS uses the NwkSKey to verify the MIC.
-- **B)** The gateway can read the user payload.
-- **C)** The payload is decrypted only after a valid MIC.
-- **D)** The AppSKey is shared by the device and the AS. [→ A](SEC-SelfTest-Answers.md#sec-mc-02)
+**SEC-MC-02** 🟡 Which statements about the session keys are true?
+- **A)** The Network Server needs the network key to check frames.
+- **B)** A gateway can read the application payload.
+- **C)** A frame failing its integrity check is never decrypted.
+- **D)** The Application Server is the one that decrypts user data. [→ A](SEC-SelfTest-Answers.md#sec-mc-02)
 
 **SEC-MC-03** 🟠 Which statements about frame counters are true?
-- **A)** The server accepts an uplink whose FCnt equals the last valid one.
-- **B)** An OTAA join resets the counters on both sides.
-- **C)** Disabling the frame-counter check opens a replay vulnerability.
-- **D)** Saving FCnt in non-volatile memory is mandatory in the most recent specification. [→ A](SEC-SelfTest-Answers.md#sec-mc-03)
+- **A)** An uplink with the same counter as the previous one is accepted.
+- **B)** A jump of several counter values is accepted if the MIC is valid.
+- **C)** Turning off counter validation makes replay attacks possible.
+- **D)** A counter that survives reboots keeps protection in place on ABP devices. [→ A](SEC-SelfTest-Answers.md#sec-mc-03)
 
-**SEC-MC-04** 🟡 According to Table 14 (ABP vs OTAA):
-- **A)** ABP is rated "secure" and OTAA "very secure".
-- **B)** Adding channels in ABP is managed by a MAC command.
-- **C)** A network change with OTAA is supported with a Join Server.
-- **D)** OTAA devices store their session keys permanently. [→ A](SEC-SelfTest-Answers.md#sec-mc-04)
+**SEC-MC-04** 🟡 Which statements comparing ABP and OTAA are true?
+- **A)** ABP is unencrypted.
+- **B)** OTAA devices can receive their channel list from the network.
+- **C)** With OTAA, a device needs a working downlink to activate.
+- **D)** ABP session keys remain the same for the device's whole life. [→ A](SEC-SelfTest-Answers.md#sec-mc-04)

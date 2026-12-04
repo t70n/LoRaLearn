@@ -5,6 +5,7 @@
 > **In one sentence:** Each direction can send **unconfirmed** frames (no acknowledgment, cheapest) or **confirmed** frames (the other side answers with the **ACK flag**); the **MType** field says which, the **FPending** flag announces queued downlinks, and since downlink capacity is scarce, confirmations should be **rare**.
 
 ## Four frame types ([p.59–60][b59])
+
 | Direction | Unconfirmed | Confirmed |
 |---|---|---|
 | **Uplink** (sent by the device) | NS sends **no** acknowledgment — **UnconfirmedDataUp** | NS acknowledges — **ConfirmedDataUp** |
@@ -24,6 +25,7 @@ A frame can be lost by a **collision** or because the gateway is **out of range*
 **Confirmed downlink (§4.6.4 · [p.62–63][b62])** — sent after FCnt = 2 (NFCnt = 0, MType = **ConfirmedDataDown**); the device acknowledges in its **next uplink** (FCnt = 3) with **ACK = 1**.
 
 **Both confirmed (§4.6.5 · [p.63][b63])**
+
 | Frame | Type | Content |
 |---|---|---|
 | FCnt = 2 | ConfirmedDataUp | uplink data |

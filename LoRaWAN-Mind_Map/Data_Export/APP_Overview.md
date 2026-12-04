@@ -22,6 +22,7 @@
 ```
 
 ## Table of contents
+
 | Section | Sheets |
 |---|---|
 | **The user side** | [What an IoT platform does](./IoT_Platform_Services.md) |
@@ -31,6 +32,7 @@
 | **Practice** | [APP exercises](./Self_Test/APP_Exercises.md) · [🃏 flash cards](../../LoRaWAN-Flash_Cards/APP-SelfTest-Questions.md) |
 
 ## Who is the client? (Figures 111, 113, 125, 126)
+
 | Method | Uplink (data to the app) | Downlink (command to the device) |
 |---|---|---|
 | **HTTP GET** | app = **client** (requests) · LNS = **server** (replies with data) | LNS = client · app = server — *implemented by no LNS* |

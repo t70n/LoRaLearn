@@ -27,6 +27,7 @@
 ```
 
 ## Table of contents
+
 | Section | Sheets |
 |---|---|
 | **Two session keys** | [NwkSKey & AppSKey](./Session_Keys.md) · [End-to-end security](./End_to_End_Security.md) |
@@ -35,6 +36,7 @@
 | **Practice** | [SEC exercises](./Self_Test/SEC_Exercises.md) · [🃏 flash cards](../../LoRaWAN-Flash_Cards/SEC-SelfTest-Questions.md) |
 
 ## Who holds what (LoRaWAN 1.0.x)
+
 | Item | Size | Device | NS | AS | Purpose |
 |---|---|---|---|---|---|
 | **DevEUI** | 8 bytes | ✓ | ✓ | | unique device identifier (like a MAC address) |
@@ -61,8 +63,8 @@
 - **JoinEUI = AppEUI** renamed (1.0.4); "0000000000000000" is acceptable **only when no Join Server is used**.
 
 ## 🚀 For advanced users
-- MIC = first 4 bytes of **AES-CMAC**(NwkSKey, B0 | message); payload cipher = **AES-128 in counter mode** (blocks built from DevAddr, FCnt, direction). Both verified on the book's frame in the [exercises](./Self_Test/SEC_Exercises.md).
-- 1.0.x key derivation: NwkSKey = AES(AppKey, 0x01 | JoinNonce | NetID | DevNonce | pad), AppSKey = AES(AppKey, 0x02 | …).
+- MIC = first 4 bytes of **AES-CMAC**(NwkSKey, B0 \| message); payload cipher = **AES-128 in counter mode** (blocks built from DevAddr, FCnt, direction). Both verified on the book's frame in the [exercises](./Self_Test/SEC_Exercises.md).
+- 1.0.x key derivation: NwkSKey = AES(AppKey, 0x01 \| JoinNonce \| NetID \| DevNonce \| pad), AppSKey = AES(AppKey, 0x02 \| …).
 - **LoRaWAN 1.1**: two root keys (**NwkKey**, **AppKey**), three network session keys (**FNwkSIntKey, SNwkSIntKey, NwkSEncKey**) + AppSKey, separate downlink counters (NFCntDown/AFCntDown), Rejoin-Requests, and MAC commands encrypted in FOpts.
 
 ## 🔗 Neighbours

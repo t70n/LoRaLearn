@@ -9,6 +9,7 @@
 - **IP interface** — sends all of it in an **IP packet**, in **JSON** text format, to the Network Server.
 
 ## The main packet forwarders (Figure 96 · [p.83][b83])
+
 | Packet forwarder | Notes |
 |---|---|
 | **Semtech UDP Packet Forwarder** | first widely used; **only** forwards uplink and downlink data; **non-secure**; **deprecated** — still supported by **ChirpStack**, supported by **The Things Stack** but to be **removed** |

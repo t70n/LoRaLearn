@@ -18,12 +18,14 @@
 3. A **dashboard** reachable by the user (web page or mobile app).
 
 ## Its roles (Figure 108 · [p.93–94][b93])
+
 | Uplink (device → user) | Downlink (user → device) |
 |---|---|
 | 1. **Data import** | 1. User interface display (button, text field…) |
 | 2. Data storage (backup) | 2. User request processing |
 | 3. Data formatting (graphics, tables…) | 3. Storage of the query (backup) |
 | 4. Data display (web interface) | 4. **Data transmission** to the LoRaWAN server |
+
 Ch. 7 covers the two bold roles — **import** (uplink) and **transmission** (downlink) — with **HTTP** and **MQTT**.
 
 ## ⚠️ Traps

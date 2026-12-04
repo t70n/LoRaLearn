@@ -23,6 +23,7 @@
 ```
 
 ## Table of contents
+
 | Section | Sheets |
 |---|---|
 | **The chirp** | [Chirp Spread Spectrum](./Chirp_Spread_Spectrum.md) · [Symbols & Spreading Factor](./Symbols_Spreading_Factor.md) |
@@ -32,6 +33,7 @@
 | **Practice** | [LORA exercises](./Self_Test/LORA_Exercises.md) · [🃏 flash cards](../../LoRaWAN-Flash_Cards/LORA-SelfTest-Questions.md) |
 
 ## Formula sheet
+
 | Formula | Meaning |
 |---|---|
 | $f_{start}=F_{ch}-\frac{BW}{2}$, $f_{end}=F_{ch}+\frac{BW}{2}$ | chirp sweep |
@@ -39,10 +41,11 @@
 | $T_{symbol}=\dfrac{2^{SF}}{BW}$ · $F_{symbol}=\dfrac{BW}{2^{SF}}$ | symbol time and symbol rate |
 | $R_b = SF\cdot\dfrac{BW}{2^{SF}}$ · with coding: $\times\dfrac{4}{4+CR}$ | bit rate |
 | $ToA = n_{symbol}\cdot T_{symbol}$ | Time on Air |
-| $n_{symbol}=(n_{preamble}+4.25)+8+\max\!\left(\left\lceil\dfrac{8PL-4SF+28+16-20H}{4(SF-2DE)}\right\rceil(CR+4),0\right)$ | symbols in a frame |
+| $n_{symbol}=(n_{preamble}+4.25)+8+\max\left(\left\lceil\dfrac{8PL-4SF+28+16-20H}{4(SF-2DE)}\right\rceil(CR+4),0\right)$ | symbols in a frame |
 | silence ≥ 99 × ToA (1 % duty cycle) | EU868 rule per sub-band |
 
 ## The chapter's numbers (all re-computed ✅)
+
 | | SF7 / 125 kHz | SF12 / 125 kHz |
 |---|---|---|
 | $T_{symbol}$ | 1.024 ms | 32.768 ms |

@@ -5,7 +5,9 @@
 > **In one sentence:** A symbol lasts $2^{SF}/BW$ — **doubling with each SF step** and **halving when BW doubles** — and since it carries SF bits, the bit rate is $SF\cdot BW/2^{SF}$: **6,836 bps at SF7** but only **366 bps at SF12** (125 kHz).
 
 ## Symbol time (Figure 14 · [p.24][b24])
+
 $$T_{symbol}=\frac{2^{SF}}{\text{Bandwidth}}\qquad F_{symbol}=\frac{1}{T_{symbol}}=\frac{\text{Bandwidth}}{2^{SF}}$$
+
 - The higher the SF, the longer the symbol: SF8 lasts **twice** SF7, and so on up to SF12.
 - $T_{symbol}$ is **inversely proportional to the bandwidth**.
 
@@ -19,7 +21,9 @@ $$T_{symbol}=\frac{2^{SF}}{\text{Bandwidth}}\qquad F_{symbol}=\frac{1}{T_{symbol
 | SF12 | 32.768 ms |
 
 ## Bit rate ([p.25][b25])
+
 $$R_b = SF\cdot\frac{\text{Bandwidth}}{2^{SF}}$$
+
 - **The higher the SF, the lower the bit rate. The higher the bandwidth, the higher the bit rate.**
 
 🧮 **Exercise ([p.25][b25]):** SF7, 125 kHz → **6,836 bps** · SF12, 125 kHz → **366 bps**.

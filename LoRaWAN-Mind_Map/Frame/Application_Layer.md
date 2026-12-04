@@ -11,6 +11,7 @@
 - The LoRa Alliance is working on a scheme to **publish data formats and the matching codecs**.
 
 ## Standard application services ([p.80][b80])
+
 | Service | Purpose | Default port |
 |---|---|---|
 | **Remote multicast setup** | send frames to a **group** of end-devices | **200** |

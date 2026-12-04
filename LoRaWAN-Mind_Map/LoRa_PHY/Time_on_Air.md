@@ -15,15 +15,21 @@
 - **PHY payload** — the LoRa data; in LoRaWAN it contains the **LoRaWAN header (≈ 13 bytes) + user data** (Figure 19, [p.29][b29]).
 
 ## The formula ([p.31][b31])
+
 $$ToA = n_{symbol}\cdot T_{symbol},\qquad T_{symbol}=\frac{2^{SF}}{BW}$$
-$$n_{symbol}=(n_{preamble}+4.25)+8+\max\!\left(\left\lceil\frac{8\cdot Payload-4\cdot SF+28+16-20\cdot H}{4\,(SF-2\cdot DE)}\right\rceil\cdot(CR+4),\ 0\right)$$
+
+$$n_{symbol}=(n_{preamble}+4.25)+8+\max\left(\left\lceil\frac{8\cdot Payload-4\cdot SF+28+16-20\cdot H}{4\,(SF-2\cdot DE)}\right\rceil\cdot(CR+4),\ 0\right)$$
+
 - **Payload** = PHY payload in bytes · **SF** · **H = 0** with the header **enabled**, 1 otherwise · **DE = 1** with **low-data-rate optimization**, 0 otherwise · **CR = 1…4** (4/5…4/8) · the **+16** is the payload CRC.
 
 🧮 **Worked check of 46.3 ms ([p.31–32][b31]):** n_preamble = 8, Payload = 14, SF = 7, H = 0, DE = 0, CR = 1
+
 $$n_{symbol}=(8+4.25)+8+\left\lceil\frac{112-28+28+16}{28}\right\rceil\cdot5 = 12.25+8+5\cdot5=45.25$$
+
 $$ToA = 45.25\times1.024\text{ ms} = \mathbf{46.3\ ms}$$
 
 ## Reference values (BW 125 kHz, CR 4/5, preamble 8)
+
 | PHY payload | SF7 | SF12 | Source |
 |---|---|---|---|
 | 1 byte | **25.85 ms** | **827.39 ms** | modem calculator ([p.28][b28]) |

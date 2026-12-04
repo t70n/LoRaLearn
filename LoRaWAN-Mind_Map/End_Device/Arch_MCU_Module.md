@@ -17,6 +17,7 @@
 - **Libraries** exist to use the AT commands.
 
 ## Pros and cons ([p.117][b117])
+
 | ✅ | ❌ |
 |---|---|
 | **considerable simplicity**: nothing to manage in the LoRaWAN protocol | **two microcontrollers** (application + module) |

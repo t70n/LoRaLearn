@@ -5,6 +5,7 @@
 > **In one sentence:** In ABP the three essentials — **DevAddr, NwkSKey, AppSKey** — are **written into the device and into the LoRaWAN server beforehand**, so the device can talk **immediately**: the simplest method, ideal for prototypes, but with **keys that never change**.
 
 ## The three essentials ([p.49][b49])
+
 | Element | Role |
 |---|---|
 | **DevAddr** | identifies the device in the network (32 bits) |

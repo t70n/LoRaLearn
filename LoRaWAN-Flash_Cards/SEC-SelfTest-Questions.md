@@ -90,7 +90,7 @@
 
 **SEC-ST-33** 🔴 The payload cipher XORs data with a keystream built from address, counter and direction. Why would reusing a counter with the same key be dangerous? [→ A](SEC-SelfTest-Answers.md#sec-st-33)
 
-**SEC-ST-34** 🔴 Session keys in 1.0.x are derived as AES(root key, tag | JoinNonce | NetID | DevNonce). Why must the DevNonce never repeat? [→ A](SEC-SelfTest-Answers.md#sec-st-34)
+**SEC-ST-34** 🔴 Session keys in 1.0.x are derived as AES(root key, tag \| JoinNonce \| NetID \| DevNonce). Why must the DevNonce never repeat? [→ A](SEC-SelfTest-Answers.md#sec-st-34)
 
 **SEC-ST-35** 🔴 Only the low 16 bits of the frame counter travel in the frame. How can protection still rely on a 32-bit counter? [→ A](SEC-SelfTest-Answers.md#sec-st-35)
 

@@ -15,6 +15,7 @@
 - The book's gateway uses **UDP port 1700** (Wireshark, Figure 98).
 
 ## PUSH_DATA format ([p.84][b84])
+
 | Field | Bytes | Function |
 |---|---|---|
 | [1] | 0 | protocol version = **0x02** |
@@ -24,6 +25,7 @@
 | [5] | 12–end | **JSON object**, starting with `{` and ending with `}` |
 
 ## PUSH_ACK format ([p.86][b86])
+
 | Field | Bytes | Function |
 |---|---|---|
 | [1] | 0 | protocol version = **0x02** |

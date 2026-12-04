@@ -30,6 +30,7 @@
 ```
 
 ## Table of contents
+
 | Section | Sheets |
 |---|---|
 | **Three layers** | [Protocol layers](./Protocol_Layers.md) · [Application layer & FUOTA](./Application_Layer.md) · [MAC layer fields](./MAC_Layer_Fields.md) · [PHY layer](./PHY_Layer.md) |
@@ -51,8 +52,8 @@
 - Base64 pads with **"="** so that the output is a **multiple of 4 characters**.
 
 ## 🚀 For advanced users
-- MHDR = MType (3 bits) | RFU (3) | Major (2): **0x40** unconfirmed up, **0x80** confirmed up, **0x60/0xA0** unconfirmed/confirmed down, **0x00/0x20** join request/accept.
-- FCtrl uplink = ADR | ADRACKReq | ACK | ClassB | FOptsLen(4); downlink = ADR | RFU | ACK | FPending | FOptsLen.
+- MHDR = MType (3 bits) \| RFU (3) \| Major (2): **0x40** unconfirmed up, **0x80** confirmed up, **0x60/0xA0** unconfirmed/confirmed down, **0x00/0x20** join request/accept.
+- FCtrl uplink = ADR \| ADRACKReq \| ACK \| ClassB \| FOptsLen(4); downlink = ADR \| RFU \| ACK \| FPending \| FOptsLen.
 - FPort **0** = MAC commands only (encrypted with NwkSKey) · **1–223** application · **224** LoRaWAN test protocol.
 
 ## 🔗 Neighbours

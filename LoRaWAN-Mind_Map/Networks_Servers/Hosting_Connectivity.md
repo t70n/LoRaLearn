@@ -10,6 +10,7 @@
 - **Check the packet forwarder**: for **ChirpStack** and **The Things Stack**, **Basics Station** is preferred; Semtech **UDP** is still available for development.
 
 ## Can the gateway reach the server? (Figures 144–147 · [p.120–122][b120])
+
 | Gateway | LNS | Works? |
 |---|---|---|
 | public IP | public IP | ✅ easy |

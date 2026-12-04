@@ -23,6 +23,7 @@ MQTT (application) / **TCP** (transport) / IP (network) — visible in Wireshark
 
 ## Topics and wildcards (§7.4.5 · [p.104–105][b104])
 A topic is a **hierarchy of strings separated by "/"** (Figure 121):
+
 | Topic | Detail |
 |---|---|
 | `House/Bedroom/Temperature` | temperature of the bedroom |

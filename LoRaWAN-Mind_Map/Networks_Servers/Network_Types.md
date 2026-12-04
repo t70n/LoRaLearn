@@ -19,6 +19,7 @@
 - **User journey (8 steps, skills needed):** buy gateways → deploy them → buy (or get free) an LNS → install it → register devices → activate → retrieve data → redirect to an IoT platform.
 
 ## Operated or private? (Table 22 · [p.74][b74])
+
 | | **Private** | **Operated** |
 |---|---|---|
 | Subscription costs | none | ≈ **€1.5 / month / device** |

@@ -5,7 +5,9 @@
 > **In one sentence:** Radio powers range from watts to a "billionth of a billionth" of a watt, so we use the **decibel**: **dB** for a **ratio** (gain or loss), **dBm** for an **absolute power** relative to **1 mW** — and every chain of gains and losses becomes a simple **sum**.
 
 ## dB — a ratio between two powers ([p.16][b16])
-$$\text{Power ratio (dB)} = 10\cdot\log_{10}\!\left(\frac{P_R}{P_T}\right)\qquad \frac{P_R}{P_T}=10^{\text{dB}/10}$$
+
+$$\text{Power ratio (dB)} = 10\cdot\log_{10}\left(\frac{P_R}{P_T}\right)\qquad \frac{P_R}{P_T}=10^{\text{dB}/10}$$
+
 - **Negative** → **attenuation**; **positive** → **gain**.
 - Why: ratios range from ≈ 1 (cable) to huge (amplifier) or tiny (air: "billionth of a billionth"); multiplying block gains is inconvenient → in dB we only **add and subtract**.
 
@@ -20,7 +22,8 @@ $$\text{Power ratio (dB)} = 10\cdot\log_{10}\!\left(\frac{P_R}{P_T}\right)\qquad
 🧮 **Exercise (p.16–17):** a cable has a gain of **−6 dB** → $P_R/P_T = 10^{-0.6} \approx$ **0.25** → attenuation (negative dB, ratio < 1). Mental check: −3 dB −3 dB = ÷2 ÷2 = ÷4.
 
 ## dBm — a power compared with 1 mW ([p.17][b17])
-$$P_{dBm}=10\cdot\log_{10}\!\left(\frac{P_W}{0.001}\right)\qquad P_W = 0.001\cdot10^{P_{dBm}/10}$$
+
+$$P_{dBm}=10\cdot\log_{10}\left(\frac{P_W}{0.001}\right)\qquad P_W = 0.001\cdot10^{P_{dBm}/10}$$
 
 | Power in dBm | Power in mW |
 |---|---|

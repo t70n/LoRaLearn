@@ -11,6 +11,7 @@
 - Delivered as a **cloud service** or **on-premises** ([p.111][b111]).
 
 ## Two examples ([p.111][b111])
+
 | Platform | Vendor | Positioning |
 |---|---|---|
 | **CommonSense** | **Vertical M2M** | independent software vendor, industrial & B2B IoT, 13+ years |

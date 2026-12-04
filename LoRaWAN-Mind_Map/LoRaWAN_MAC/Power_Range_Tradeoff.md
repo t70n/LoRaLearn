@@ -5,6 +5,7 @@
 > **In one sentence:** A device saves energy by **lowering its transmit power** or its **SF** (each SF step down **halves the Time on Air**), but both **shrink the range** — the gateway's sensitivity falls from **−137 dBm (SF12)** to **−123 dBm (SF7)** — so PT and SF must be tuned **together**, from measured RSSI/SNR margins or by **ADR**.
 
 ## Two parameters drive consumption ([p.71][b71])
+
 | Parameter | Why it costs energy |
 |---|---|
 | **Time on Air** | the longer the message, the longer the radio is powered |
@@ -26,6 +27,7 @@
 | 10 | −132 dBm | −15 dB |
 | 11 | −134.5 dBm | −17.5 dB |
 | 12 | −137 dBm | −20 dB |
+
 (Sensitivities from the LoRa modem calculator, SNRs from the SX1261 datasheet.)
 
 ## The rule ([p.71][b71])

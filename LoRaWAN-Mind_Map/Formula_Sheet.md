@@ -3,6 +3,7 @@
 *All formulas of the book, with the page where they appear · every value re-computed (BW 125 kHz, CR 4/5, preamble 8, EU868 unless stated)*
 
 ## Radio (Ch. 2)
+
 | Formula | Use | Book |
 |---|---|---|
 | $G_{dB}=10\log_{10}(P_R/P_T)$ · $P_R/P_T=10^{G_{dB}/10}$ | gain/attenuation in dB | [p.16][b16] |
@@ -15,6 +16,7 @@
 | ⭐ $S=-174+10\log_{10}BW+NF+SNR_{min}$ | sensitivity from first principles | beyond |
 
 ## LoRa PHY (Ch. 3)
+
 | Formula | Use | Book |
 |---|---|---|
 | $f=F_{ch}\pm BW/2$ | chirp limits | [p.21][b21] |
@@ -22,11 +24,12 @@
 | $T_{sym}=2^{SF}/BW$ · $F_{sym}=BW/2^{SF}$ | symbol time, rate | [p.24][b24] |
 | $R_b=SF\cdot BW/2^{SF}$ · $\times\,4/(4+CR)$ | bit rate | [p.25–26][b25] |
 | $ToA=n_{sym}\cdot T_{sym}$ | Time on Air | [p.24–25][b24] |
-| $n_{sym}=(n_{pre}+4.25)+8+\max\!\left(\left\lceil\frac{8PL-4SF+28+16-20H}{4(SF-2DE)}\right\rceil(CR+4),0\right)$ | symbols per frame | [p.31][b31] |
+| $n_{sym}=(n_{pre}+4.25)+8+\max\left(\left\lceil\frac{8PL-4SF+28+16-20H}{4(SF-2DE)}\right\rceil(CR+4),0\right)$ | symbols per frame | [p.31][b31] |
 | off-time $\ge 99\times ToA$ | 1 % duty cycle (per sub-band) | [p.30][b30] |
 | user rate $=8N/ToA$ · with duty cycle $\div100$ | real throughput | [p.30][b30] |
 
 ## LoRaWAN (Ch. 4, 6)
+
 | Relation | Use | Book |
 |---|---|---|
 | $P = 1 + M + 4$, $M = 7 + \lvert FOpts\rvert + 1 + N$ → $P=N+13$ | frame sizes | [p.79][b79] |
@@ -36,6 +39,7 @@
 | Base64: 6 bits/char, output length multiple of 4 | encoding | [p.87–88][b87] |
 
 ## The book's numbers, verified ✅
+
 | Quantity | Value |
 |---|---|
 | −6 dB · 2 W · 14 dBm | ×0.25 · 33 dBm · 25 mW |

@@ -5,6 +5,7 @@
 > **In one sentence:** The **coding rate** adds redundant bits for **error detection and correction**: with CR = 4/(4+n) you send 4+n bits for every 4 useful bits, so the useful bit rate is divided by the **overhead ratio** (1.25 for the usual 4/5).
 
 ## The four coding rates (Table 12 · [p.26][b26])
+
 | CodingRate parameter (RegModemConfig1) | Cyclic coding rate | Overhead ratio |
 |---|---|---|
 | 1 | 4/5 | 1.25 |
@@ -15,6 +16,7 @@
 Example: CR = 4/8 → 8 bits transmitted for 4 useful bits → **twice** as many bits ([p.25][b25]).
 
 ## Bit rate with coding
+
 $$R_b = SF\cdot\frac{BW}{2^{SF}}\cdot\frac{4}{4+CR}$$
 
 🧮 **Exercise ([p.26][b26]):** CR 4/5 → SF7: 6,836 / 1.25 = **5,469 bps** · SF12: 366 / 1.25 = **293 bps**.

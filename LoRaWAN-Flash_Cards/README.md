@@ -16,6 +16,7 @@ One pair of files per subject, with questions and answers kept separate so you c
 | | **Total** | | | **321 (71/132/81/37)** |
 
 ## Levels
+
 | Level | Badge | What it tests | For whom |
 |---|---|---|---|
 | Beginner | 🟢 | **core ideas** — what it is and why it exists | first pass through the subject |

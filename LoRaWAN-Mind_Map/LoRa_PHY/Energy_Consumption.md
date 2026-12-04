@@ -16,6 +16,7 @@
 An online simulator gives a first approximation of consumption and battery life ([p.36][b36]).
 
 ## The two dominant levers ([§4.8.4 p.71][b71])
+
 | Lever | Effect | Limit |
 |---|---|---|
 | **Reduce TX power** (PT) | less current while transmitting | possible only if the **margin** between received power and gateway sensitivity is large enough |

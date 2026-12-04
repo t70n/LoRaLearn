@@ -5,6 +5,7 @@
 > **What this is:** every notion of the book, split into **9 subjects**, each with an **Overview** (storyline, tables, traps), a **Glossary**, short **sheets** (one idea each), **exercises** with hidden answers, and a **flash-card deck** at **4 levels**. Every number of the book was **re-computed**. Boxes marked **🚀 Beyond the book** keep advanced readers up to date with the current specifications and tools.
 
 ## The 9 subjects
+
 | # | Subject | Book | What you learn |
 |---|---|---|---|
 | 1 | [IoT & LPWAN](./IoT_LPWAN/IOT_Overview.md) | Ch. 1 | IoT devices, LPWAN, ISM bands, FDM/TDM/spread spectrum, CDMA codes |
@@ -35,6 +36,7 @@
 3. Flash cards: **🔴 Expert**.
 
 ## Levels used in the flash cards
+
 | Level | Badge | Tests |
 |---|---|---|
 | Beginner | 🟢 | **core ideas** — what it is and why it exists |
@@ -52,6 +54,7 @@
 - 🔗 **Links** — previous/next sheet and related sheets; a navigation bar closes each sheet.
 
 ## Book ↔ sheets index
+
 | Book section | Sheet(s) |
 |---|---|
 | §1.1 IoT, protocols, bands | [IoT & M2M](./IoT_LPWAN/IoT_and_M2M.md) · [LPWAN](./IoT_LPWAN/Wireless_Protocols_LPWAN.md) · [ISM bands](./IoT_LPWAN/ISM_Frequency_Bands.md) |

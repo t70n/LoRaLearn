@@ -5,6 +5,7 @@
 > **In one sentence:** The IoT is **M2M widened to everyday uses**; its devices are **embedded systems that are low on power, computing, size and price**, and that **send data over a wireless network**.
 
 ## From M2M to IoT ([p.10][b10])
+
 | | **M2M (Machine-to-Machine)** | **IoT (Internet of Things)** |
 |---|---|---|
 | What | wired/wireless technologies for **automatic exchange between systems, without human intervention** | the **same idea, wider**: devices also come from **common public usage** |

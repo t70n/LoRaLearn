@@ -8,6 +8,7 @@
 The medium is the **air** (all IoT protocols are wireless). It must be shared so that devices **do not interfere**. First level: each use case gets a **frequency band** (e.g. FM radio **87.5–108 MHz** in Europe). Second level: **inside** the band, devices share in three ways.
 
 ## The three modes ([p.12–13][b12])
+
 | Mode | Principle | In LoRa | Figure |
 |---|---|---|---|
 | **FDM** — Frequency Division Multiplexing | separate transmissions by **frequency channel** | the 868 MHz band is split into channels: **867.1, 867.3, 867.5, 867.7 … MHz** | Fig 3 |

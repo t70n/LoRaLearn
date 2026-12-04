@@ -16,6 +16,7 @@
 **Check:** 22 dBm − (−148 dBm) = **170 dB** · with the EU868 cap: 14 + 148 = **162 dB** ([p.20][b20]).
 
 ## The SF–SNR table (Table 10 · [p.20][b20])
+
 | SF | Chips / symbol | LoRa demodulator SNR |
 |---|---|---|
 | 6 | 64 | −5 dB |
@@ -30,6 +31,7 @@
 - But chips **double** with each SF → longer transmission → lower bit rate ([Symbol time & bit rate](../LoRa_PHY/Symbol_Time_Bit_Rate.md)).
 
 ## Sensitivity per SF at 125 kHz (Table 21 · [p.71][b71])
+
 | SF | Sensitivity | Minimum SNR |
 |---|---|---|
 | 7 | −123 dBm | −7.5 dB |

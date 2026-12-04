@@ -10,6 +10,7 @@
 - One of its main roles: **specify and evolve** the LoRaWAN standard; all versions are on its **Resource Hub**.
 
 ## Version history ([p.37][b37])
+
 | Version | Date | What changed |
 |---|---|---|
 | **1.0.0** | Jan 2015 | initial specification |

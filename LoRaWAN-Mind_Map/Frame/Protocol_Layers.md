@@ -5,6 +5,7 @@
 > **In one sentence:** LoRaWAN stacks **three layers** — **LoRa PHY** (the modulation), **LoRa MAC** (authentication, encryption, acknowledgment, administration) and the **application** (user data) — and each layer **encapsulates** the one above, adding **13 bytes** of MAC overhead around the user data.
 
 ## The three layers (Figure 90 · [p.79][b79])
+
 | OSI-like layer | LoRaWAN name | Adds |
 |---|---|---|
 | Application | **Application** | the raw **user data** (+ standard services: multicast, fragmentation, clock sync, firmware) |

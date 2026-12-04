@@ -20,6 +20,7 @@
 ```
 
 ## Table of contents
+
 | Section | Sheets |
 |---|---|
 | **What a device needs** | [Building blocks & stacks](./Building_Blocks_Stacks.md) |
@@ -27,6 +28,7 @@
 | **Practice** | [DEV exercises](./Self_Test/DEV_Exercises.md) · [🃏 flash cards](../../LoRaWAN-Flash_Cards/DEV-SelfTest-Questions.md) |
 
 ## Comparison (Table 29 · [p.119][b119])
+
 | | MCU + transceiver | Standalone module | MCU + LoRaWAN module | Wireless MCU |
 |---|---|---|---|---|
 | Footprint | medium | low | high | **very low** |

@@ -11,6 +11,7 @@
 - Average user bit rate with 1 %: **1.73 bps** (SF7) and **0.07 bps** (SF12) ([Throughput chain](./Throughput_Chain.md)).
 
 ## Per sub-band, not per device ([p.31][b31])
+
 | Sub-band | Duty cycle |
 |---|---|
 | 863.0 – 868.0 MHz | 1 % |

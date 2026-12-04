@@ -25,6 +25,7 @@
 - Figure 26 ([p.35][b35]): 12 random symbols (153, 4012, 2122, 251, 947, 3050, 21, 1555, 2954, 84, 454, 812) → demod(t) shows a **staircase of constant tones**, one per symbol.
 
 ## A real LoRa frame on an SDR (§3.4 · [p.35–36][b35])
+
 | Parameter | Value |
 |---|---|
 | Channel | 868.1 MHz |

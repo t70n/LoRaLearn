@@ -5,6 +5,7 @@
 > **In one sentence:** What a user really gets is far below the instantaneous bit rate: **coding rate**, **PHY overhead** (preamble, header, CRC), the **LoRaWAN header** and the **1 % duty cycle** shrink SF7's 6,836 bps to **1.73 bps** of useful data — and SF12's 366 bps to **0.07 bps**.
 
 ## The chain (1 byte of user data, BW 125 kHz, CR 4/5)
+
 | Step | What is counted | SF7 | SF12 | Book |
 |---|---|---|---|---|
 | ① Raw bit rate | $SF\cdot BW/2^{SF}$ | 6,836 bps | 366 bps | [p.25][b25] |

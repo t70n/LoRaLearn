@@ -13,6 +13,7 @@
 - Requires a **LoRaWAN stack** for your MCU ([Stacks](./Building_Blocks_Stacks.md)).
 
 ## Pros and cons ([p.113][b113])
+
 | ✅ | ❌ |
 |---|---|
 | **optimized power consumption**: a **single MCU** manages everything | **complex**: you must dive into the stack |

@@ -5,6 +5,7 @@
 > **In one sentence:** Each specification comes with a **companion document**, the **Regional Parameters**, which holds everything that depends on local radio regulations — **channel frequencies, data rates, output power, maximum payload size** — so regions can be added or changed **without touching the protocol**.
 
 ## Two documents, two jobs ([p.38][b38])
+
 | **LoRaWAN specification** | **Regional Parameters** |
 |---|---|
 | end-device **classes** | **channel frequencies** |
@@ -25,6 +26,7 @@ DR0–DR6 ([Data rates](./Data_Rates_ADR.md)) · 863–870 MHz channels ([Channe
 - A device must be configured with the **same frequency plan** as the network (and its gateways).
 
 ## 🚀 Beyond the book — a few regions at a glance
+
 | Region | Band | Notable rules |
 |---|---|---|
 | **EU868** | 863–870 MHz | 3 default channels, up to 16 channels; **1 % / 0.1 % / 10 %** sub-bands; MaxEIRP 16 dBm |

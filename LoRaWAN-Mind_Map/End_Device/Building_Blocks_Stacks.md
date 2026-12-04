@@ -5,6 +5,7 @@
 > **In one sentence:** A LoRaWAN end-device needs three things — **user firmware** (the actual product), a **LoRaWAN stack** (the protocol, partly region-specific) and a **LoRa radio** (transceiver + region-specific antenna); unless your module ships a stack, you integrate one, usually Semtech's **LoRaMac-node** or, on Arduino, **LMIC**.
 
 ## The three blocks ([p.112][b112])
+
 | Block | Content | LoRaWAN-specific? |
 |---|---|---|
 | **1. User firmware** | sensor measurement, calculations, **wake-up and low-power transitions**, user interface (push button, LED…), anything the client needs | **no** |
@@ -13,6 +14,7 @@
 
 ## Available stacks (§8.1 · [p.112][b112])
 - If the device already integrates a stack (module with LoRaWAN firmware) → nothing to integrate. Otherwise you must integrate one:
+
 | Stack | Notes |
 |---|---|
 | **LoRaMac-node™** (Semtech) | the most famous; **all microcontrollers**; very well maintained; follows the LoRaWAN specification |

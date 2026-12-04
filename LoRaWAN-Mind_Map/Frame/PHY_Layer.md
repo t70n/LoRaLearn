@@ -8,6 +8,7 @@
 ```
 | Preamble | Header + Header CRC (optional, 20 bits) | PHY Payload (P bytes) | CRC (2 bytes) |
 ```
+
 | Part | Content |
 |---|---|
 | **Preamble** | **8 symbols + 4.25 = 12.25 $T_{symbol}$** ([Chirps & symbols](../LoRa_PHY/Symbols_Spreading_Factor.md)) |

@@ -27,6 +27,7 @@
 ```
 
 ## Table of contents
+
 | Section | Sheets |
 |---|---|
 | **Standard & documents** | [LoRa Alliance & versions](./Alliance_Versions.md) · [Regional Parameters](./Regional_Parameters.md) · [LoRa vs LoRaWAN](./LoRa_vs_LoRaWAN.md) |
@@ -36,6 +37,7 @@
 | **Practice** | [WAN exercises](./Self_Test/WAN_Exercises.md) · [🃏 flash cards](../../LoRaWAN-Flash_Cards/WAN-SelfTest-Questions.md) |
 
 ## Key tables
+
 | Class | Receive windows | Reachability | Power |
 |---|---|---|---|
 | **A** (All) | RX1 = 1 s after uplink (uplink channel/SF/BW) · RX2 = 2 s (fixed, configurable) | only right after an uplink | lowest |

@@ -5,6 +5,7 @@
 > **In one sentence:** In OTAA the device starts with **DevEUI, JoinEUI and a root key AppKey**; it sends a **Join-Request**, the server answers with an **AppKey-encrypted Join-Accept** (5 s or 6 s later) carrying **JoinNonce, NetID, DevAddr** and radio settings, and **both sides derive the same NwkSKey and AppSKey** — the session keys never travel over the air.
 
 ## Before and after the join (Figures 46–47 · [p.50–51][b50])
+
 | | Device | Network Server | Application Server |
 |---|---|---|---|
 | **Before** | DevEUI · AppEUI/JoinEUI · AppKey | DevEUI · AppEUI/JoinEUI · AppKey | nothing |
@@ -17,6 +18,7 @@
 - **DevAddr** — 32-bit identifier inside the network.
 
 ## The five steps (Figure 49 · [p.53–54][b53])
+
 | Step | What happens |
 |---|---|
 | **(1) Join-Request** (device → NS) | **JoinEUI (8 B) · DevEUI (8 B) · DevNonce (2 B)** + **MIC (4 B)** computed with the **AppKey** over JoinEUI, DevEUI and DevNonce → only a **registered** device can trigger a Join-Accept. **Not encrypted**: DevEUI and JoinEUI are visible in gateway/NS logs. **DevNonce** prevents **replay**. |
@@ -50,7 +52,7 @@ In recent revisions the join is handled by a **Join Server**, not the NS: the **
 
 ## 🚀 Beyond the book
 - MHDR **0x00** = Join-Request, **0x20** = Join-Accept. DevNonce: random before 1.0.4; an **incrementing counter kept in NVM** from 1.0.4 (the server rejects any value already used). JoinNonce also increments on the server side.
-- Key derivation (1.0.x): NwkSKey = AES-128(AppKey, **0x01** | JoinNonce | NetID | DevNonce | pad₁₆) · AppSKey = AES-128(AppKey, **0x02** | …).
+- Key derivation (1.0.x): NwkSKey = AES-128(AppKey, **0x01** \| JoinNonce \| NetID \| DevNonce \| pad₁₆) · AppSKey = AES-128(AppKey, **0x02** \| …).
 - The server "encrypts" the Join-Accept with an AES **decrypt** operation so that the device only needs AES **encrypt** to read it.
 - LoRaWAN 1.1 adds **Rejoin-Requests** (types 0, 1, 2) to renew keys or move to a new network without a full reset.
 

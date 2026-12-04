@@ -5,10 +5,12 @@
 > **In one sentence:** HTTP POST **swaps the roles**: for uplinks the **LoRaWAN server becomes the client** and **posts** each message to the application's HTTP server as soon as it arrives; for downlinks the **application is the client** and posts commands to the server's REST API.
 
 ## Roles with POST (Figure 113 · [p.98][b98])
+
 | Direction | HTTP client | HTTP server | Exchange |
 |---|---|---|---|
 | **Uplink** | **LoRaWAN server** | **user application** | (1) POST with the data → (2) simple **acknowledgement**, no data |
 | **Downlink** | **user application** | **LoRaWAN server** | (3) POST with the command → (4) acknowledgement |
+
 "The user application will not ask the LoRaWAN server for the information; rather the LoRaWAN server will **provide it by itself**."
 
 ## Uplink example: LORIOT "HTTP Push Output" (§7.3.1 · [p.99–100][b99])
@@ -26,6 +28,7 @@ curl --location --request POST 'https://eu1.loriot.io/1/rest' \
   --data-raw '{ "cmd": "tx", "EUI": "XXXXXXXXXXXXXXXX", "port": XX,
                 "confirmed": false, "data": "ABCDEF", "appid": "XXXXXXXX" }'
 ```
+
 | Field | Meaning |
 |---|---|
 | `<API TOKEN>` | *Application › Access Token › Generate authentication token* |

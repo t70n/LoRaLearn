@@ -5,6 +5,7 @@
 > **In one sentence:** In EU868 (863–870 MHz) every device knows **three mandatory channels — 868.1, 868.3, 868.5 MHz** — and receives up to **five more** (867.1–867.9 MHz) in the **Join-Accept CFList**; downlinks use RX1 (uplink channel) or the **RX2 channel 869.525 MHz**; operators share **867.1/867.3/867.9 MHz** for roaming, and gateways must use the same plan as their NS.
 
 ## Mandatory channels (Table 17 · [p.70][b70])
+
 | Channel | Data rate | Direction |
 |---|---|---|
 | 868.1 MHz | DR0 – DR5 | uplink / downlink |
@@ -12,6 +13,7 @@
 | 868.5 MHz | DR0 – DR5 | uplink / downlink |
 
 ## Plans added by the network ([p.70][b70])
+
 | Channel | Regional Parameters default | TTN | Direction |
 |---|---|---|---|
 | 867.1 · 867.3 · 867.5 · 867.7 · 867.9 MHz | DR0 – DR5 | DR0 – DR5 | uplink / downlink |

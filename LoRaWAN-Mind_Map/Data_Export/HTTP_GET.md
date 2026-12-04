@@ -9,10 +9,12 @@
 - Key question for every integration: **"who is requesting? who is serving?"** — the LoRaWAN server or the IoT platform?
 
 ## Roles with GET (Figure 111 · [p.95–96][b95])
+
 | Direction | HTTP client | HTTP server | Exchange |
 |---|---|---|---|
 | **Uplink** | **user application** (IoT platform) | **LoRaWAN server** | (1) GET request → (2) reply with the LoRaWAN data in **JSON** |
 | Downlink | LoRaWAN server | user application | (3) GET request → (4) reply with the command |
+
 To send a GET request the client needs the **URL format** of the request and an **API key** (token) authorizing it.
 
 ## Worked example: TTN Storage Integration (§7.2.3 · [p.96–97][b96])

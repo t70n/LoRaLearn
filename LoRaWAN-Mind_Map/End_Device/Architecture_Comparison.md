@@ -5,6 +5,7 @@
 > **In one sentence:** No architecture wins everywhere: the **AT-command module** is the **easiest to code** but the **largest and most expensive**; the **wireless MCU** is the **smallest and cheapest** but needs real firmware work.
 
 ## Table 29 ([p.119][b119]) — qualitative, "not quantified"
+
 | | MCU + transceiver | LoRa standalone module | MCU + LoRa module | Wireless MCU |
 |---|---|---|---|---|
 | **Footprint** | medium | low | high | **very low** |
@@ -12,6 +13,7 @@
 | **Code complexity** | high | high | **low** | high |
 
 ## How to choose (synthesis of Ch. 8)
+
 | If you… | Pick |
 |---|---|
 | want to focus on the **application** only, small series, any MCU | **MCU + LoRaWAN module** (AT commands) |

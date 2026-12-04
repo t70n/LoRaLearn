@@ -5,6 +5,7 @@
 > **In one sentence:** A **Data Rate** names an (SF, BW) pair — DR0 = SF12 … DR5 = SF7, DR6 = SF7/250 kHz in EU868 — and with **ADR** the **Network Server** watches RSSI, SNR and losses over several uplinks and tells the device, with a **piggybacked LinkADRReq**, which DR and power to use.
 
 ## Data rates in EU868 (Table 16 · [p.65][b65])
+
 | DR | SF | BW |
 |---|---|---|
 | DR0 | SF12 | 125 kHz |
@@ -14,6 +15,7 @@
 | DR4 | SF8 | 125 kHz |
 | DR5 | SF7 | 125 kHz |
 | DR6 | SF7 | 250 kHz |
+
 Bit rate: $SF\cdot BW/2^{SF}$ → see [Symbol time & bit rate](../LoRa_PHY/Symbol_Time_Bit_Rate.md).
 
 ## ADR — why and how ([p.65–66][b65])
@@ -36,6 +38,7 @@ It **averages** RSSI and SNR over **several uplinks**. **The ADR algorithm is no
 - **LinkADRReq is piggybacked** in a downlink data message (piggybacking = using a data transfer to carry a command, an ACK or management info).
 
 **Captured scenario (Figures 77–81):**
+
 | Frame | Content |
 |---|---|
 | FCnt = 5 (uplink) | confirmed, **SF9**, **ADR = 1** |

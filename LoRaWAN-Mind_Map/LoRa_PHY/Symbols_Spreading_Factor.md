@@ -5,7 +5,9 @@
 > **In one sentence:** Each chirp is a **symbol** that carries **SF bits**; there are **$2^{SF}$** possible symbols, which differ only by the **frequency at which the chirp starts**.
 
 ## The rule ([p.22][b22])
+
 $$\text{Number of bits transmitted in a symbol} = \text{Spreading Factor}$$
+
 - During emission, bits are grouped in packets of **SF bits**; each packet becomes **one of $2^{SF}$ symbols**.
 - All symbols are the same chirp, **starting from a different frequency** that represents the packet of bits (then wrapping around to the bottom of the band).
 
@@ -24,6 +26,7 @@ $$\text{Number of bits transmitted in a symbol} = \text{Spreading Factor}$$
 Bit stream `0101110001 1001000110 …` at **SF10** → groups of **10 bits** → **1,024** different symbols ($2^{10}$) → each group sent as one chirp (Figure 12).
 
 ## SF in numbers
+
 | SF | Bits / symbol | Symbols = chips ($2^{SF}$) | Used by LoRaWAN |
 |---|---|---|---|
 | 5, 6 | 5, 6 | 32, 64 | ✗ (chip only) |

@@ -5,15 +5,18 @@
 > **In one sentence:** A home-made IoT platform needs four functions — **import** (HTTP endpoint or MQTT client), **storage** (a database), **dashboards** and a **web page** — and a classic recipe is InfluxData's **TICK stack** (**Telegraf → InfluxDB → Chronograf**) plus **Grafana**, all in **Docker** containers.
 
 ## What to build (Table 30 · [p.129][b129])
+
 | What do we want? | How? | Possible technologies |
 |---|---|---|
 | A **web page** for the user | a web server + a user interface | **Nginx**, **Apache** · Grafana, Chronograf, Kibana · Node-RED |
 | **Graphics, tables, gauges** | a monitoring solution / dashboard libraries | **Grafana**, **Chronograf**, **Kibana** · Plotly **Dash**, **Highcharts** · Node-RED |
 | **Data backup** | a **database** | **InfluxDB**, **Elasticsearch** · SQLite, MySQL, Prometheus · Node-RED |
 | **Data importation** | an **HTTP endpoint**, an **MQTT subscriber or publisher** | **Telegraf**, **Logstash** · Python, Mosquitto (HTTP/MQTT) · Node-RED |
+
 Three families appear: **Node-RED** (all-in-one), **TICK + Grafana**, **ELK** (Elasticsearch, Logstash, Kibana), or hand-made blocks.
 
 ## The TICK stack (§10.2 · [p.130][b130])
+
 | Component | Role |
 |---|---|
 | **Telegraf** | **data import** (here from the LoRaWAN server via **MQTT**) |
@@ -23,12 +26,14 @@ Three families appear: **Node-RED** (all-in-one), **TICK + Grafana**, **ELK** (E
 | + **Grafana** | dashboards, **same purpose as Chronograf** |
 
 ## Docker deployment (Figures 155–156 · [p.130][b130])
+
 | Container | Port |
 |---|---|
 | Telegraf | — (pushes to InfluxDB on tcp 8086) |
 | InfluxDB | **8086/tcp** |
 | Grafana | **3000/tcp** (web access) |
 | Chronograf | **8888/tcp** (web access) |
+
 - Inside Docker, containers reach each other by **container name** (`influxdb`, `telegraf`…), resolved to their internal IP.
 - Whole setup on GitHub: **SylvainMontagny/dashboard-lorawan** (+ video on the authors' website) ([p.131][b131]).
 

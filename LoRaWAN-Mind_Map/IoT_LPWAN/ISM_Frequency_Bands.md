@@ -5,6 +5,7 @@
 > **In one sentence:** In Europe some bands are **free to use** — **no authorization** and **free of charge** — and LoRaWAN uses only one of them: **868 MHz**.
 
 ## Free bands in Europe (Table 1 · [p.12][b12])
+
 | Band | Examples of protocols |
 |---|---|
 | **13.56 MHz** | RFID, NFC |

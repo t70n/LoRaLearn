@@ -21,6 +21,7 @@
 ```
 
 ## Table of contents
+
 | Section | Sheets |
 |---|---|
 | **Units** | [Decibels: dB & dBm](./Decibels_dB_dBm.md) |
@@ -29,10 +30,11 @@
 | **Practice** | [RADIO exercises](./Self_Test/RADIO_Exercises.md) · [🃏 flash cards](../../LoRaWAN-Flash_Cards/RADIO-SelfTest-Questions.md) |
 
 ## Formula sheet
+
 | Formula | Meaning |
 |---|---|
 | $G_{dB}=10\log_{10}(P_R/P_T)$ · $P_R/P_T=10^{G_{dB}/10}$ | power ratio in dB and back |
-| $P_{dBm}=10\log_{10}\!\left(\frac{P_W}{0.001}\right)$ · $P_W=0.001\cdot10^{P_{dBm}/10}$ | dBm ↔ watt |
+| $P_{dBm}=10\log_{10}\left(\frac{P_W}{0.001}\right)$ · $P_W=0.001\cdot10^{P_{dBm}/10}$ | dBm ↔ watt |
 | $P_R = P_T + G_{ant,T} - L_{path} + G_{ant,R}$ (all in dB/dBm) | received power (RSSI) |
 | received ⇔ $P_R >$ sensitivity **and** SNR > SNR$_{min}$ | reception conditions |
 | link budget $= P_T - $ sensitivity | maximum loss the link can absorb |

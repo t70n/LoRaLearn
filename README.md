@@ -6,6 +6,7 @@
 Study material for **Sylvain Montagny, "LoRa – LoRaWAN and Internet of Things for beginners"** (Université Savoie Mont Blanc, v2, July 2022): a complete **mind map**, one-idea **sheets**, **exercises** and **321 flash cards** at four levels, organized like the TDT4137 Cognitive Systems material and published as a **GitHub Pages** site.
 
 ## What's inside
+
 | Folder / file | Content |
 |---|---|
 | [LoRaWAN-Mind_Map/LoRaWAN_MarkMap.md](LoRaWAN-Mind_Map/LoRaWAN_MarkMap.md) | the **mind map** (Markmap): 9 subjects → sections → sheets |

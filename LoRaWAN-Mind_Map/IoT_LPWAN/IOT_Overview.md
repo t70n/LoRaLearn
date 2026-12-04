@@ -22,6 +22,7 @@
 ```
 
 ## Table of contents
+
 | Section | Sheets |
 |---|---|
 | **The IoT device** | [IoT, M2M & the IoT end-device](./IoT_and_M2M.md) |

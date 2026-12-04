@@ -5,6 +5,7 @@
 > **In one sentence:** The receiver gets a fraction of the transmitted power (**RSSI**) plus **noise**; it can decode only if the RSSI is **above its sensitivity** and the **SNR** is **above a minimum** — two separate conditions.
 
 ## Definitions (Figure 6 · [p.18][b18])
+
 | Quantity | Definition | Unit |
 |---|---|---|
 | **RSSI** — Received Signal Strength Indication | the **power received**, PR | dBm |

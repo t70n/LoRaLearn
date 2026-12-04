@@ -9,6 +9,7 @@
 - The **Application Server should never receive** them; the **device's user application should not be aware** of them.
 
 ## The 1.0.4 command set (Table 15 · [p.64][b64])
+
 | CID | Command | Sent by | Purpose |
 |---|---|---|---|
 | 0x02 | **LinkCheckReq** | device | validate its **connectivity** to the network |

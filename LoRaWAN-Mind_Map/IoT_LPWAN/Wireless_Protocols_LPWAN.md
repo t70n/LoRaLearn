@@ -20,6 +20,7 @@
 - **What is missing: power consumption.** NFC (bottom-left) is a **very low-power** protocol: it even runs **without any energy storage**.
 
 ## LPWAN — Low Power Wide Area Network
+
 | Family | Members | Position |
 |---|---|---|
 | **Cellular LPWAN** | **NB-IoT**, **LTE-M** (LTE Cat M1) | low bandwidth, long range, very low power |

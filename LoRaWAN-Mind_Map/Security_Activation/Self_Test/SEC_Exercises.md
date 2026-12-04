@@ -40,7 +40,7 @@ The **NS** first checks the **MIC** with the **NwkSKey** and drops the frame if 
 $A_1$ = `01 00 00 00 00 00 | D3 1A 01 26 | 07 00 00 00 | 00 | 01`. AES-encrypting it with the AppSKey and XOR-ing the first byte with `D6` gives **01**. (Verified in Python.) → [Session keys](../Session_Keys.md)
 </details>
 
-**B2 — Verify the MIC.** MIC = first 4 bytes of AES-CMAC(NwkSKey, B0 | MHDR…FRMPayload) with B0 = `49 | 00000000 | Dir | DevAddr(LE) | FCnt(32-bit LE) | 00 | len(msg)`. What is len(msg) for `40D31A01260007000FD6`, and what MIC do you get with NwkSKey E3D90AFBC36AD479552EFEA2CDA937B9?
+**B2 — Verify the MIC.** MIC = first 4 bytes of AES-CMAC(NwkSKey, B0 \| MHDR…FRMPayload) with B0 = `49 | 00000000 | Dir | DevAddr(LE) | FCnt(32-bit LE) | 00 | len(msg)`. What is len(msg) for `40D31A01260007000FD6`, and what MIC do you get with NwkSKey E3D90AFBC36AD479552EFEA2CDA937B9?
 <details><summary>Answer</summary>
 
 msg = PHY payload without the MIC = **10 bytes** → B0 ends with `00 0A`. AES-CMAC gives a MIC of **86EE5074**, exactly the one in the frame → authenticated. (Verified in Python.)

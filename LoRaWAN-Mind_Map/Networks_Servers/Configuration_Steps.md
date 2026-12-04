@@ -5,6 +5,7 @@
 > **In one sentence:** Whatever the network type, getting a device online always takes **four steps** — **configure the gateway** (packet forwarder, NS address, channels), **register the gateway**, **register the device** (DevEUI, version, class, plan, ABP or OTAA values) and **configure the device** with exactly the same values.
 
 ## Is the infrastructure ready? ([p.76][b76])
+
 | Network | Prerequisite |
 |---|---|
 | **Public** | nothing to do |

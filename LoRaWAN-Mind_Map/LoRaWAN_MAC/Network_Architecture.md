@@ -12,6 +12,7 @@
 The devices, gateways, NS and AS are the **heart** of LoRaWAN; the IoT platform and the user connection are "just a **classic web service**".
 
 ## Roles
+
 | Element | Role | Book |
 |---|---|---|
 | **End-device** | low power, small, low cost + LoRa transceiver; **not tied to one gateway**: **all gateways in coverage** receive and process its messages. Makers: ATIM, nke-WATTECO, adeunis, Abeeway… | [p.39][b39] |

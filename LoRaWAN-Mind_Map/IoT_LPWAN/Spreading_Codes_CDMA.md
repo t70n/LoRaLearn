@@ -21,6 +21,7 @@ Hadamard matrix of order 4:
 - **Receive:** received symbols (4) × the **same** code (2) → decoded symbols (5); message (6) = **Σ(5) / number of symbols** (here 4).
 
 ## Single transmissions (Tables 3–5)
+
 | | bits | code | transmitted |
 |---|---|---|---|
 | User 1 | 1 0 1 0 | 1 −1 1 −1 | `1 −1 1 −1` · `0 0 0 0` · `1 −1 1 −1` · `0 0 0 0` |

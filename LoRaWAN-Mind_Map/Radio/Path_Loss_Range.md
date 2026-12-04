@@ -5,13 +5,17 @@
 > **In one sentence:** Free-space loss grows with **distance²** and **frequency²**; if the whole link budget were spent in the air, LoRa's 157 dB would reach **≈ 1,946 km** — a theoretical figure; the real record is **832 km** with 25 mW.
 
 ## The formula ([p.19][b19])
-$$\text{Loss (dB)} = 10\cdot\log_{10}\!\left(D^2\cdot F^2\cdot 1755\right)\quad D\text{ in km},\ F\text{ in MHz}$$
+
+$$\text{Loss (dB)} = 10\cdot\log_{10}\left(D^2\cdot F^2\cdot 1755\right)\quad D\text{ in km},\ F\text{ in MHz}$$
+
 (= the classic free-space path loss $20\log_{10}D + 20\log_{10}F + 32.44$, since $10\log_{10}1755 = 32.44$.)
 
 Solving for the distance, assuming the **link budget is entirely spent in the air**:
+
 $$D = \sqrt{\dfrac{10^{\,\text{Link budget}/10}}{1755\cdot F^2}}$$
 
 ## Results at 868 MHz
+
 | Link budget | Theoretical distance |
 |---|---|
 | 93 dB (book exercise) | ≈ 1.2 km |

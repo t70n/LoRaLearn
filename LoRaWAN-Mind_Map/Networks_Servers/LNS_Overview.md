@@ -26,6 +26,7 @@
 ```
 
 ## Table of contents
+
 | Section | Sheets |
 |---|---|
 | **Who runs the network?** | [Public, private & hybrid networks](./Network_Types.md) |
@@ -34,6 +35,7 @@
 | **Practice** | [LNS exercises](./Self_Test/LNS_Exercises.md) · [🃏 flash cards](../../LoRaWAN-Flash_Cards/LNS-SelfTest-Questions.md) |
 
 ## Decision table (Table 22 · [p.74][b74])
+
 | | **Private network** | **Operated network** |
 |---|---|---|
 | Subscription | none | ≈ €1.5 / month / device |

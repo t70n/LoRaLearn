@@ -16,15 +16,18 @@
 ```
 
 ## JSON in one table (Table 24 · [p.86][b86])
+
 | Value type | Example |
 |---|---|
 | String | `"coding_rate": "4/5"` |
 | Number | `"spreading_factor": 12` |
 | Object | `"lora": { "spreading_factor": 12, "air_time": 2465792000 }` |
 | Boolean | `"service": true` |
+
 A **name/value pair** like `"gw_id": "eui-b427ebfffeae26f5"`; objects are delimited by **braces { }**.
 
 ## Representing binary data ([p.87–88][b87])
+
 | Base | Bits per character | Compactness vs binary | Problem |
 |---|---|---|---|
 | Binary (2) | 1 | ×1 (50 bytes = 400 chars) | unreadable |

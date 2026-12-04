@@ -5,6 +5,7 @@
 > **In one sentence:** The LoRa MAC frame — "the **heart** of LoRaWAN" — is `MHDR | DevAddr | FCtrl | FCnt | FOpts | FPort | FRMPayload | MIC`: a message type, an address, control flags, a counter, optional MAC commands, a port, the **encrypted** data and a 4-byte **integrity code**; how much data fits depends on the **data rate** (51 to 242 bytes).
 
 ## The fields (Figure 93 · [p.81][b81])
+
 | Field | Size | Role |
 |---|---|---|
 | **MAC Header (MHDR)** | 1 byte | **type of message**: Join-Request, Join-Accept, data up, data down, confirmed, unconfirmed… |
@@ -15,9 +16,11 @@
 | **Frame Port (FPort)** | 1 byte | the **application port** |
 | **Frame Payload (FRMPayload)** | N bytes | the **encrypted user data** |
 | **MIC** | 4 bytes | lets the **NS authenticate** the message |
+
 DevAddr + FCtrl + FCnt + FOpts = **frame header (FHDR)**; FHDR + FPort + FRMPayload = **MAC payload (M bytes)**.
 
 ## Maximum payload per data rate, EU868 (Table 23 · [p.81][b81])
+
 | DR | SF / BW | Max **N** (FRMPayload) |
 |---|---|---|
 | DR0 | SF12 / 125 kHz | 51 bytes |
@@ -34,8 +37,8 @@ DevAddr + FCtrl + FCnt + FOpts = **frame header (FHDR)**; FHDR + FPort + FRMPayl
 - **FOpts** bytes eat into the room left for the user data.
 
 ## 🚀 Beyond the book — bit level
-- **MHDR** = MType (3 bits) | RFU (3) | Major (2). MType: 000 Join-Request (**0x00**) · 001 Join-Accept (**0x20**) · 010 Unconfirmed Data Up (**0x40**) · 011 Unconfirmed Data Down (**0x60**) · 100 Confirmed Data Up (**0x80**) · 101 Confirmed Data Down (**0xA0**) · 110 RFU / Rejoin (1.1) · 111 Proprietary (**0xE0**).
-- **FCtrl (uplink)** = ADR (bit 7) | ADRACKReq (6) | ACK (5) | ClassB (4) | FOptsLen (3–0). **FCtrl (downlink)** = ADR | RFU | ACK | **FPending** (4) | FOptsLen.
+- **MHDR** = MType (3 bits) \| RFU (3) \| Major (2). MType: 000 Join-Request (**0x00**) · 001 Join-Accept (**0x20**) · 010 Unconfirmed Data Up (**0x40**) · 011 Unconfirmed Data Down (**0x60**) · 100 Confirmed Data Up (**0x80**) · 101 Confirmed Data Down (**0xA0**) · 110 RFU / Rejoin (1.1) · 111 Proprietary (**0xE0**).
+- **FCtrl (uplink)** = ADR (bit 7) \| ADRACKReq (6) \| ACK (5) \| ClassB (4) \| FOptsLen (3–0). **FCtrl (downlink)** = ADR \| RFU \| ACK \| **FPending** (4) \| FOptsLen.
 - **FCnt** carries the **16 low bits** of a 32-bit counter. Multi-byte fields are **little-endian** on air.
 - **FPort** is omitted when there is no FRMPayload; **FPort 0** = MAC commands in the (NwkSKey-encrypted) payload.
 - Example: LinkADRReq piggybacked in FOpts = `03 51 FF 00 01` (CID 03 · DR5/TXPower 1 · ChMask 0x00FF · NbTrans 1) — the "Mac (hex): 0351ff0001" of the book's Figure 80.

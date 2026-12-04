@@ -17,6 +17,7 @@ Gateway-provided values (Figure 102): timestamp · channel **867.3 MHz** · modu
 Base64 `QNMaASYABwAP1obuUHQ=` = hex **`40 D3 1A 01 26 00 07 00 0F D6 86 EE 50 74`** → **14 bytes**. Headers are **not** encrypted; only the frame payload is.
 
 ## 3 · Split it (Figure 91 → [p.90][b90])
+
 | Level | Field | Hex | Meaning |
 |---|---|---|---|
 | PHYPayload | **MAC Header** | `40` | **Unconfirmed Data Up** |
@@ -43,7 +44,7 @@ Check yourself with the online **LoRaWAN 1.0.x packet decoder** (Figure 104, a f
 - Wireless-Logger / decoders display multi-byte fields in **big-endian** for readability.
 
 ## 🚀 Beyond the book — the crypto, reproduced
-- MIC: AES-CMAC(NwkSKey, `49 00000000 00 D31A0126 07000000 00 0A` | `40D31A01260007000FD6`) → first 4 bytes **86EE5074** ✅.
+- MIC: AES-CMAC(NwkSKey, `49 00000000 00 D31A0126 07000000 00 0A` \| `40D31A01260007000FD6`) → first 4 bytes **86EE5074** ✅.
 - Decryption: AES(AppSKey, `01 00000000 00 D31A0126 07000000 00 01`) ⊕ `D6` → **01** ✅.
 - The same keys decrypt the PUSH_DATA capture of §6.2 (FCnt 1, `A723D9F79E`) to **"Hello"** → [SEC exercises](../Security_Activation/Self_Test/SEC_Exercises.md).
 - DevAddr **26…** is in The Things Network's address block — the capture comes from TTN.

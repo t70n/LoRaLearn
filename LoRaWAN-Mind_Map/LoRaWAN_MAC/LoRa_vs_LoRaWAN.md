@@ -5,6 +5,7 @@
 > **In one sentence:** **LoRa** is the **modulation** and the **physical frame** used between two radios; **LoRaWAN** is the **network standard** on top — architecture (devices, gateways, servers) plus a MAC frame format that lets a device **securely** deliver data to a server.
 
 ## Definitions ([p.38][b38])
+
 | | **LoRa** | **LoRaWAN** |
 |---|---|---|
 | Layer | **physical** (LoRa PHY) | **MAC** and network (LoRa MAC) |

@@ -5,7 +5,9 @@
 > **In one sentence:** The **link budget** is the difference between the **transmitted power** and the receiver's **sensitivity** — the total loss a link can absorb before the signal is lost; LoRa's is ≈ **157 dB**, far above LTE's ≈ **130 dB**.
 
 ## Definition ([p.18–19][b18])
+
 $$\text{Link budget (dB)} = P_T\,(\text{dBm}) - \text{Sensitivity}\,(\text{dBm})$$
+
 "Once you have **spent** the link budget along the transmission path, the signal is **lost**."
 
 ## Worked exercise ([p.18][b18])
@@ -18,6 +20,7 @@ Transmitter **13 dBm**, TX antenna **+2 dB**, air loss **−60 dB**, RX antenna 
 | Link budget | 13 − (−80) = **93 dB** |
 
 ## Orders of magnitude ([p.19][b19])
+
 | Technology | Link budget |
 |---|---|
 | **LoRa** (SX1272) | ≈ **157 dB** |

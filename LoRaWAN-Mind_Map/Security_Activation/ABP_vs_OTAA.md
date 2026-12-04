@@ -21,6 +21,7 @@
 Only the **Join-Accept** carries **DLSettings** (SF/BW of RX1 and RX2), **RX Delay** (RX1 delay) and **CFList** (channels 3–7) → an ABP device **cannot benefit** from them (Figure 61).
 
 ## Summary (Table 14 · [p.59][b59])
+
 | | **ABP** | **OTAA** |
 |---|---|---|
 | Global security | secure | **very secure** |

@@ -1,4 +1,4 @@
-# LoRaWAN — Self-Test Questions (9 subjects × 4 levels)
+# LoRaWAN — Self-Test Questions
 
 One pair of files per subject, with questions and answers kept separate so you can test yourself first. **321 questions** (291 short-answer + 30 multiple-choice) on **concepts and understanding**. Each question stands on its own: the data you need is in the question, and you don't need the book to answer. The [mind-map sheets](../LoRaWAN-Mind_Map/Start_Here.md) cover everything they ask about.
 

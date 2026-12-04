@@ -32,7 +32,7 @@ One pair of files per subject, with questions and answers kept separate so you c
 - **Every number was re-computed** by script: Time on Air, bit rates, distances, link budgets, Base64 and the AES-CMAC MIC / AES decryption of real frames.
 
 ## Two ways to practise
-**1. On the website (GitHub Pages):** open the **Flash cards** tab of the site (`index.html` at the repository root). Pick subjects and levels; progress is kept in your browser.
+**1. Online:** the [flash-card page on my blogfolio](https://t70n.github.io/blogfolio/toolbox/loralearn/LoRaWAN-Flash_Cards/) opens with a trainer. Pick subjects and levels; progress is kept in your browser.
 
 **2. Desktop app** — [flashcards.py](flashcards.py), the same app as the TDT4137 course, adapted to these decks. Start it from this folder:
 

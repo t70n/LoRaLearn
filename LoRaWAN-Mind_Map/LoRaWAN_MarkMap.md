@@ -2,6 +2,7 @@
 title: LoRaWAN
 markmap:
   colorFreezeLevel: 2
+  initialExpandLevel: 2
 ---
 
 # LoRaWAN
